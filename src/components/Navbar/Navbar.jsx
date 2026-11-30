@@ -105,13 +105,11 @@ const Navbar = () => {
             className="h-10 w-auto object-contain"
           />
 
-          <span className="text-sm font-semibold sm:text-base">
-            Rodez Web Technologies
-          </span>
+        
         </Link>
 
         {/* Desktop Navigation */}
-        <ul className="ml-40 hidden flex-1 items-center gap-x-8 pl-8 lg:flex xl:gap-x-[55px] xl:pl-[70px]">
+        <ul className="ml-80 hidden flex-1 items-center gap-x-8 pl-8 lg:flex xl:gap-x-[55px] xl:pl-[70px]">
 
           {links.map((link) => (
             <li
@@ -126,7 +124,7 @@ const Navbar = () => {
             >
               <Link
                 to={link.href}
-                className="flex items-center gap-1 whitespace-nowrap text-[15px] text-white transition-colors hover:text-[#e8552d] xl:text-[17px]"
+                className="flex items-center font-semibold gap-1 whitespace-nowrap text-[15px] text-white transition-colors hover:text-[#e8552d] xl:text-[15px]"
               >
                 {link.label}
 

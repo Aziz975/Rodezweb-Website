@@ -1,5 +1,5 @@
 
-import { useState } from "react";
+import { useState, useEffect, useMemo } from "react";
 import {
   motion,
   AnimatePresence,
@@ -10,133 +10,64 @@ import {
 const AVATAR =
   "https://secure.gravatar.com/avatar/75c38e32cdecce71f0633de6f67b4272b4a1d844a7781d382931765efffd06c5?s=112&d=mm&r=g";
 
-const posts = [
-  {
-    slug: "best-website-development-company-in-noida-for-business-growth-rodez-web-technology",
-    title:
-      "Best Website Development Company in Noida for Business Growth | Rodez Web Technology",
-    image: "/images/image1.png",
-    categories: ["Digital Marketing"],
-    excerpt:
-      "In today’s digital world, having a professional website is essential for businesses that want to build credibility, reach more customers, and increase online enquiries...",
-    date: "Oct 28, 2026",
-    read: "7 min read",
-  },
-  {
-    slug: "website-redesign-services-in-noida-to-improve-user-experience-and-conversions-rodez-web-technology",
-    title:
-      "Website Redesign Services in Noida to Improve User Experience and Conversions | Rodez Web Technology",
-    image: "/images/image2.png",
-    categories: ["Business", "Digital Marketing", "Uncategorized"],
-    excerpt:
-      "In today’s competitive digital landscape, your website plays an important role in attracting potential customers and building trust in your business. However, an outdated...",
-    date: "Oct 27, 2026",
-    read: "9 min read",
-  },
-  {
-    slug: "wordpress-website-development-company-in-noida-for-custom-business-websites-rodez-web-technology",
-    title:
-      "WordPress Website Development Company in Noida for Custom Business Websites | Rodez Web Technology",
-    image: "/images/image3.png",
-    categories: ["Business", "Digital Marketing"],
-    excerpt:
-      "A professional website helps businesses build credibility, attract potential customers, and grow their online presence. Choosing the right WordPress website development company in Noida...",
-    date: "Oct 26, 2026",
-    read: "5 min read",
-  },
-  {
-    slug: "best-shopify-developers-in-noida-for-professional-ecommerce-website-development",
-    title:
-      "Best Shopify Developers in Noida for Professional Ecommerce Website Development",
-    image: "/images/image4.png",
-    categories: ["Business", "Digital Marketing", "Uncategorized"],
-    excerpt:
-      "In today’s competitive digital marketplace, having a professional ecommerce website is essential for businesses that want to sell products online and reach more customers...",
-    date: "Oct 24, 2026",
-    read: "7 min read",
-  },
-];
+// API configuration
+const API_URL =
+  import.meta.env.VITE_API_URL || "http://localhost:5000/api";
 
-const recentPosts = [
-  ...posts.map((p) => ({ slug: p.slug, title: p.title })),
-  {
-    slug: "best-wordpress-website-development-company-in-india-for-business-websites-rodez-web-technology",
-    title:
-      "Best WordPress Website Development Company in Noida for Business Websites | Rodez Web Technology",
-  },
-];
-
-const categories = [
-  "Branding",
-  "Business",
-  "Design",
-  "Digital Marketing",
-  "Education",
-  "Fashion",
-  "Food",
-  "Health",
-  "Plugin",
-  "Theme",
-  "Travel",
-  "Uncategorized",
-  "WordPress",
-];
-
-const tags = [
-  ["Business Growth", "business-growth"],
-  ["Content Marketing", "content-marketing"],
-  ["Custom Website Development", "custom-website-development"],
-  ["Digital Marketing", "digital-marketing"],
-  ["Digital Marketing Agency", "digital-marketing-agency"],
-  ["Digital Marketing Agency Noida", "digital-marketing-agency-noida"],
-  ["Digital Marketing Bangalore", "digital-marketing-bangalore"],
-  ["Digital Marketing Company in Noida", "digital-marketing-company-in-noida"],
-  ["Digital Marketing Company Noida", "digital-marketing-company-noida"],
-  ["Digital Marketing Services", "digital-marketing-services"],
-  ["E-commerce Website Development", "e-commerce-website-development"],
-  ["Facebook Marketing", "facebook-marketing"],
-  ["Google Ads", "google-ads"],
-  ["Lead Generation", "lead-generation"],
-  ["Local SEO", "local-seo"],
-  ["Marketing Strategy", "marketing-strategy"],
-  ["Online Business Growth", "online-business-growth"],
-  ["Online Marketing", "online-marketing"],
-  ["Online Marketing Agency", "online-marketing-agency"],
-  ["Pay-Per-Click (PPC)", "pay-per-click-ppc"],
-  ["Performance Marketing", "performance-marketing"],
-  ["PPC", "ppc"],
-  ["PPC Advertising", "ppc-advertising"],
-  ["PPC Services", "ppc-services"],
-  ["PPC Services Noida", "ppc-services-noida"],
-  ["rodezWeb", "rodezweb"],
-  ["Rodez Web Technologies", "rodez-web-technologies"],
-  ["Rodez Web Technology", "rodez-web-technology"],
-  ["Search Engine Optimization", "search-engine-optimization"],
-  ["Search Engine Optimization (SEO)", "search-engine-optimization-seo"],
-  ["SEO", "seo"],
-  ["SEO-Friendly Websites", "seo-friendly-websites"],
-  ["SEO Company Noida", "seo-company-noida"],
-  ["SEO Optimized", "seo-optimized"],
-  ["SEO Services", "seo-services"],
-  ["SEO Services Bangalore", "seo-services-bangalore"],
-  ["SEO Services Noida", "seo-services-noida"],
-  ["Social media marketing", "social-media-marketing"],
-  ["Social media marketing Bangalore", "social-media-marketing-bangalore"],
-  ["Social Media Marketing Noida", "social-media-marketing-noida"],
-  ["Technical SEO", "technical-seo"],
-  ["UI UX Design", "ui-ux-design"],
-  ["web development", "web-development"],
-  ["Website Development", "website-development"],
-  ["WordPress Development", "wordpress-development"],
-];
-
-const pages = [1, 2, 3, "...", 105];
-
-const categoryHref = (c) =>
-  `/category/${c.toLowerCase().replace(/\s+/g, "-")}`;
+const POSTS_PER_PAGE = 4;
 
 const WHATSAPP_URL =
   "https://wa.me/91XXXXXXXXXX?text=Hi%2C%20I%20want%20a%20free%20consultation%20for%20my%20project";
+
+const categoryHref = (category) =>
+  `/category/${category.toLowerCase().replace(/\s+/g, "-")}`;
+
+const createSlug = (value = "") =>
+  value.toLowerCase().trim().replace(/\s+/g, "-");
+
+// Handle JSON arrays returned by MySQL
+const parseJsonArray = (value) => {
+  if (Array.isArray(value)) return value;
+
+  if (!value) return [];
+
+  try {
+    const parsed = JSON.parse(value);
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
+};
+
+// Format publication date
+const formatDate = (date) => {
+  if (!date) return "";
+
+  const parsedDate = new Date(
+    String(date).replace(" ", "T")
+  );
+
+  if (Number.isNaN(parsedDate.getTime())) return "";
+
+  return parsedDate.toLocaleDateString("en-US", {
+    month: "short",
+    day: "numeric",
+    year: "numeric",
+  });
+};
+
+
+const API_ORIGIN = API_URL.replace(/\/api\/?$/, "");
+
+const getImageUrl = (image) => {
+  if (!image) return "/images/blog-placeholder.png";
+
+  if (/^https?:\/\//i.test(image)) {
+    return image;
+  }
+
+  return `${API_ORIGIN}/${image.replace(/^\/+/, "")}`;
+};
 
 // Animation settings
 const fadeUp = {
@@ -206,9 +137,9 @@ function Reveal({
         reducedMotion
           ? { duration: 0 }
           : {
-              ...smoothTransition,
-              delay,
-            }
+            ...smoothTransition,
+            delay,
+          }
       }
     >
       {children}
@@ -220,15 +151,163 @@ export default function Blog() {
   const [query, setQuery] = useState("");
   const [page, setPage] = useState(1);
 
-  const shouldReduceMotion = useReducedMotion();
+  const [posts, setPosts] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
 
-  const filtered = posts.filter((p) =>
-    p.title.toLowerCase().includes(query.trim().toLowerCase())
-  );
+  const shouldReduceMotion = useReducedMotion();
 
   const transition = shouldReduceMotion
     ? { duration: 0 }
     : smoothTransition;
+
+  // FETCH BLOG POSTS FROM DATABASE
+  useEffect(() => {
+    const controller = new AbortController();
+
+    const fetchPosts = async () => {
+      try {
+        setLoading(true);
+        setError("");
+
+        const response = await fetch(
+          `${API_URL}/blogs`,
+          {
+            method: "GET",
+            headers: {
+              Accept: "application/json",
+            },
+            signal: controller.signal,
+          }
+        );
+
+        if (!response.ok) {
+          throw new Error(
+            `Failed to fetch blogs (${response.status})`
+          );
+        }
+
+        const result = await response.json();
+
+        const blogData = Array.isArray(result)
+          ? result
+          : result.posts || [];
+
+        const formattedPosts = blogData.map((post) => ({
+          ...post,
+
+          categories: parseJsonArray(post.categories),
+
+          tags: parseJsonArray(post.tags),
+
+          date: formatDate(post.publication_date),
+
+          read: post.read_time || "5 min read",
+
+          image: getImageUrl(
+            post.image ||
+            post.image_url ||
+            post.featured_image
+          ),
+
+          excerpt:
+            post.excerpt ||
+            post.description ||
+            "",
+
+          author_name:
+            post.author_name || "admin",
+        }));
+
+        setPosts(formattedPosts);
+      } catch (err) {
+        if (err.name !== "AbortError") {
+          console.error("Blog API Error:", err);
+
+          setError(
+            "Unable to load blog posts. Please try again later."
+          );
+        }
+      } finally {
+        if (!controller.signal.aborted) {
+          setLoading(false);
+        }
+      }
+    };
+
+    fetchPosts();
+
+    return () => controller.abort();
+  }, []);
+
+  // SEARCH POSTS
+  const filtered = useMemo(() => {
+    const search = query.trim().toLowerCase();
+
+    if (!search) return posts;
+
+    return posts.filter((post) =>
+      [
+        post.title,
+        post.excerpt,
+        post.description,
+        ...post.categories,
+        ...post.tags.map((tag) =>
+          typeof tag === "string" ? tag : tag.name || ""
+        ),
+      ]
+        .join(" ")
+        .toLowerCase()
+        .includes(search)
+    );
+  }, [posts, query]);
+
+  // PAGINATION
+  const totalPages = Math.max(
+    1,
+    Math.ceil(filtered.length / POSTS_PER_PAGE)
+  );
+
+  const paginatedPosts = filtered.slice(
+    (page - 1) * POSTS_PER_PAGE,
+    page * POSTS_PER_PAGE
+  );
+
+  const pages = Array.from(
+    { length: totalPages },
+    (_, index) => index + 1
+  );
+
+  // RECENT POSTS
+  const recentPosts = posts.slice(0, 5);
+
+  // DYNAMIC CATEGORIES
+  const categories = [
+    ...new Set(
+      posts.flatMap((post) => post.categories)
+    ),
+  ].sort();
+
+  // DYNAMIC TAGS
+  const tags = [
+    ...new Map(
+      posts.flatMap((post) =>
+        post.tags.map((tag) => {
+          const name =
+            typeof tag === "string"
+              ? tag
+              : tag.name || "";
+
+          const slug =
+            typeof tag === "string"
+              ? createSlug(tag)
+              : tag.slug || createSlug(name);
+
+          return [slug, [name, slug]];
+        })
+      )
+    ).values(),
+  ];
 
   return (
     <div className="min-h-screen overflow-hidden bg-[#1e1e1e] font-['Plus_Jakarta_Sans',system-ui,sans-serif] text-[#fdfaf9] light:bg-[#fafafa] light:text-[#1c1c1c]">
@@ -246,9 +325,9 @@ export default function Blog() {
             shouldReduceMotion
               ? {}
               : {
-                  scale: [1, 1.15, 1],
-                  rotate: [0, 90, 180],
-                }
+                scale: [1, 1.15, 1],
+                rotate: [0, 90, 180],
+              }
           }
           transition={{
             duration: 18,
@@ -264,9 +343,9 @@ export default function Blog() {
             shouldReduceMotion
               ? {}
               : {
-                  y: [0, -35, 0],
-                  scale: [1, 1.2, 1],
-                }
+                y: [0, -35, 0],
+                scale: [1, 1.2, 1],
+              }
           }
           transition={{
             duration: 8,
@@ -278,7 +357,11 @@ export default function Blog() {
         <div className="relative z-10 mx-auto w-full max-w-[1620px]">
 
           <motion.h2
-            initial={shouldReduceMotion ? false : { opacity: 0, y: 25 }}
+            initial={
+              shouldReduceMotion
+                ? false
+                : { opacity: 0, y: 25 }
+            }
             animate={{ opacity: 1, y: 0 }}
             transition={{ ...transition, delay: 0.15 }}
             className="mb-6 text-[clamp(1.5rem,1.7vw,2rem)] font-normal text-[#ef5d39]"
@@ -326,313 +409,388 @@ export default function Blog() {
 
             <AnimatePresence mode="popLayout">
 
-              {filtered.length === 0 && (
+              {/* LOADING */}
+
+              {loading && (
                 <motion.p
-                  key="empty"
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
+                  key="loading"
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
                   exit={{ opacity: 0 }}
-                  className="text-[1.3rem] text-[#d9d9d9] light:text-[#555555]"
+                  className="mb-10 text-[1.3rem] text-[#d0d0d0]"
                 >
-                  No posts found.
+                  Loading blog posts...
                 </motion.p>
               )}
 
-              {filtered.map((p, index) => (
+              {/* ERROR */}
 
-                <motion.article
-                  key={p.slug}
-                  layout
-                  initial={
-                    shouldReduceMotion
-                      ? false
-                      : {
+              {!loading && error && (
+                <motion.div
+                  key="error"
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  className="mb-10"
+                >
+                  <p className="text-[1.3rem] text-red-400">
+                    {error}
+                  </p>
+
+                  <button
+                    onClick={() => window.location.reload()}
+                    className="mt-4 text-[#ef5d39] underline"
+                  >
+                    Try Again
+                  </button>
+                </motion.div>
+              )}
+
+              {/* EMPTY POSTS */}
+
+              {!loading &&
+                !error &&
+                filtered.length === 0 && (
+                  <motion.p
+                    key="empty"
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0 }}
+                    className="text-[1.3rem] text-[#d9d9d9] light:text-[#555555]"
+                  >
+                    {query
+                      ? "No posts found."
+                      : "No blog posts published yet."}
+                  </motion.p>
+                )}
+
+              {/* BLOG CARDS */}
+
+              {!loading &&
+                !error &&
+                paginatedPosts.map((p, index) => (
+
+                  <motion.article
+                    key={p.slug}
+                    layout
+                    initial={
+                      shouldReduceMotion
+                        ? false
+                        : {
                           opacity: 0,
                           y: 65,
                         }
-                  }
-                  whileInView={{
-                    opacity: 1,
-                    y: 0,
-                  }}
-                  viewport={{
-                    once: false,
-                    amount: 0.12,
-                    margin: "0px 0px -50px 0px",
-                  }}
-                  transition={{
-                    ...transition,
-                    delay: shouldReduceMotion ? 0 : index * 0.12,
-                  }}
-                  className="mb-20"
-                >
-
-                  {/* IMAGE */}
-
-                  <motion.a
-                    href={`/${p.slug}`}
-                    className="group block overflow-hidden rounded-[45px]"
-                    whileHover={
-                      shouldReduceMotion
-                        ? {}
-                        : { scale: 0.985 }
                     }
-                    transition={{ duration: 0.4 }}
+                    whileInView={{
+                      opacity: 1,
+                      y: 0,
+                    }}
+                    viewport={{
+                      once: false,
+                      amount: 0.12,
+                      margin: "0px 0px -50px 0px",
+                    }}
+                    transition={{
+                      ...transition,
+                      delay: shouldReduceMotion
+                        ? 0
+                        : index * 0.12,
+                    }}
+                    className="mb-20"
                   >
 
-                    <motion.img
-                      src={p.image}
-                      alt={p.title}
-                      loading="lazy"
-                      className="aspect-video w-full object-cover"
-                      initial={
-                        shouldReduceMotion
-                          ? false
-                          : { scale: 1.12 }
-                      }
-                      whileInView={{ scale: 1 }}
-                      viewport={{
-                        once: false,
-                        amount: 0.15,
-                      }}
+                    {/* IMAGE */}
+
+                    <motion.a
+                      href={`/${p.slug}`}
+                      className="group block overflow-hidden rounded-[45px]"
                       whileHover={
                         shouldReduceMotion
                           ? {}
-                          : { scale: 1.055 }
+                          : { scale: 0.985 }
                       }
-                      transition={{
-                        duration: 1,
-                        ease: [0.22, 1, 0.36, 1],
-                      }}
-                    />
+                      transition={{ duration: 0.4 }}
+                    >
 
-                  </motion.a>
+                      <motion.img
+                        src={p.image}
+                        alt={p.title}
+                        loading="lazy"
+                        className="aspect-video w-full object-cover"
+                        initial={
+                          shouldReduceMotion
+                            ? false
+                            : { scale: 1.12 }
+                        }
+                        whileInView={{ scale: 1 }}
+                        viewport={{
+                          once: false,
+                          amount: 0.15,
+                        }}
+                        whileHover={
+                          shouldReduceMotion
+                            ? {}
+                            : { scale: 1.055 }
+                        }
+                        transition={{
+                          duration: 1,
+                          ease: [0.22, 1, 0.36, 1],
+                        }}
+                      />
 
-                  {/* CATEGORIES */}
+                    </motion.a>
 
-                  <motion.div
-                    className="mt-8 flex flex-wrap gap-3"
-                    initial="hidden"
-                    whileInView="visible"
-                    viewport={{ once: false, amount: 0.3 }}
-                    variants={{
-                      hidden: {},
-                      visible: {
-                        transition: {
-                          staggerChildren: 0.1,
-                        },
-                      },
-                    }}
-                  >
+                    {/* CATEGORIES */}
 
-                    {p.categories.map((c) => (
-
-                      <motion.a
-                        key={c}
-                        href={categoryHref(c)}
+                    {p.categories.length > 0 && (
+                      <motion.div
+                        className="mt-8 flex flex-wrap gap-3"
+                        initial="hidden"
+                        whileInView="visible"
+                        viewport={{
+                          once: false,
+                          amount: 0.3,
+                        }}
                         variants={{
-                          hidden: {
-                            opacity: 0,
-                            y: 15,
-                          },
+                          hidden: {},
                           visible: {
-                            opacity: 1,
-                            y: 0,
+                            transition: {
+                              staggerChildren: 0.1,
+                            },
                           },
                         }}
-                        transition={transition}
-                        whileHover={
-                          shouldReduceMotion
-                            ? {}
-                            : { y: -4, scale: 1.04 }
-                        }
-                        className="rounded-full bg-[#2a2a2a] px-4 py-2 text-[1.1rem] hover:bg-[#383838] light:bg-[#eeeeee] light:text-[#333333] light:hover:bg-[#e2e2e2]"
                       >
-                        {c}
-                      </motion.a>
 
-                    ))}
+                        {p.categories.map((c) => (
 
-                  </motion.div>
+                          <motion.a
+                            key={c}
+                            href={categoryHref(c)}
+                            variants={{
+                              hidden: {
+                                opacity: 0,
+                                y: 15,
+                              },
+                              visible: {
+                                opacity: 1,
+                                y: 0,
+                              },
+                            }}
+                            transition={transition}
+                            whileHover={
+                              shouldReduceMotion
+                                ? {}
+                                : { y: -4, scale: 1.04 }
+                            }
+                            className="rounded-full bg-[#2a2a2a] px-4 py-2 text-[1.1rem] hover:bg-[#383838] light:bg-[#eeeeee] light:text-[#333333] light:hover:bg-[#e2e2e2]"
+                          >
+                            {c}
+                          </motion.a>
 
-                  {/* TITLE */}
+                        ))}
 
-                  <Reveal
-                    reducedMotion={shouldReduceMotion}
-                    delay={0.05}
-                  >
+                      </motion.div>
+                    )}
 
-                    <a href={`/${p.slug}`} className="block">
+                    {/* TITLE */}
 
-                      <motion.h2
-                        whileHover={
-                          shouldReduceMotion
-                            ? {}
-                            : { x: 8 }
-                        }
-                        transition={{ duration: 0.3 }}
-                        className="mt-6 text-[clamp(1.8rem,2.9vw,2.9rem)] font-bold leading-[1.2] hover:text-[#ef5d39]"
+                    <Reveal
+                      reducedMotion={shouldReduceMotion}
+                      delay={0.05}
+                    >
+
+                      <a
+                        href={`/${p.slug}`}
+                        className="block"
                       >
-                        {p.title}
-                      </motion.h2>
 
-                    </a>
-
-                  </Reveal>
-
-                  {/* EXCERPT */}
-
-                  <Reveal
-                    reducedMotion={shouldReduceMotion}
-                    delay={0.08}
-                  >
-
-                    <p className="mt-6 text-[1.3rem] font-light leading-[1.65] text-[#d0d0d0] light:text-[#555555]">
-                      {p.excerpt}
-                    </p>
-
-                  </Reveal>
-
-                  {/* AUTHOR AND DATE */}
-
-                  <Reveal
-                    reducedMotion={shouldReduceMotion}
-                    delay={0.12}
-                  >
-
-                    <div className="mt-8 flex items-center justify-between border-t border-[#333] pt-7 light:border-[#dddddd]">
-
-                      <div className="flex items-center gap-4">
-
-                        <motion.a
-                          href="/author/admin"
+                        <motion.h2
                           whileHover={
                             shouldReduceMotion
                               ? {}
-                              : { scale: 1.12, rotate: 5 }
+                              : { x: 8 }
                           }
                           transition={{ duration: 0.3 }}
+                          className="mt-6 text-[clamp(1.8rem,2.9vw,2.9rem)] font-bold leading-[1.2] hover:text-[#ef5d39]"
                         >
+                          {p.title}
+                        </motion.h2>
 
-                          <img
-                            src={AVATAR}
-                            alt="admin"
-                            loading="lazy"
-                            className="h-14 w-14 rounded-full object-cover"
-                          />
+                      </a>
 
-                        </motion.a>
+                    </Reveal>
 
-                        <div>
+                    {/* EXCERPT */}
 
-                          <a
+                    <Reveal
+                      reducedMotion={shouldReduceMotion}
+                      delay={0.08}
+                    >
+
+                      <p className="mt-6 text-[1.3rem] font-light leading-[1.65] text-[#d0d0d0] light:text-[#555555]">
+                        {p.excerpt}
+                      </p>
+
+                    </Reveal>
+
+                    {/* AUTHOR AND DATE */}
+
+                    <Reveal
+                      reducedMotion={shouldReduceMotion}
+                      delay={0.12}
+                    >
+
+                      <div className="mt-8 flex items-center justify-between border-t border-[#333] pt-7 light:border-[#dddddd]">
+
+                        <div className="flex items-center gap-4">
+
+                          <motion.a
                             href="/author/admin"
-                            className="text-[1.15rem] font-semibold leading-tight"
+                            whileHover={
+                              shouldReduceMotion
+                                ? {}
+                                : {
+                                  scale: 1.12,
+                                  rotate: 5,
+                                }
+                            }
+                            transition={{ duration: 0.3 }}
                           >
-                            admin
-                          </a>
 
-                          <p className="text-[1.1rem] text-[#9a9a9a] light:text-[#777777]">
-                            {p.date} <span className="mx-1.5">•</span>{" "}
-                            {p.read}
-                          </p>
+                            <img
+                              src={AVATAR}
+                              alt={p.author_name}
+                              loading="lazy"
+                              className="h-14 w-14 rounded-full object-cover"
+                            />
+
+                          </motion.a>
+
+                          <div>
+
+                            <a
+                              href="/author/admin"
+                              className="text-[1.15rem] font-semibold leading-tight"
+                            >
+                              {p.author_name}
+                            </a>
+
+                            <p className="text-[1.1rem] text-[#9a9a9a] light:text-[#777777]">
+                              {p.date}
+
+                              <span className="mx-1.5">
+                                •
+                              </span>
+
+                              {p.read}
+                            </p>
+
+                          </div>
 
                         </div>
 
+                        <motion.a
+                          href={`/${p.slug}`}
+                          whileHover={
+                            shouldReduceMotion
+                              ? {}
+                              : { x: 7 }
+                          }
+                          transition={{ duration: 0.25 }}
+                          className="text-[1.15rem] text-[#ef5d39] hover:underline"
+                        >
+                          Read More →
+                        </motion.a>
+
                       </div>
 
-                      <motion.a
-                        href={`/${p.slug}`}
-                        whileHover={
-                          shouldReduceMotion
-                            ? {}
-                            : { x: 7 }
-                        }
-                        transition={{ duration: 0.25 }}
-                        className="text-[1.15rem] text-[#ef5d39] hover:underline"
-                      >
-                        Read More →
-                      </motion.a>
+                    </Reveal>
 
-                    </div>
+                  </motion.article>
 
-                  </Reveal>
-
-                </motion.article>
-
-              ))}
+                ))}
 
             </AnimatePresence>
 
             {/* PAGINATION */}
 
-            <Reveal reducedMotion={shouldReduceMotion}>
+            {!loading &&
+              !error &&
+              filtered.length > POSTS_PER_PAGE && (
 
-              <nav
-                aria-label="Pagination"
-                className="flex items-center justify-center gap-1 pt-4 text-[1.3rem]"
-              >
+                <Reveal reducedMotion={shouldReduceMotion}>
 
-                {pages.map((n, i) =>
-
-                  n === "..." ? (
-
-                    <span
-                      key={i}
-                      className="hidden px-2 text-[#9a9a9a] sm:inline"
-                    >
-                      …
-                    </span>
-
-                  ) : (
+                  <nav
+                    aria-label="Pagination"
+                    className="flex flex-wrap items-center justify-center gap-1 pt-4 text-[1.3rem]"
+                  >
 
                     <motion.button
-                      key={n}
-                      onClick={() => setPage(n)}
-                      aria-current={page === n ? "page" : undefined}
+                      disabled={page === 1}
+                      onClick={() =>
+                        setPage((current) =>
+                          Math.max(1, current - 1)
+                        )
+                      }
                       whileHover={
                         shouldReduceMotion
                           ? {}
-                          : { scale: 1.12, y: -3 }
+                          : { x: -5 }
                       }
-                      whileTap={
-                        shouldReduceMotion
-                          ? {}
-                          : { scale: 0.9 }
-                      }
-                      transition={{ duration: 0.2 }}
-                      className={`flex h-[46px] min-w-[46px] items-center justify-center rounded-full px-2 transition-colors ${
-                        n === 105 ? "hidden sm:flex" : ""
-                      } ${
-                        page === n
-                          ? "bg-[#444] text-white light:bg-[#1c1c1c] light:text-white"
-                          : "hover:bg-[#2a2a2a] light:hover:bg-[#e8e8e8]"
-                      }`}
+                      className="mr-3 px-2 text-[#9a9a9a] hover:text-white disabled:opacity-30 light:hover:text-[#1c1c1c]"
                     >
-                      {n}
+                      ← Previous
                     </motion.button>
 
-                  )
+                    {pages.map((n) => (
 
-                )}
+                      <motion.button
+                        key={n}
+                        onClick={() => setPage(n)}
+                        aria-current={
+                          page === n ? "page" : undefined
+                        }
+                        whileHover={
+                          shouldReduceMotion
+                            ? {}
+                            : { scale: 1.12, y: -3 }
+                        }
+                        whileTap={
+                          shouldReduceMotion
+                            ? {}
+                            : { scale: 0.9 }
+                        }
+                        transition={{ duration: 0.2 }}
+                        className={`flex h-[46px] min-w-[46px] items-center justify-center rounded-full px-2 transition-colors ${page === n
+                            ? "bg-[#444] text-white light:bg-[#1c1c1c] light:text-white"
+                            : "hover:bg-[#2a2a2a] light:hover:bg-[#e8e8e8]"
+                          }`}
+                      >
+                        {n}
+                      </motion.button>
 
-                <motion.button
-                  onClick={() =>
-                    setPage((n) => Math.min(105, Number(n) + 1))
-                  }
-                  whileHover={
-                    shouldReduceMotion
-                      ? {}
-                      : { x: 5 }
-                  }
-                  className="ml-3 px-2 text-[#9a9a9a] hover:text-white light:text-[#666666] light:hover:text-[#1c1c1c]"
-                >
-                  Next →
-                </motion.button>
+                    ))}
 
-              </nav>
+                    <motion.button
+                      disabled={page >= totalPages}
+                      onClick={() =>
+                        setPage((current) =>
+                          Math.min(totalPages, current + 1)
+                        )
+                      }
+                      whileHover={
+                        shouldReduceMotion
+                          ? {}
+                          : { x: 5 }
+                      }
+                      className="ml-3 px-2 text-[#9a9a9a] hover:text-white disabled:opacity-30 light:hover:text-[#1c1c1c]"
+                    >
+                      Next →
+                    </motion.button>
 
-            </Reveal>
+                  </nav>
+
+                </Reveal>
+              )}
 
           </div>
 
@@ -705,38 +863,49 @@ export default function Blog() {
                   Recent Posts
                 </h3>
 
-                <ul className="list-disc space-y-4 pl-5 marker:text-[#777]">
+                {recentPosts.length > 0 ? (
 
-                  {recentPosts.map((r, index) => (
+                  <ul className="list-disc space-y-4 pl-5 marker:text-[#777]">
 
-                    <motion.li
-                      key={r.slug}
-                      initial={
-                        shouldReduceMotion
-                          ? false
-                          : { opacity: 0, x: 20 }
-                      }
-                      whileInView={{ opacity: 1, x: 0 }}
-                      viewport={{ once: false, amount: 0.2 }}
-                      transition={{
-                        ...transition,
-                        delay: index * 0.08,
-                      }}
-                      className="text-[1.3rem] leading-[1.15]"
-                    >
+                    {recentPosts.map((r, index) => (
 
-                      <a
-                        href={`/${r.slug}`}
-                        className="transition-colors hover:text-[#ef5d39]"
+                      <motion.li
+                        key={r.id || r.slug}
+                        initial={
+                          shouldReduceMotion
+                            ? false
+                            : { opacity: 0, x: 20 }
+                        }
+                        whileInView={{ opacity: 1, x: 0 }}
+                        viewport={{
+                          once: false,
+                          amount: 0.2,
+                        }}
+                        transition={{
+                          ...transition,
+                          delay: index * 0.08,
+                        }}
+                        className="text-[1.3rem] leading-[1.15]"
                       >
-                        {r.title}
-                      </a>
 
-                    </motion.li>
+                        <a
+                          href={`/${r.slug}`}
+                          className="transition-colors hover:text-[#ef5d39]"
+                        >
+                          {r.title}
+                        </a>
 
-                  ))}
+                      </motion.li>
 
-                </ul>
+                    ))}
+
+                  </ul>
+
+                ) : (
+                  <p className="text-[1.3rem] text-[#d0d0d0] light:text-[#555555]">
+                    No recent posts.
+                  </p>
+                )}
 
               </div>
 
@@ -778,38 +947,49 @@ export default function Blog() {
                   Categories
                 </h3>
 
-                <ul className="list-disc space-y-3.5 pl-5 marker:text-[#777]">
+                {categories.length > 0 ? (
 
-                  {categories.map((c, index) => (
+                  <ul className="list-disc space-y-3.5 pl-5 marker:text-[#777]">
 
-                    <motion.li
-                      key={c}
-                      initial={
-                        shouldReduceMotion
-                          ? false
-                          : { opacity: 0, x: 20 }
-                      }
-                      whileInView={{ opacity: 1, x: 0 }}
-                      viewport={{ once: false, amount: 0.2 }}
-                      transition={{
-                        ...transition,
-                        delay: index * 0.045,
-                      }}
-                      className="text-[1.3rem]"
-                    >
+                    {categories.map((c, index) => (
 
-                      <a
-                        href={categoryHref(c)}
-                        className="transition-colors hover:text-[#ef5d39]"
+                      <motion.li
+                        key={c}
+                        initial={
+                          shouldReduceMotion
+                            ? false
+                            : { opacity: 0, x: 20 }
+                        }
+                        whileInView={{ opacity: 1, x: 0 }}
+                        viewport={{
+                          once: false,
+                          amount: 0.2,
+                        }}
+                        transition={{
+                          ...transition,
+                          delay: index * 0.045,
+                        }}
+                        className="text-[1.3rem]"
                       >
-                        {c}
-                      </a>
 
-                    </motion.li>
+                        <a
+                          href={categoryHref(c)}
+                          className="transition-colors hover:text-[#ef5d39]"
+                        >
+                          {c}
+                        </a>
 
-                  ))}
+                      </motion.li>
 
-                </ul>
+                    ))}
+
+                  </ul>
+
+                ) : (
+                  <p className="text-[1.3rem] text-[#d0d0d0] light:text-[#555555]">
+                    No categories available.
+                  </p>
+                )}
 
               </div>
 
@@ -829,40 +1009,54 @@ export default function Blog() {
                   Tags
                 </h3>
 
-                <div className="flex flex-wrap gap-x-2 gap-y-2.5">
+                {tags.length > 0 ? (
 
-                  {tags.map(([name, slug], index) => (
+                  <div className="flex flex-wrap gap-x-2 gap-y-2.5">
 
-                    <motion.a
-                      key={slug}
-                      href={`/tag/${slug}`}
-                      initial={
-                        shouldReduceMotion
-                          ? false
-                          : { opacity: 0, scale: 0.85 }
-                      }
-                      whileInView={{
-                        opacity: 1,
-                        scale: 1,
-                      }}
-                      viewport={{ once: false, amount: 0.2 }}
-                      transition={{
-                        ...transition,
-                        delay: index * 0.025,
-                      }}
-                      whileHover={
-                        shouldReduceMotion
-                          ? {}
-                          : { y: -4, scale: 1.05 }
-                      }
-                      className="rounded-full bg-[#2a2a2a] px-4 py-2 text-[1.1rem] transition-colors hover:bg-[#383838] light:bg-[#eeeeee] light:text-[#333333] light:hover:bg-[#e2e2e2]"
-                    >
-                      #{name}
-                    </motion.a>
+                    {tags.map(([name, slug], index) => (
 
-                  ))}
+                      <motion.a
+                        key={slug}
+                        href={`/tag/${slug}`}
+                        initial={
+                          shouldReduceMotion
+                            ? false
+                            : {
+                              opacity: 0,
+                              scale: 0.85,
+                            }
+                        }
+                        whileInView={{
+                          opacity: 1,
+                          scale: 1,
+                        }}
+                        viewport={{
+                          once: false,
+                          amount: 0.2,
+                        }}
+                        transition={{
+                          ...transition,
+                          delay: index * 0.025,
+                        }}
+                        whileHover={
+                          shouldReduceMotion
+                            ? {}
+                            : { y: -4, scale: 1.05 }
+                        }
+                        className="rounded-full bg-[#2a2a2a] px-4 py-2 text-[1.1rem] transition-colors hover:bg-[#383838] light:bg-[#eeeeee] light:text-[#333333] light:hover:bg-[#e2e2e2]"
+                      >
+                        #{name}
+                      </motion.a>
 
-                </div>
+                    ))}
+
+                  </div>
+
+                ) : (
+                  <p className="text-[1.3rem] text-[#d0d0d0] light:text-[#555555]">
+                    No tags available.
+                  </p>
+                )}
 
               </div>
 

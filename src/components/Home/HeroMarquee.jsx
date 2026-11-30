@@ -27,7 +27,7 @@ function MarqueeGroup({ ariaHidden = false }) {
     <div className="flex shrink-0 items-center" aria-hidden={ariaHidden}>
       {Array.from({ length: 4 }).map((_, i) => (
         <div key={i} className="flex shrink-0 items-center">
-          <span className="whitespace-nowrap">{MESSAGE}</span>
+          <span className="whitespace-nowrap text-8xl">{MESSAGE}</span>
           <span
             className="mx-[0.45em] inline-block h-[0.32em] w-[0.32em] shrink-0 rounded-full border-[0.06em] border-white"
             aria-hidden="true"
@@ -64,7 +64,7 @@ export default function HeroMarquee() {
           to   { transform: translateX(-50%); }
         }
         .marquee-track {
-          animation: marquee-rtl 60s linear infinite;
+          animation: marquee-rtl 90s linear infinite;
         }
         @media (max-width: 640px) {
           .marquee-track { animation-duration: 20s; }
@@ -77,7 +77,7 @@ export default function HeroMarquee() {
       {/* Starting image (always underneath, visible for the first 5 seconds) */}
       <img
         src={HERO_IMAGE}
-        alt=""
+        alt="hero image"
         aria-hidden="true"
         className="absolute inset-0 h-full w-full object-cover"
       />
