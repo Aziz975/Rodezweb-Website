@@ -462,38 +462,42 @@ export default function Hero() {
       
 
       {/* ================= WHATSAPP FLOATING BUTTON ================= */}
-      <a
-        href={WHATSAPP_URL}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label="Get Free Consultation for the Project on WhatsApp"
-        className="fixed bottom-5 right-4 z-50 inline-flex items-center gap-2.5 rounded-full bg-[#25d366] px-4 py-3 text-sm font-semibold text-white shadow-lg transition-all duration-300 hover:scale-[1.03] hover:bg-[#20bd5a] sm:right-6 sm:gap-3 sm:px-6 sm:py-3.5 sm:text-base md:bottom-7"
-      >
-        {/* WhatsApp Icon */}
-        <svg
-          viewBox="0 0 24 24"
-          width="29"
-          height="29"
-          className="shrink-0"
-          aria-hidden="true"
-        >
-          <path
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.6"
-            d="M12 3a9 9 0 0 0-7.7 13.6L3 21l4.5-1.2A9 9 0 1 0 12 3Z"
-          />
 
-          <path
-            fill="currentColor"
-            d="M16.4 14.3c-.2-.1-1.3-.6-1.5-.7-.2-.1-.4-.1-.5.1l-.7.9c-.1.2-.3.2-.5.1a6 6 0 0 1-3-2.6c-.2-.3.2-.3.6-1 .1-.1 0-.3 0-.4l-.7-1.6c-.2-.4-.3-.4-.5-.4h-.4a.8.8 0 0 0-.6.3 2.5 2.5 0 0 0-.8 1.9c0 1.1.8 2.2.9 2.3.1.2 1.6 2.5 3.9 3.5 1.5.6 2 .6 2.7.5.4-.1 1.3-.5 1.5-1.1.2-.5.2-1 .1-1.1l-.5-.3Z"
-          />
-        </svg>
-
-        <span className="hidden sm:inline">
-          Get Free Consultation for the Project !
-        </span>
-      </a>
     </div>
   );
 }
+
+
+      {/* ================= WHATSAPP FLOATING BUTTON ================= */}
+      // <a
+      //   href={WHATSAPP_URL}
+      //   target="_blank"
+      //   rel="noopener noreferrer"
+      //   aria-label="Get Free Consultation for the Project on WhatsApp"
+      //   className="fixed bottom-5 right-4 z-50 inline-flex items-center gap-2.5 rounded-full bg-[#25d366] px-4 py-3 text-sm font-semibold text-white shadow-lg transition-all duration-300 hover:scale-[1.03] hover:bg-[#20bd5a] sm:right-6 sm:gap-3 sm:px-6 sm:py-3.5 sm:text-base md:bottom-7"
+      // >
+      //   {/* WhatsApp Icon */}
+      //   <svg
+      //     viewBox="0 0 24 24"
+      //     width="29"
+      //     height="29"
+      //     className="shrink-0"
+      //     aria-hidden="true"
+      //   >
+      //     <path
+      //       fill="none"
+      //       stroke="currentColor"
+      //       strokeWidth="1.6"
+      //       d="M12 3a9 9 0 0 0-7.7 13.6L3 21l4.5-1.2A9 9 0 1 0 12 3Z"
+      //     />
+
+      //     <path
+      //       fill="currentColor"
+      //       d="M16.4 14.3c-.2-.1-1.3-.6-1.5-.7-.2-.1-.4-.1-.5.1l-.7.9c-.1.2-.3.2-.5.1a6 6 0 0 1-3-2.6c-.2-.3.2-.3.6-1 .1-.1 0-.3 0-.4l-.7-1.6c-.2-.4-.3-.4-.5-.4h-.4a.8.8 0 0 0-.6.3 2.5 2.5 0 0 0-.8 1.9c0 1.1.8 2.2.9 2.3.1.2 1.6 2.5 3.9 3.5 1.5.6 2 .6 2.7.5.4-.1 1.3-.5 1.5-1.1.2-.5.2-1 .1-1.1l-.5-.3Z"
+      //     />
+      //   </svg>
+
+      //   <span className="hidden sm:inline">
+      //     Get Free Consultation for the Project !
+      //   </span>
+      // </a>

@@ -876,7 +876,7 @@ export default function Blog() {
 
       {/* WHATSAPP FLOATING BUTTON */}
 
-      <motion.a
+      {/* <motion.a
         href={WHATSAPP_URL}
         target="_blank"
         rel="noopener noreferrer"
@@ -943,7 +943,7 @@ export default function Blog() {
           Get Free Consultation for the Project !
         </span>
 
-      </motion.a>
+      </motion.a> */}
 
     </div>
   );

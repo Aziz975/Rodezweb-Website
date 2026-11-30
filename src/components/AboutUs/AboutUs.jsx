@@ -1524,6 +1524,18 @@
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
 import { Fragment, useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
 
@@ -2071,21 +2083,6 @@ export default function AboutUs() {
                         : "bg-white/55 hover:bg-white/65 lg:grow-[1]"
                     }`}
                   >
-
-                    <motion.div
-                      aria-hidden="true"
-                      className="pointer-events-none absolute -right-12 -top-12 h-36 w-36 rounded-full border border-black/10"
-                      animate={
-                        shouldReduceMotion
-                          ? {}
-                          : { rotate: 360 }
-                      }
-                      transition={{
-                        duration: 25,
-                        repeat: Infinity,
-                        ease: "linear",
-                      }}
-                    />
 
                     {/* Year is a label, the title is the heading */}
                     <p className="au-step-year relative mb-5 text-[2.6rem] font-bold leading-none">
