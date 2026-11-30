@@ -400,7 +400,7 @@ export default function AllServices() {
       </section>
 
       {/* ---------- WhatsApp floating button ---------- */}
-      <motion.a
+      {/* <motion.a
         href={WHATSAPP_URL}
         target="_blank"
         rel="noopener noreferrer"
@@ -440,7 +440,7 @@ export default function AllServices() {
         <span className="hidden md:inline">
           Get Free Consultation for the Project !
         </span>
-      </motion.a>
+      </motion.a> */}
     </div>
   );
 }

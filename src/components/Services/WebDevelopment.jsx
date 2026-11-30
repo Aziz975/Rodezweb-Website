@@ -341,9 +341,13 @@ function Hero() {
           className="hero-zoom absolute inset-0 h-full w-full object-cover"
         />
 
-        <h1 className="relative z-10 text-4xl font-extrabold uppercase tracking-tight text-white sm:text-6xl md:text-7xl">
+        <h2 className="relative z-10 text-4xl font-black uppercase leading-none text-white sm:text-6xl md:text-[4.4rem]">
           <LetterReveal text="Web Development" step={0.05} />
-        </h1>
+        </h2>
+
+        {/* <h2 className="relative z-10 text-4xl font-extrabold uppercase tracking-tight text-white sm:text-6xl md:text-7xl">
+          <LetterReveal text="Web Development" step={0.05} />
+        </h2> */}
       </section>
 
       {/* Intro */}
@@ -605,6 +609,8 @@ function FeatureList() {
           <Reveal key={f.title} variant={i % 2 === 0 ? "left" : "right"} delay={i * 80}>
             <div className="group rounded-lg border border-[#333333] bg-[#262626] px-6 py-6 transition-all duration-300 hover:-translate-y-1 hover:border-[#f0603a] hover:shadow-xl hover:shadow-[#f0603a]/10 light:border-[#e5e5e5] light:bg-white">
               <button
+                onMouseEnter={() => setOpen(i)}
+                onFocus={() => setOpen(i)}
                 onClick={() => setOpen(open === i ? -1 : i)}
                 aria-expanded={open === i}
                 className="grid w-full grid-cols-[1fr_auto] items-center gap-4 text-left md:grid-cols-[320px_1fr_auto]"
@@ -624,9 +630,8 @@ function FeatureList() {
                 </span>
 
                 <FaArrowRight
-                  className={`text-3xl text-[#f0603a] transition-transform duration-300 group-hover:scale-125 ${
-                    open === i ? "" : "-rotate-45"
-                  }`}
+                  className={`text-3xl text-[#f0603a] transition-transform duration-300 group-hover:scale-125 ${open === i ? "" : "-rotate-45"
+                    }`}
                 />
               </button>
 
@@ -812,9 +817,8 @@ function Process() {
                     <div
                       key={s.title}
                       data-step
-                      className={`group flex h-[370px] w-[var(--cw)] shrink-0 flex-col ${
-                        top ? "pt-[55px]" : "pt-[27px]"
-                      }`}
+                      className={`group flex h-[370px] w-[var(--cw)] shrink-0 flex-col ${top ? "pt-[55px]" : "pt-[27px]"
+                        }`}
                     >
                       {top ? (
                         <>

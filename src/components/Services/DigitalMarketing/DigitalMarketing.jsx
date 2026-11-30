@@ -357,7 +357,7 @@ export default function DigitalMarketing() {
 
       {/* ---------- Floating WhatsApp consultation button ---------- */}
 
-      <motion.a
+      {/* <motion.a
         href={WHATSAPP_LINK}
         target="_blank"
         rel="noopener noreferrer"
@@ -383,7 +383,7 @@ export default function DigitalMarketing() {
         <span className="whitespace-nowrap">
           Get Free Consultation for the Project !
         </span>
-      </motion.a>
+      </motion.a> */}
 
       {/* ---------- Technology banner ---------- */}
 
