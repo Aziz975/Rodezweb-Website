@@ -16,6 +16,131 @@ const ACCENT = "bg-[#f0603a]";
 
 const HERO_PARALLAX_IMG = "/images/wp-redesign.png";
 
+/* ---------- MACS SCROLL PARALLAX ---------- */
+
+/* ---------- MACS SCROLL: SPREAD APART + CURSOR RISES FASTER ---------- */
+
+function MacsParallax() {
+  const wrapRef = useRef(null);
+  const leftRef = useRef(null);
+  const rightRef = useRef(null);
+  const cursorRef = useRef(null);
+
+  useEffect(() => {
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const clamp = (v, a, b) => Math.min(Math.max(v, a), b);
+
+    let raf = 0;
+
+    const apply = (p, cursorY, cursorOpacity) => {
+      const wrap = wrapRef.current;
+      if (!wrap) return;
+
+      // shuru mein laptops beech ki taraf ~15% (container width ka) paas
+      const shift = (1 - p) * wrap.offsetWidth * 0.15;
+      // shuru mein thode chhote, final par poore size
+      const scale = 0.88 + 0.12 * p;
+
+      if (leftRef.current)
+        leftRef.current.style.transform = `translate3d(${shift.toFixed(1)}px,0,0) scale(${scale.toFixed(3)})`;
+
+      if (rightRef.current)
+        rightRef.current.style.transform = `translate3d(${(-shift).toFixed(1)}px,0,0) scale(${scale.toFixed(3)})`;
+
+      if (cursorRef.current) {
+        cursorRef.current.style.transform = `translate3d(0,${cursorY.toFixed(1)}px,0)`;
+        cursorRef.current.style.opacity = cursorOpacity.toFixed(2);
+      }
+    };
+
+    const update = () => {
+      raf = 0;
+      const wrap = wrapRef.current;
+      if (!wrap) return;
+
+      const rect = wrap.getBoundingClientRect();
+      const vh = window.innerHeight;
+      const center = rect.top + rect.height / 2;
+
+      // s: negative = section neeche hai, 0 = screen ke center par, positive = upar nikal gaya
+      const s = vh / 2 - center;
+
+      // 0 = laptops paas (section abhi neeche se aa raha hai)
+      // 1 = poore alag (section screen ke center par)
+      const p = clamp(1 + (2 * s) / vh, 0, 1);
+
+      // cursor laptops se tez upar jaata hai
+      const cursorY = -s * 0.4;
+
+      // upar nikalte waqt fade out
+      const cursorOpacity = clamp(1 - (s - 260) / 120, 0, 1);
+
+      apply(p, cursorY, cursorOpacity);
+    };
+
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(update);
+    };
+
+    if (reduce) {
+      apply(1, 0, 1);
+      return;
+    }
+
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      if (raf) cancelAnimationFrame(raf);
+    };
+  }, []);
+
+  const smooth = { transition: "transform 100ms linear, opacity 100ms linear" };
+
+  return (
+    <div
+      ref={wrapRef}
+      className="relative left-1/2 mt-16 aspect-[1140/480] w-[min(100vw,1140px)] -translate-x-1/2"
+    >
+      {/* Left Mac */}
+      <div className="absolute left-0 top-1/2 w-1/2 -translate-y-1/2">
+        <div ref={leftRef} style={smooth} className="will-change-transform">
+          <img
+            src="https://rodezweb.com/wp-content/uploads/2026/06/Left-Mac-1.png"
+            alt="Laptop showing code editor"
+            className="w-full"
+          />
+        </div>
+      </div>
+
+      {/* Right Mac */}
+      <div className="absolute right-0 top-1/2 w-1/2 -translate-y-1/2">
+        <div ref={rightRef} style={smooth} className="will-change-transform">
+          <img
+            src="https://rodezweb.com/wp-content/uploads/2026/06/Right-Mac.png"
+            alt="Laptop showing apps"
+            className="w-full"
+          />
+        </div>
+      </div>
+
+      {/* Cursor */}
+      <div className="absolute left-1/2 top-1/2 z-10 w-[12%] -translate-x-1/2 -translate-y-1/2">
+        <div ref={cursorRef} style={smooth} className="will-change-transform">
+          <img
+            src="https://rodezweb.com/wp-content/uploads/2026/06/cursor.webp"
+            alt=""
+            className="w-full"
+          />
+        </div>
+      </div>
+    </div>
+  );
+}
+
 /* ---------- DATA ---------- */
 
 const features = [
@@ -352,12 +477,25 @@ function Hero() {
 
       {/* Intro */}
       <section className="mx-auto grid max-w-7xl items-center gap-10 px-6 py-16 md:grid-cols-2 md:py-24">
-        <h2 className="text-4xl font-extrabold uppercase leading-[1.05] text-[#fdfaf9] sm:text-5xl lg:text-6xl light:text-[#1c1c1c]">
+        {/* <h2 className="text-4xl font-extrabold uppercase leading-[1.05] text-[#fdfaf9] sm:text-5xl lg:text-6xl light:text-[#1c1c1c]">
           <LetterReveal text="Websites Built To Drive Growth," />
           <span className="mt-3 block text-3xl text-neutral-400 sm:text-4xl light:text-[#777777]">
             <LetterReveal text="Not Just Look Good" delay={0.9} />
           </span>
-        </h2>
+        </h2>  */}
+
+         {/* LEFT CONTENT */}
+          <div>
+            <h2 className="text-[clamp(2.5rem,5.2vw,5rem)] font-bold leading-[1.05] tracking-[-0.045em] text-[#fdfaf9] light:text-[#1c1c1c]">
+              <LetterReveal text="Websites Built To Drive Growth," />
+            </h2>
+
+            <h2 className="mt-5 text-[clamp(1.5rem,2.8vw,2.7rem)] font-bold leading-tight tracking-[-0.04em] text-[#a0a0a0] light:text-[#666666]">
+              Not Just Look Good
+            </h2>
+          </div>
+
+        
 
         <Reveal variant="right" delay={200}>
           <p className="text-justify leading-8 text-[#fdfaf9] light:text-[#555555]">
@@ -489,7 +627,7 @@ function CustomersOnline() {
         </Reveal>
       </div>
 
-      <div className="mt-12 flex items-center justify-center gap-0 overflow-hidden">
+      {/* <div className="mt-12 flex items-center justify-center gap-0 overflow-hidden">
         <Reveal variant="left" delay={200} className="w-1/2 max-w-[520px]">
           <img
             src="https://rodezweb.com/wp-content/uploads/2026/06/Left-Mac-1.png"
@@ -513,7 +651,10 @@ function CustomersOnline() {
             className="float-slow-delay w-full"
           />
         </Reveal>
-      </div>
+      </div> */}
+      <Reveal variant="fade">
+  <MacsParallax />
+</Reveal>
     </section>
   );
 }
