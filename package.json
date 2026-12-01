@@ -11,6 +11,8 @@
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.3.5",
+    "bcrypt": "^6.0.0",
+    "dompurify": "^3.5.0",
     "framer-motion": "^14.14.0",
     "leaflet": "^1.9.4",
     "lucide-react": "^1.76.0",

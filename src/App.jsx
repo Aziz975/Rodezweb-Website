@@ -14,6 +14,11 @@ import Navbar from "./components/Navbar/Navbar";
 import Blog from "./components/blog1/Blog";
 import Footer from "./components/Footer/Footer";
 import WhatsAppButton from "./components/WhatsAppButton/WhatsAppButton";
+import AdminLogin from "./Pages/AdminLogin";
+import AdminBlog from "./Pages/AdminBlog";
+import Blogs from "./Pages/Blogs";
+import BlogPost from "./Pages/BlogPost";
+// import BlogPage from "./Pages/BlogPage";
 
 
 const App = () => {
@@ -27,7 +32,11 @@ const App = () => {
         <Route path="/" element={<Home />} />
         <Route path="/contact" element={<ContactPage />} />
         <Route path="/about" element={<AboutUs />} />
-        <Route path="/blog" element={<Blog />} />
+        <Route path="/blog" element={<Blog/>} />
+        <Route path="/admin" element={<AdminLogin/>}/>
+        <Route path="/admin/dashboard" element={<AdminBlog/>}/>
+        <Route path="/blog" element={<Blogs/>}/>
+        <Route path="/blog:slug" element={<BlogPost/>}/>
 
         {/* Services */}
         <Route path="/services" element={<AllServices />} />
