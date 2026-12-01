@@ -177,8 +177,79 @@ function Reveal({
 // - The animated letters are aria-hidden
 // - The space between words is a real text node OUTSIDE the inline-block word
 //   wrapper, so it no longer collapses ("WeADigitalMarketing..." bug)
+// function LetterReveal({
+//   text,
+//   className = "",
+//   delay = 0,
+//   reducedMotion = false,
+//   as = "h2",
+// }) {
+//   const Tag = motion[as] || motion.h2;
+//   const words = text.split(" ");
+
+//   return (
+//     <Tag
+//       className={className}
+//       initial="hidden"
+//       whileInView="visible"
+//       viewport={{
+//         once: false,
+//         amount: 0.3,
+//         margin: "0px 0px -50px 0px",
+//       }}
+//       variants={{
+//         hidden: {},
+//         visible: {
+//           transition: {
+//             staggerChildren: reducedMotion ? 0 : 0.035,
+//             delayChildren: reducedMotion ? 0 : delay,
+//           },
+//         },
+//       }}
+//     >
+//       <span className="sr-only">{text}</span>
+
+//       <span aria-hidden="true">
+//         {words.map((word, wordIndex) => (
+//           <Fragment key={`${word}-${wordIndex}`}>
+//             <span className="inline-block whitespace-nowrap">
+//               {Array.from(word).map((letter, index) => (
+//                 <motion.span
+//                   key={`${letter}-${index}`}
+//                   className="inline-block"
+//                   variants={{
+//                     hidden: {
+//                       opacity: reducedMotion ? 1 : 0,
+//                       y: reducedMotion ? 0 : 28,
+//                       rotateX: reducedMotion ? 0 : -45,
+//                     },
+//                     visible: {
+//                       opacity: 1,
+//                       y: 0,
+//                       rotateX: 0,
+//                       transition: {
+//                         duration: reducedMotion ? 0 : 0.55,
+//                         ease,
+//                       },
+//                     },
+//                   }}
+//                 >
+//                   {letter}
+//                 </motion.span>
+//               ))}
+//             </span>
+//             {wordIndex !== words.length - 1 && " "}
+//           </Fragment>
+//         ))}
+//       </span>
+//     </Tag>
+//   );
+// }
+
 function LetterReveal({
   text,
+  highlight = "",
+  highlightClassName = "text-[#EF5D39]",
   className = "",
   delay = 0,
   reducedMotion = false,
@@ -186,6 +257,16 @@ function LetterReveal({
 }) {
   const Tag = motion[as] || motion.h2;
   const words = text.split(" ");
+
+  // Find which words belong to the highlighted phrase
+  const highlightWords = highlight ? highlight.split(" ") : [];
+  const start = highlight
+    ? words.findIndex((_, i) =>
+        highlightWords.every((hw, j) => words[i + j] === hw)
+      )
+    : -1;
+  const isHighlighted = (i) =>
+    start !== -1 && i >= start && i < start + highlightWords.length;
 
   return (
     <Tag
@@ -212,7 +293,11 @@ function LetterReveal({
       <span aria-hidden="true">
         {words.map((word, wordIndex) => (
           <Fragment key={`${word}-${wordIndex}`}>
-            <span className="inline-block whitespace-nowrap">
+            <span
+              className={`inline-block whitespace-nowrap ${
+                isHighlighted(wordIndex) ? highlightClassName : ""
+              }`}
+            >
               {Array.from(word).map((letter, index) => (
                 <motion.span
                   key={`${letter}-${index}`}
@@ -335,21 +420,29 @@ export default function AboutUs() {
         <div className="relative z-10 mx-auto max-w-[1500px]">
 
           {/* H1: the one and only page title */}
-          <LetterReveal
+          {/* <LetterReveal
             as="h1"
             text="We Are a Digital Marketing Agency For Visually Compelling Stories."
             reducedMotion={shouldReduceMotion}
             className={`mx-auto max-w-[1200px] ${type.h1}`}
-          />
+          /> */}
 
-          <Reveal
+          <LetterReveal
+  as="h1"
+  text="We Are a Digital Marketing Agency For Visually Compelling Stories."
+  highlight="Digital Marketing Agency"
+  reducedMotion={shouldReduceMotion}
+  className={`mx-auto max-w-[1200px] ${type.h1}`}
+/>
+
+          {/* <Reveal
             delay={0.35}
             reducedMotion={shouldReduceMotion}
           >
             <p className="mx-auto mt-6 max-w-[60ch] text-lg font-light leading-relaxed text-[#d9d9d9] lg:mt-8 light:text-[#555555]">
               Creative thinking. Strategic execution. Digital growth.
             </p>
-          </Reveal>
+          </Reveal> */}
 
         </div>
 
