@@ -395,9 +395,9 @@ export default function AboutUs() {
             className="au-span-all"
             reducedMotion={shouldReduceMotion}
           >
-            <p className="au-label text-[1.4rem] font-light">
+            <h2 className={`self-start ${type.h2Sub}`}>
               Welcome to rodezweb
-            </p>
+            </h2>
           </Reveal>
 
           <div className="au-span-all lg:col-span-2">
@@ -425,7 +425,7 @@ export default function AboutUs() {
 
           </div>
 
-          <Reveal
+          {/* <Reveal
             className="au-span-all"
             direction="left"
             reducedMotion={shouldReduceMotion}
@@ -433,10 +433,10 @@ export default function AboutUs() {
             <h2 className={`self-start ${type.h2Sub}`}>
               Why Choose Us?
             </h2>
-          </Reveal>
+          </Reveal> */}
 
           {/* REASON CARDS */}
-
+{/* 
           {reasons.map((r, i) => (
 
             <motion.article
@@ -480,7 +480,59 @@ export default function AboutUs() {
 
             </motion.article>
 
-          ))}
+          ))} */}
+
+
+{/* WHY CHOOSE US: heading (left column) */}
+<Reveal
+  className="au-span-all"
+  direction="left"
+  reducedMotion={shouldReduceMotion}
+>
+  <h2 className={`self-start ${type.h2Sub}`}>
+    Why You Choose Us?
+  </h2>
+</Reveal>
+
+{/* REASON CARDS: right side, 2 x 2 */}
+<div className="au-span-all grid grid-cols-1 gap-x-[50px] gap-y-10 sm:grid-cols-2 lg:col-span-2 lg:gap-y-[80px]">
+  {reasons.map((r, i) => (
+    <motion.article
+      key={r.title}
+      initial={{
+        opacity: 0,
+        y: shouldReduceMotion ? 0 : 65,
+      }}
+      whileInView={{
+        opacity: 1,
+        y: 0,
+      }}
+      viewport={{
+        once: false,
+        amount: 0.2,
+        margin: "0px 0px -50px 0px",
+      }}
+      transition={{
+        ...transition,
+        delay: shouldReduceMotion ? 0 : i * 0.13,
+      }}
+      whileHover={shouldReduceMotion ? {} : { y: -7 }}
+      className="border-t border-[#4a4a4a] pt-8 light:border-[#dedede]"
+    >
+      <p className="au-reason-no mb-6 text-[1.15rem] font-light leading-normal">
+        Reason <br /> (No. {String(i + 1).padStart(2, "0")})
+      </p>
+
+      <h3 className={`au-reason-title mb-4 ${type.h3}`}>
+        {r.title}
+      </h3>
+
+      <p className="au-body text-[1.15rem] font-light leading-[1.75] text-[#d9d9d9] light:text-[#555555]">
+        {r.text}
+      </p>
+    </motion.article>
+  ))}
+</div>
 
         </div>
 
@@ -493,9 +545,9 @@ export default function AboutUs() {
         <div className="mx-auto max-w-[1620px] border-t border-[#4a4a4a] pt-6 light:border-[#dedede]">
 
           <Reveal reducedMotion={shouldReduceMotion}>
-            <p className="au-label text-[1.4rem] font-light">
+            <h2 className={`self-start ${type.h2Sub}`}>
               Our Journey
-            </p>
+            </h2>
           </Reveal>
 
           <LetterReveal
