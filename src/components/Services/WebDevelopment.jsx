@@ -739,15 +739,133 @@ function Process() {
     }
   };
 
+  // return (
+  //   <section
+  //     className="bg-cover bg-center"
+  //     style={{
+  //       backgroundImage:
+  //         "linear-gradient(rgba(28,28,28,.6),rgba(28,28,28,.6)), url('/images/space-man.png'), opacity(0.)",
+  //     }}
+  //   >
+  //     <div className="grid gap-12 py-16 lg:min-h-[660px] lg:grid-cols-[382px_minmax(0,1fr)] lg:items-center lg:gap-0 lg:py-[90px]">
+  //       <Reveal variant="left">
+  //         <div className="bg-[#262626] px-6 py-12 text-white sm:px-9 sm:py-14">
+  //           <h2 className="text-center text-4xl font-bold leading-tight text-white md:text-5xl">
+  //             <LetterReveal text="From Vision To Launch" />
+  //           </h2>
+
+  //           <p className="mt-8 text-[1.15rem] leading-8 text-white">
+  //             Whether you’re launching a new business or upgrading an existing presence, we create
+  //             websites that align with your objectives and deliver measurable results.
+  //           </p>
+  //         </div>
+  //       </Reveal>
+
+  //       <Reveal variant="right" delay={150} className="min-w-0">
+  //         <div className="relative h-[370px] min-w-0">
+  //           <button
+  //             aria-label="Previous"
+  //             onClick={prev}
+  //             disabled={idx === 0}
+  //             className="absolute left-1 top-[165px] z-20 flex h-[46px] w-[46px] -translate-y-1/2 items-center justify-center rounded-full bg-white text-neutral-900 shadow-md transition hover:scale-110 hover:bg-[#f0603a] hover:text-white disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:scale-100 disabled:hover:bg-white disabled:hover:text-neutral-900 lg:left-[13px] lg:h-[50px] lg:w-[50px]"
+  //           >
+  //             <FaChevronLeft />
+  //           </button>
+
+  //           <div
+  //             ref={viewportRef}
+  //             onTouchStart={onTouchStart}
+  //             onTouchEnd={onTouchEnd}
+  //             className="relative mx-14 h-full overflow-hidden [--cw:240px] [--gap:32px] sm:[--cw:280px] sm:[--gap:40px] lg:ml-[63px] lg:mr-[39px] lg:[--cw:325px] lg:[--gap:50px]"
+  //           >
+  //             <div
+  //               ref={trackRef}
+  //               className="relative flex h-full w-max gap-[var(--gap)] transition-transform duration-500 ease-in-out"
+  //               style={{
+  //                 transform: `translateX(calc(-1 * ${idx} * (var(--cw) + var(--gap))))`,
+  //               }}
+  //             >
+  //               <div
+  //                 aria-hidden="true"
+  //                 className="absolute left-0 right-0 top-[163px] z-0 h-1 bg-[#d5d9e6]"
+  //               />
+
+  //               {steps.map((s, i) => {
+  //                 const top = i % 2 === 0;
+
+  //                 const marker = (
+  //                   <span
+  //                     className={`mx-auto flex h-14 w-14 shrink-0 items-center justify-center rounded-full border-[3px] border-white text-lg font-semibold text-white transition-transform duration-300 group-hover:scale-110 ${ACCENT}`}
+  //                   >
+  //                     {i + 1}
+  //                   </span>
+  //                 );
+
+  //                 const card = (
+  //                   <div className="relative z-10 rounded-md bg-white px-6 py-6 text-center transition-all duration-300 group-hover:-translate-y-1 group-hover:shadow-xl group-hover:shadow-black/30">
+  //                     <h3 className="text-xl text-neutral-900 transition-colors group-hover:text-[#f0603a]">
+  //                       {s.title}
+  //                     </h3>
+
+  //                     <p className="mt-3 text-[15px] leading-relaxed text-slate-500">
+  //                       {s.desc}
+  //                     </p>
+  //                   </div>
+  //                 );
+
+  //                 return (
+  //                   <div
+  //                     key={s.title}
+  //                     data-step
+  //                     className={`group flex h-[370px] w-[var(--cw)] shrink-0 flex-col ${top ? "pt-[55px]" : "pt-[27px]"
+  //                       }`}
+  //                   >
+  //                     {top ? (
+  //                       <>
+  //                         {card}
+  //                         <div className="mt-6">{marker}</div>
+  //                       </>
+  //                     ) : (
+  //                       <>
+  //                         <div className="mb-[22px]">{marker}</div>
+  //                         {card}
+  //                       </>
+  //                     )}
+  //                   </div>
+  //                 );
+  //               })}
+  //             </div>
+  //           </div>
+
+  //           <button
+  //             aria-label="Next"
+  //             onClick={next}
+  //             disabled={idx >= maxIdx}
+  //             className="absolute right-1 top-[165px] z-20 flex h-[46px] w-[46px] -translate-y-1/2 items-center justify-center rounded-full bg-white text-neutral-900 shadow-md transition hover:scale-110 hover:bg-[#f0603a] hover:text-white disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:scale-100 disabled:hover:bg-white disabled:hover:text-neutral-900 lg:right-[15px] lg:h-[50px] lg:w-[50px]"
+  //           >
+  //             <FaChevronRight />
+  //           </button>
+  //         </div>
+  //       </Reveal>
+  //     </div>
+  //   </section>
+  // );
+
+
   return (
-    <section
-      className="bg-cover bg-center"
-      style={{
-        backgroundImage:
-          "linear-gradient(rgba(28,28,28,.6),rgba(28,28,28,.6)), url('/images/process-bg.jpg')",
-      }}
-    >
-      <div className="grid gap-12 py-16 lg:min-h-[660px] lg:grid-cols-[382px_minmax(0,1fr)] lg:items-center lg:gap-0 lg:py-[90px]">
+    <section className="relative overflow-hidden bg-[#1c1c1c]">
+      {/* Blurred, faded background image */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 scale-110 bg-cover bg-center opacity-40 blur-sm"
+        style={{ backgroundImage: "url('/images/space-man.png')" }}
+      />
+
+      {/* Dark overlay */}
+      <div aria-hidden="true" className="absolute inset-0 bg-[#1c1c1c]/50" />
+
+      {/* Content */}
+      <div className="relative z-10 grid gap-12 py-16 lg:min-h-[660px] lg:grid-cols-[382px_minmax(0,1fr)] lg:items-center lg:gap-0 lg:py-[90px]">
         <Reveal variant="left">
           <div className="bg-[#262626] px-6 py-12 text-white sm:px-9 sm:py-14">
             <h2 className="text-center text-4xl font-bold leading-tight text-white md:text-5xl">
@@ -817,8 +935,9 @@ function Process() {
                     <div
                       key={s.title}
                       data-step
-                      className={`group flex h-[370px] w-[var(--cw)] shrink-0 flex-col ${top ? "pt-[55px]" : "pt-[27px]"
-                        }`}
+                      className={`group flex h-[370px] w-[var(--cw)] shrink-0 flex-col ${
+                        top ? "pt-[55px]" : "pt-[27px]"
+                      }`}
                     >
                       {top ? (
                         <>
@@ -851,6 +970,8 @@ function Process() {
     </section>
   );
 }
+
+
 
 /* ---------- WHY CHOOSE ---------- */
 
