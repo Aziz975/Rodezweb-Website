@@ -2,7 +2,7 @@ import React, { useState, useEffect, useRef } from "react";
 import { Banknote, User, Bot, Box } from "lucide-react";
 
 // Add your banner image path later
-const STATS_BG_IMAGE = "/images/shopify-banner.png"; // TODO: put the abstract banner image from the live page here
+const STATS_BG_IMAGE = "/images/image-glasses.png"; // TODO: put the abstract banner image from the live page here
 
 /* ---------- Shared sizing ---------- */
 const SIDE_SPACE = "px-5 sm:px-8 lg:px-[7.5%]";
@@ -51,24 +51,32 @@ const benefits = [
     title: "Generate More Revenue",
     description: "Open new sales channels and increase customer lifetime value.",
     color: "bg-[#29264b] text-[#7774ff]",
+    glow: "rgba(119,116,255,0.18)",
+    borderGlow: "hover:border-[#7774ff]",
   },
   {
     Icon: User,
     title: "Improve Customer Loyalty",
     description: "Stay connected with customers long after the first purchase.",
     color: "bg-[#3a2525] text-[#F45132]",
+    glow: "rgba(244,81,50,0.16)",
+    borderGlow: "hover:border-[#F45132]",
   },
   {
     Icon: Bot,
     title: "Automate Operations",
     description: "Reduce repetitive tasks and free up valuable resources.",
     color: "bg-[#223b3a] text-[#2dd4bf]",
+    glow: "rgba(45,212,191,0.16)",
+    borderGlow: "hover:border-[#2dd4bf]",
   },
   {
     Icon: Box,
     title: "Scale Efficiently",
     description: "Build systems that support growth without adding complexity.",
     color: "bg-[#3a2231] text-[#ec4899]",
+    glow: "rgba(236,72,153,0.16)",
+    borderGlow: "hover:border-[#ec4899]",
   },
 ];
 
@@ -146,8 +154,9 @@ export default function AppBusinessImpact() {
     >
       <div className={WRAP}>
         {/* ================= STATS BANNER ================= */}
-        <div className="relative overflow-hidden rounded-[20px] bg-gradient-to-r from-[#173653] via-[#172d48] to-[#102043]">
-          {/* Background image */}
+        {/* No background color or gradient: only the image is used */}
+        <div className="relative overflow-hidden rounded-[20px]">
+          {/* Background image (covers the full banner) */}
           {STATS_BG_IMAGE && (
             <img
               src={STATS_BG_IMAGE}
@@ -158,11 +167,8 @@ export default function AppBusinessImpact() {
             />
           )}
 
-          {/* Image overlay */}
-          <div className="absolute inset-0 bg-gradient-to-r from-[#173653]/55 via-[#101c35]/25 to-[#101f45]/60" />
-
           {/* Stats content */}
-          <div className="relative z-10 grid grid-cols-1 gap-8 px-6 py-9 sm:grid-cols-2 lg:grid-cols-4 lg:items-center lg:gap-6 lg:px-10 lg:py-10">
+          <div className="relative z-10 grid grid-cols-1 gap-8 px-6 py-9 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6 lg:px-10 lg:py-10">
             {stats.map((stat) => (
               <div key={stat.value} className="text-center">
                 <h3
@@ -219,17 +225,27 @@ export default function AppBusinessImpact() {
         </div>
 
         {/* ================= BENEFITS GRID ================= */}
-        <div className="mt-12 grid grid-cols-1 gap-10 sm:grid-cols-2 sm:gap-8 lg:mt-16 lg:grid-cols-4 lg:gap-10">
-          {benefits.map(({ Icon, title, description, color }) => (
-            <div
+        <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 sm:gap-8 lg:mt-16 xl:grid-cols-4 xl:gap-8">
+          {benefits.map(({ Icon, title, description, color, glow, borderGlow }) => (
+            <article
               key={title}
-              className="group flex flex-col items-center text-center"
+              className={`group relative isolate flex h-full flex-col items-center overflow-hidden rounded-[24px] border border-[#333333] bg-[#232323] px-6 pb-8 pt-8 text-center transition-all duration-500 hover:-translate-y-2 hover:shadow-[0_18px_50px_rgba(0,0,0,0.35)] sm:rounded-[30px] sm:px-7 lg:pt-10 ${borderGlow} light:border-[#eeeeee] light:bg-white light:hover:shadow-[0_18px_45px_rgba(0,0,0,0.10)]`}
+              style={{ "--card-glow": glow }}
             >
+              {/* Background glow on hover */}
+              <div
+                className="pointer-events-none absolute inset-0 -z-10 opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+                style={{
+                  background:
+                    "radial-gradient(circle at 50% 0%, var(--card-glow), transparent 65%)",
+                }}
+              />
+
               {/* Icon circle */}
               <div
-                className={`mb-5 flex h-12 w-12 items-center justify-center rounded-full transition-transform duration-300 group-hover:-translate-y-1 sm:h-14 sm:w-14 lg:h-16 lg:w-16 ${color}`}
+                className={`mb-6 flex h-16 w-16 items-center justify-center rounded-full transition-all duration-500 group-hover:scale-110 group-hover:shadow-[0_0_30px_var(--card-glow)] sm:h-[72px] sm:w-[72px] lg:h-20 lg:w-20 ${color}`}
               >
-                <Icon className="h-5 w-5 lg:h-6 lg:w-6" strokeWidth={1.7} />
+                <Icon className="h-6 w-6 lg:h-7 lg:w-7" strokeWidth={1.7} />
               </div>
 
               {/* Title */}
@@ -242,12 +258,12 @@ export default function AppBusinessImpact() {
 
               {/* Description */}
               <p
-                className="mt-3 max-w-[320px] text-gray-300 light:text-[#666666]"
+                className="mt-3 max-w-[320px] text-gray-300 transition-colors duration-300 group-hover:text-[#eeeeee] light:text-[#666666] light:group-hover:text-[#333333]"
                 style={smallStyle}
               >
                 {description}
               </p>
-            </div>
+            </article>
           ))}
         </div>
       </div>

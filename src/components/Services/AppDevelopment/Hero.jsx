@@ -1,4 +1,3 @@
-
 import { useEffect, useRef } from "react";
 import {
   Apple,
@@ -9,12 +8,12 @@ import {
 // Add your hero image path later
 const HERO_IMAGE = "/images/wp-landing.png";
 
-// Replace with your WhatsApp number (country code + number, no + or spaces)
-const WHATSAPP_URL =
-  "https://wa.me/91XXXXXXXXXX?text=Hi%2C%20I%20want%20a%20free%20consultation%20for%20my%20project";
-
 const FONT_URL =
   "https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap";
+
+// Shared style for the round platform icons (smaller on phones, bigger from sm up)
+const ICON_CIRCLE =
+  "flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#292929] text-white transition-colors hover:bg-[#333333] sm:h-[52px] sm:w-[52px] light:bg-[#eeeeee] light:text-[#1c1c1c] light:hover:bg-[#e2e2e2]";
 
 /* Reusable parallax hook.
    - wrapRef: the section (overflow-hidden)
@@ -83,13 +82,13 @@ export default function Hero() {
   useParallax(techRef, techImgRef, { speed: 0.3, maxRatio: null, centerY: true });
 
   return (
-    <div className="min-h-screen bg-[#1e1e1e] font-['Plus_Jakarta_Sans',system-ui,sans-serif] text-[#fdfaf9] transition-colors duration-300 light:bg-[#fafafa] light:text-[#1c1c1c]">
+    <div className="min-h-screen overflow-x-hidden bg-[#1e1e1e] font-['Plus_Jakarta_Sans',system-ui,sans-serif] text-[#fdfaf9] transition-colors duration-300 light:bg-[#fafafa] light:text-[#1c1c1c]">
       <link rel="stylesheet" href={FONT_URL} />
 
       {/* ================= HERO BANNER ================= */}
       <section
         ref={heroRef}
-        className="relative flex min-h-[230px] items-center justify-center overflow-hidden bg-[#1e1e1e] px-5 sm:min-h-[280px] lg:min-h-[320px]"
+        className="relative flex min-h-[200px] items-center justify-center overflow-hidden bg-[#1e1e1e] px-4 sm:min-h-[260px] sm:px-5 md:min-h-[290px] lg:min-h-[320px] xl:min-h-[360px] 2xl:min-h-[420px]"
       >
         {/* Hero image */}
         {HERO_IMAGE && (
@@ -102,31 +101,31 @@ export default function Hero() {
         )}
 
         {/* Hero title */}
-        <div className="relative z-10 px-4 py-14 text-center sm:py-20">
-          <h1 className="text-[clamp(2rem,7vw,5.8rem)] font-bold leading-[1.1] tracking-[-0.04em] text-white">
+        <div className="relative z-10 w-full px-2 py-10 text-center sm:px-4 sm:py-16 lg:py-20">
+          <h1 className="break-words text-[clamp(1.75rem,7vw,5.8rem)] font-bold leading-[1.1] tracking-[-0.04em] text-white">
             APP DEVELOPMENT
           </h1>
         </div>
       </section>
 
       {/* ================= MAIN CONTENT ================= */}
-      <section className="bg-[#1e1e1e] px-6 py-16 transition-colors duration-300 sm:px-8 sm:py-20 lg:px-[7.2%] lg:py-[130px] light:bg-[#fafafa]">
-        <div className="mx-auto grid max-w-[1600px] grid-cols-1 items-center gap-10 lg:grid-cols-[1.45fr_0.9fr] lg:gap-[6%]">
+      <section className="bg-[#1e1e1e] px-5 py-12 transition-colors duration-300 sm:px-8 sm:py-16 md:py-20 lg:px-[7.2%] lg:py-[110px] xl:py-[130px] light:bg-[#fafafa]">
+        <div className="mx-auto grid max-w-[1600px] grid-cols-1 items-center gap-8 sm:gap-10 lg:grid-cols-[1.45fr_0.9fr] lg:gap-[6%]">
 
           {/* LEFT CONTENT */}
           <div>
-            <h2 className="text-[clamp(2.5rem,5.2vw,5rem)] font-bold leading-[1.05] tracking-[-0.045em] text-[#fdfaf9] light:text-[#1c1c1c]">
+            <h2 className="text-[clamp(2rem,5.2vw,5rem)] font-bold leading-[1.08] tracking-[-0.045em] text-[#fdfaf9] light:text-[#1c1c1c]">
               Your Next Stage of Growth Starts
             </h2>
 
-            <h3 className="mt-5 text-[clamp(1.5rem,2.8vw,2.7rem)] font-bold leading-tight tracking-[-0.04em] text-[#a0a0a0] light:text-[#666666]">
+            <h3 className="mt-4 text-[clamp(1.25rem,2.8vw,2.7rem)] font-bold leading-tight tracking-[-0.04em] text-[#a0a0a0] sm:mt-5 light:text-[#666666]">
               With the Right Application
             </h3>
           </div>
 
           {/* RIGHT CONTENT */}
-          <div className="flex flex-col gap-6 lg:pt-1">
-            <p className="text-[clamp(1rem,1.15vw,1.3rem)] leading-[1.75] text-[#f0eeee] light:text-[#555555]">
+          <div className="flex flex-col gap-5 sm:gap-6 md:max-w-[680px] lg:max-w-none lg:pt-1">
+            <p className="text-[clamp(0.95rem,1.15vw,1.3rem)] leading-[1.7] text-[#f0eeee] sm:leading-[1.75] light:text-[#555555]">
               Custom web and mobile applications designed to streamline
               operations, improve customer experiences, and unlock new
               opportunities for growth.
@@ -135,60 +134,51 @@ export default function Hero() {
             {/* CTA + Platform Icons */}
             <div className="flex flex-wrap items-center gap-3">
 
-              {/* Discovery call button */}
+              {/* Discovery call button: full width on phones, auto width from sm up */}
               <a
                 href="#contact"
-                className="inline-flex items-center justify-center gap-2 rounded-full bg-[#f15a3a] px-5 py-3 text-sm font-medium text-white transition-all duration-300 hover:bg-[#ff704d] hover:shadow-[0_0_25px_rgba(241,90,58,0.2)] sm:px-6 sm:text-base"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#f15a3a] px-5 py-3 text-sm font-medium text-white transition-all duration-300 hover:bg-[#ff704d] hover:shadow-[0_0_25px_rgba(241,90,58,0.2)] sm:w-auto sm:px-6 sm:text-base"
               >
                 Book A Discovery Call
                 <ArrowUpRight size={18} />
               </a>
 
-              {/* Android */}
-              <div
-                title="Android Development"
-                className="flex h-[52px] w-[52px] items-center justify-center rounded-full bg-[#292929] text-white transition-colors hover:bg-[#333333] light:bg-[#eeeeee] light:text-[#1c1c1c] light:hover:bg-[#e2e2e2]"
-              >
-                <Smartphone size={26} strokeWidth={1.8} />
-              </div>
+              {/* Icons stay together in one row on every screen */}
+              <div className="flex items-center gap-2 sm:gap-3">
+                {/* Android */}
+                <div title="Android Development" className={ICON_CIRCLE}>
+                  <Smartphone className="h-[22px] w-[22px] sm:h-[26px] sm:w-[26px]" strokeWidth={1.8} />
+                </div>
 
-              {/* AWS */}
-              <div
-                title="AWS Cloud"
-                className="flex h-[52px] w-[52px] items-center justify-center rounded-full bg-[#292929] text-white transition-colors hover:bg-[#333333] light:bg-[#eeeeee] light:text-[#1c1c1c] light:hover:bg-[#e2e2e2]"
-              >
-                <span className="relative text-[17px] font-bold tracking-tight">
-                  aws
-                  <span className="absolute -bottom-1 left-0 right-0 mx-auto h-[2px] w-[22px] rounded-full bg-[#fdfaf9] light:bg-[#1c1c1c]" />
-                </span>
-              </div>
+                {/* AWS */}
+                <div title="AWS Cloud" className={ICON_CIRCLE}>
+                  <span className="relative text-[15px] font-bold tracking-tight sm:text-[17px]">
+                    aws
+                    <span className="absolute -bottom-1 left-0 right-0 mx-auto h-[2px] w-[22px] rounded-full bg-[#fdfaf9] light:bg-[#1c1c1c]" />
+                  </span>
+                </div>
 
-              {/* App Store */}
-              <div
-                title="App Store"
-                className="flex h-[52px] w-[52px] items-center justify-center rounded-full bg-[#292929] text-white transition-colors hover:bg-[#333333] light:bg-[#eeeeee] light:text-[#1c1c1c] light:hover:bg-[#e2e2e2]"
-              >
-                <svg
-                  viewBox="0 0 24 24"
-                  className="h-[25px] w-[25px]"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                >
-                  <path d="M12 5.5 5 18" />
-                  <path d="m8.5 5.5 7 13" />
-                  <path d="M4.5 14.5h15" />
-                </svg>
-              </div>
+                {/* App Store */}
+                <div title="App Store" className={ICON_CIRCLE}>
+                  <svg
+                    viewBox="0 0 24 24"
+                    className="h-[22px] w-[22px] sm:h-[25px] sm:w-[25px]"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  >
+                    <path d="M12 5.5 5 18" />
+                    <path d="m8.5 5.5 7 13" />
+                    <path d="M4.5 14.5h15" />
+                  </svg>
+                </div>
 
-              {/* Apple */}
-              <div
-                title="Apple Development"
-                className="flex h-[52px] w-[52px] items-center justify-center rounded-full bg-[#292929] text-white transition-colors hover:bg-[#333333] light:bg-[#eeeeee] light:text-[#1c1c1c] light:hover:bg-[#e2e2e2]"
-              >
-                <Apple size={25} fill="currentColor" strokeWidth={1.5} />
+                {/* Apple */}
+                <div title="Apple Development" className={ICON_CIRCLE}>
+                  <Apple className="h-[21px] w-[21px] sm:h-[25px] sm:w-[25px]" fill="currentColor" strokeWidth={1.5} />
+                </div>
               </div>
             </div>
           </div>
@@ -197,60 +187,22 @@ export default function Hero() {
 
       {/* ================= TECHNOLOGY SHOWCASE ================= */}
       {/* Dark space above/below + a wide band showing the middle of the photo (same crop as the live site) */}
-      <section className="w-full bg-[#1d1d1d] pt-12 pb-6 sm:pt-20 sm:pb-10 lg:pt-[130px] lg:pb-[80px]">
+      <section className="w-full bg-[#1d1d1d] pb-6 pt-4 sm:pb-10 sm:pt-12 lg:pb-[80px] lg:pt-[100px] xl:pt-[130px]">
         <div
           ref={techRef}
-          className="relative aspect-[16/9] w-full overflow-hidden sm:aspect-[2/1] lg:aspect-[1900/710]"
+          className="relative aspect-[4/3] w-full overflow-hidden min-[480px]:aspect-[16/9] md:aspect-[2/1] lg:aspect-[1900/710]"
         >
-          {/* full width, taller than the band, centered with top-1/2 so only the middle shows */}
+          {/* full width, centered with top-1/2 so only the middle shows.
+              min-h-full + object-cover make sure the band is always filled, even on tall/narrow screens */}
           <img
             ref={techImgRef}
             src="/images/Smartphone-Display-Layout.png"
             alt="Smartphone display layout showing a custom mobile app home screen"
-            className="absolute left-0 top-1/2 block h-auto w-full max-w-none will-change-transform"
+            className="absolute left-0 top-1/2 block h-auto min-h-full w-full max-w-none object-cover will-change-transform"
             style={{ transform: "translate3d(0, -50%, 0)" }}
           />
         </div>
       </section>
-      
-
-      {/* ================= WHATSAPP FLOATING BUTTON ================= */}
-
     </div>
   );
 }
-
-
-      {/* ================= WHATSAPP FLOATING BUTTON ================= */}
-      // <a
-      //   href={WHATSAPP_URL}
-      //   target="_blank"
-      //   rel="noopener noreferrer"
-      //   aria-label="Get Free Consultation for the Project on WhatsApp"
-      //   className="fixed bottom-5 right-4 z-50 inline-flex items-center gap-2.5 rounded-full bg-[#25d366] px-4 py-3 text-sm font-semibold text-white shadow-lg transition-all duration-300 hover:scale-[1.03] hover:bg-[#20bd5a] sm:right-6 sm:gap-3 sm:px-6 sm:py-3.5 sm:text-base md:bottom-7"
-      // >
-      //   {/* WhatsApp Icon */}
-      //   <svg
-      //     viewBox="0 0 24 24"
-      //     width="29"
-      //     height="29"
-      //     className="shrink-0"
-      //     aria-hidden="true"
-      //   >
-      //     <path
-      //       fill="none"
-      //       stroke="currentColor"
-      //       strokeWidth="1.6"
-      //       d="M12 3a9 9 0 0 0-7.7 13.6L3 21l4.5-1.2A9 9 0 1 0 12 3Z"
-      //     />
-
-      //     <path
-      //       fill="currentColor"
-      //       d="M16.4 14.3c-.2-.1-1.3-.6-1.5-.7-.2-.1-.4-.1-.5.1l-.7.9c-.1.2-.3.2-.5.1a6 6 0 0 1-3-2.6c-.2-.3.2-.3.6-1 .1-.1 0-.3 0-.4l-.7-1.6c-.2-.4-.3-.4-.5-.4h-.4a.8.8 0 0 0-.6.3 2.5 2.5 0 0 0-.8 1.9c0 1.1.8 2.2.9 2.3.1.2 1.6 2.5 3.9 3.5 1.5.6 2 .6 2.7.5.4-.1 1.3-.5 1.5-1.1.2-.5.2-1 .1-1.1l-.5-.3Z"
-      //     />
-      //   </svg>
-
-      //   <span className="hidden sm:inline">
-      //     Get Free Consultation for the Project !
-      //   </span>
-      // </a>
