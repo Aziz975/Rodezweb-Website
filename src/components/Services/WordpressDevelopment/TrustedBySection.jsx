@@ -44,18 +44,18 @@ function Reveal({
                 isInView
                     ? { opacity: 1, y: 0 }
                     : {
-                          opacity: 0,
-                          y: shouldReduceMotion ? 0 : y,
-                      }
+                        opacity: 0,
+                        y: shouldReduceMotion ? 0 : y,
+                    }
             }
             transition={
                 shouldReduceMotion
                     ? { duration: 0 }
                     : {
-                          duration: 0.75,
-                          delay,
-                          ease,
-                      }
+                        duration: 0.75,
+                        delay,
+                        ease,
+                    }
             }
         >
             {children}
@@ -102,27 +102,27 @@ function LetterReveal({
                                 animate={
                                     isInView
                                         ? {
-                                              opacity: 1,
-                                              y: 0,
-                                              rotateX: 0,
-                                          }
+                                            opacity: 1,
+                                            y: 0,
+                                            rotateX: 0,
+                                        }
                                         : {
-                                              opacity: 0,
-                                              y: shouldReduceMotion ? 0 : 22,
-                                              rotateX: shouldReduceMotion ? 0 : -45,
-                                          }
+                                            opacity: 0,
+                                            y: shouldReduceMotion ? 0 : 22,
+                                            rotateX: shouldReduceMotion ? 0 : -45,
+                                        }
                                 }
                                 transition={
                                     shouldReduceMotion
                                         ? { duration: 0 }
                                         : {
-                                              duration: 0.5,
-                                              delay:
-                                                  delay +
-                                                  (wordIndex * 5 + letterIndex) *
-                                                      0.025,
-                                              ease,
-                                          }
+                                            duration: 0.5,
+                                            delay:
+                                                delay +
+                                                (wordIndex * 5 + letterIndex) *
+                                                0.025,
+                                            ease,
+                                        }
                                 }
                             >
                                 {letter}
@@ -140,8 +140,8 @@ function useVisible() {
         window.innerWidth >= 1024
             ? 5
             : window.innerWidth >= 640
-              ? 3
-              : 2;
+                ? 3
+                : 2;
 
     const [v, setV] = useState(get);
 
@@ -233,9 +233,9 @@ function LogoCarousel() {
                                         shouldReduceMotion
                                             ? {}
                                             : {
-                                                  y: -7,
-                                                  scale: 1.025,
-                                              }
+                                                y: -7,
+                                                scale: 1.025,
+                                            }
                                     }
                                     transition={{
                                         duration: 0.35,
@@ -338,9 +338,9 @@ export default function TrustedBySection() {
                                         shouldReduceMotion
                                             ? {}
                                             : {
-                                                  scale: 1.05,
-                                                  y: -3,
-                                              }
+                                                scale: 1.05,
+                                                y: -3,
+                                            }
                                     }
                                     whileTap={
                                         shouldReduceMotion

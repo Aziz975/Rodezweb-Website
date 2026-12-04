@@ -1,4 +1,4 @@
-import { useState, useRef } from "react";
+import { useState, useRef, useEffect } from "react";
 import {
     motion,
     AnimatePresence,
@@ -298,10 +298,24 @@ function Services() {
     const [open, setOpen] = useState(0);
     const shouldReduceMotion = useReducedMotion();
 
+    // Hover-to-open: a short delay stops rows from flickering open/closed
+    // while the mouse moves across the list.
+    const hoverTimer = useRef(null);
+
+    const openOnHover = (i) => {
+        clearTimeout(hoverTimer.current);
+        hoverTimer.current = setTimeout(() => setOpen(i), 150);
+    };
+
+    const cancelHover = () => clearTimeout(hoverTimer.current);
+
+    // clear the timer if the component unmounts
+    useEffect(() => cancelHover, []);
+
     return (
         <section className="bg-[#1c1c1c] text-white light:bg-[#fafafa] light:text-[#1c1c1c] transition-colors duration-300">
             <div className="max-w-6xl mx-auto px-6 pb-20 text-center">
-                <h2 className="text-white light:text-[#1c1c1c] font-bold text-2xl sm:text-4xl uppercase">
+                <h2 className="text-white light:text-[#1c1c1c] font-bold text-2xl sm:text-4xl Camelcase">
                     <LetterReveal>
                         Our WordPress Services
                     </LetterReveal>
@@ -317,9 +331,16 @@ function Services() {
                                         : { y: -3 }
                                 }
                                 transition={{ duration: 0.3, ease }}
+                                // Hover opens the row, but only for a real mouse
+                                // (phones and tablets keep tap-to-toggle)
+                                onPointerEnter={(e) =>
+                                    e.pointerType === "mouse" && openOnHover(i)
+                                }
+                                onPointerLeave={cancelHover}
                                 className="bg-[#262626] light:bg-white border border-transparent light:border-[#e5e5e5] rounded-lg px-6 py-6 transition-colors duration-300"
                             >
                                 <button
+                                    onFocus={() => setOpen(i)} // keyboard users: opens on Tab
                                     onClick={() =>
                                         setOpen(open === i ? -1 : i)
                                     }

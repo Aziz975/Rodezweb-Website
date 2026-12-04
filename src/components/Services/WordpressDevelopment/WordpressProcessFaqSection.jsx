@@ -248,14 +248,16 @@ function Process() {
     };
 
     return (
-        <section
-            className="bg-cover bg-center"
-            style={{
-                backgroundImage:
-                    "linear-gradient(rgba(28,28,28,.6),rgba(28,28,28,.6)), url('/images/wordpress-process-bg.jpg')",
-            }}
-        >
-            <div className="grid gap-12 py-16 lg:min-h-[660px] lg:grid-cols-[382px_minmax(0,1fr)] lg:items-center lg:gap-0 lg:py-[90px]">
+        <section className="relative overflow-hidden bg-cover bg-center">
+            <div
+                aria-hidden="true"
+                className="absolute inset-0 scale-110 bg-cover bg-center blur-[8px]"
+                style={{
+                    backgroundImage:
+                        "linear-gradient(rgba(28,28,28,.6),rgba(28,28,28,.6)), url('/images/wp-ecommerce.png')",
+                }}
+            />
+            <div className="relative z-10 grid gap-12 py-16 lg:min-h-[660px] lg:grid-cols-[382px_minmax(0,1fr)] lg:items-center lg:gap-0 lg:py-[90px]">
 
                 {/* Process introduction card */}
                 <Reveal y={40}>

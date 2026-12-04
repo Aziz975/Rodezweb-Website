@@ -38,10 +38,10 @@ const Reveal = ({
           transition: shouldReduceMotion
             ? { duration: 0 }
             : {
-                duration: 0.7,
-                delay,
-                ease: [0.22, 1, 0.36, 1],
-              },
+              duration: 0.7,
+              delay,
+              ease: [0.22, 1, 0.36, 1],
+            },
         },
       }}
     >
@@ -50,94 +50,20 @@ const Reveal = ({
   );
 };
 
-/* ---------- Letter Reveal Heading ---------- */
-const LetterReveal = ({
-  children,
-  className = "",
-  style = {},
-  align = "center",
-}) => {
-  const ref = useRef(null);
-  const isInView = useInView(ref, {
-    once: false,
-    amount: 0.3,
-  });
-  const shouldReduceMotion = useReducedMotion();
-
-  const words = children.split(" ");
-
-  return (
-    <h2
-      ref={ref}
-      className={className}
-      style={style}
-      aria-label={children}
-    >
-      <span className="sr-only">{children}</span>
-
-      <span
-        aria-hidden="true"
-        className={`inline-flex flex-wrap ${
-          align === "left" ? "justify-start" : "justify-center"
-        }`}
-      >
-        {words.map((word, wordIndex) => (
-          <span
-            key={`${word}-${wordIndex}`}
-            className="mr-[0.25em] inline-flex whitespace-nowrap"
-          >
-            {word.split("").map((letter, letterIndex) => (
-              <motion.span
-                key={`${letter}-${letterIndex}`}
-                initial={{
-                  opacity: shouldReduceMotion ? 1 : 0,
-                  y: shouldReduceMotion ? 0 : 22,
-                  rotateX: shouldReduceMotion ? 0 : -60,
-                }}
-                animate={
-                  isInView
-                    ? {
-                        opacity: 1,
-                        y: 0,
-                        rotateX: 0,
-                      }
-                    : {
-                        opacity: shouldReduceMotion ? 1 : 0,
-                        y: shouldReduceMotion ? 0 : 22,
-                        rotateX: shouldReduceMotion ? 0 : -60,
-                      }
-                }
-                transition={
-                  shouldReduceMotion
-                    ? { duration: 0 }
-                    : {
-                        duration: 0.45,
-                        delay:
-                          wordIndex * 0.12 +
-                          letterIndex * 0.035,
-                        ease: [0.22, 1, 0.36, 1],
-                      }
-                }
-                className="inline-block"
-              >
-                {letter}
-              </motion.span>
-            ))}
-          </span>
-        ))}
-      </span>
-    </h2>
-  );
-};
+/* ---------- Banner title (letter by letter, wraps by word on small screens) ---------- */
+const BANNER_TITLE = "WordPress Development";
 
 /* ---------- Hero Component ---------- */
 export default function Hero() {
   const shouldReduceMotion = useReducedMotion();
 
+  const words = BANNER_TITLE.split(" ");
+  let letterCount = 0; // keeps the animation delay running across words
+
   return (
     <>
       {/* ---------- Banner ---------- */}
-      <section className="relative flex h-40 items-center justify-center overflow-hidden sm:h-52 md:h-[340px]">
+      <section className="relative flex h-40 items-center justify-center overflow-hidden px-4 sm:h-52 md:h-[340px]">
         {/* Background image */}
         <motion.img
           src="/images/space-man.png"
@@ -162,7 +88,7 @@ export default function Hero() {
 
         {/* Hero heading */}
         <motion.h1
-          className="relative z-10 text-center text-4xl font-extrabold uppercase tracking-tight text-white sm:text-6xl md:text-7xl"
+          className="relative z-10 text-center text-[clamp(1.9rem,7vw,4.5rem)] font-extrabold uppercase leading-[1.1] tracking-tight text-white"
           initial={{
             opacity: shouldReduceMotion ? 1 : 0,
             y: shouldReduceMotion ? 0 : 35,
@@ -177,31 +103,42 @@ export default function Hero() {
             ease: [0.22, 1, 0.36, 1],
           }}
         >
-          <span className="sr-only">WordPress Development</span>
+          <span className="sr-only">{BANNER_TITLE}</span>
 
-          <span aria-hidden="true" className="inline-flex">
-            {"WordPress Development".split("").map((letter, i) => (
-              <motion.span
-                key={`${letter}-${i}`}
-                className="inline-block"
-                initial={{
-                  opacity: shouldReduceMotion ? 1 : 0,
-                  y: shouldReduceMotion ? 0 : 25,
-                  rotateX: shouldReduceMotion ? 0 : -60,
-                }}
-                animate={{
-                  opacity: 1,
-                  y: 0,
-                  rotateX: 0,
-                }}
-                transition={{
-                  duration: shouldReduceMotion ? 0 : 0.45,
-                  delay: shouldReduceMotion ? 0 : 0.35 + i * 0.035,
-                  ease: [0.22, 1, 0.36, 1],
-                }}
-              >
-                {letter === " " ? "\u00A0" : letter}
-              </motion.span>
+          {/* flex-wrap lets the two words go on separate lines on narrow phones */}
+          <span
+            aria-hidden="true"
+            className="inline-flex flex-wrap justify-center gap-x-[0.3em]"
+          >
+            {words.map((word, wordIndex) => (
+              <span key={`${word}-${wordIndex}`} className="inline-flex">
+                {word.split("").map((letter, i) => {
+                  const index = letterCount++;
+                  return (
+                    <motion.span
+                      key={`${letter}-${i}`}
+                      className="inline-block"
+                      initial={{
+                        opacity: shouldReduceMotion ? 1 : 0,
+                        y: shouldReduceMotion ? 0 : 25,
+                        rotateX: shouldReduceMotion ? 0 : -60,
+                      }}
+                      animate={{
+                        opacity: 1,
+                        y: 0,
+                        rotateX: 0,
+                      }}
+                      transition={{
+                        duration: shouldReduceMotion ? 0 : 0.45,
+                        delay: shouldReduceMotion ? 0 : 0.35 + index * 0.035,
+                        ease: [0.22, 1, 0.36, 1],
+                      }}
+                    >
+                      {letter}
+                    </motion.span>
+                  );
+                })}
+              </span>
             ))}
           </span>
         </motion.h1>
@@ -209,30 +146,27 @@ export default function Hero() {
 
       {/* ---------- Intro Section ---------- */}
       <section className="bg-[#1c1c1c] text-white light:bg-[#fafafa] light:text-[#1c1c1c]">
-        <div className="mx-auto grid max-w-7xl items-center gap-10 px-6 py-16 md:py-24 lg:grid-cols-[1.4fr_1fr]">
+        <div className="mx-auto grid max-w-[1600px] items-center gap-8 px-5 py-12 sm:gap-10 sm:px-8 sm:py-16 md:py-20 lg:grid-cols-[1.4fr_1fr] lg:gap-[6%] lg:px-[7.2%] lg:py-24">
           {/* Intro heading */}
-          <Reveal>
-            <LetterReveal
-              align="left"
-              className="text-4xl font-extrabold uppercase leading-[1.05] text-white light:text-[#1c1c1c] sm:text-5xl lg:text-6xl"
-            >
+          <div>
+            <h2 className="text-[clamp(2rem,4.4vw,4.25rem)] font-bold leading-[1.08] tracking-[-0.04em] text-[#fdfaf9] light:text-[#1c1c1c]">
               Powerful WordPress Websites Built For Business Growth
-            </LetterReveal>
-          </Reveal>
+            </h2>
+          </div>
 
           {/* Intro content */}
-          <div>
+          <div className="md:max-w-[680px] lg:max-w-none">
             <Reveal delay={0.15}>
-              <p className="text-justify leading-8 text-white light:text-[#555555]">
+              <p className="text-left text-[clamp(0.95rem,1.15vw,1.25rem)] leading-[1.75] text-white light:text-[#555555]">
                 From business websites to high-converting eCommerce stores,
                 we build WordPress solutions that help brands attract
                 customers, generate leads, and scale with confidence.
               </p>
             </Reveal>
 
-            <div className="mt-8 flex flex-wrap items-center gap-3">
-              {/* CTA button */}
-              <Reveal delay={0.25}>
+            <div className="mt-6 flex flex-wrap items-center gap-3 sm:mt-8">
+              {/* CTA button: full width on phones, auto width from sm up */}
+              <Reveal delay={0.25} className="w-full sm:w-auto">
                 <motion.div
                   whileHover={
                     shouldReduceMotion ? {} : { scale: 1.05, y: -3 }
@@ -244,38 +178,38 @@ export default function Hero() {
                 >
                   <Link
                     to="/contact"
-                    className="inline-block rounded-full bg-neutral-800 px-8 py-3 text-white transition-colors duration-300 hover:bg-[#f15a3a] hover:text-white light:bg-[#eeeeee] light:text-[#1c1c1c]"
+                    className="block rounded-full bg-neutral-800 px-8 py-3 text-center text-white transition-colors duration-300 hover:bg-[#f15a3a] hover:text-white sm:inline-block light:bg-[#eeeeee] light:text-[#1c1c1c]"
                   >
                     Book A Discovery Call
                   </Link>
                 </motion.div>
               </Reveal>
 
-              <span className="flex-1" />
-
-              {/* Technology icons */}
-              {[FaWordpress, FaShopify, FaFigma].map((Icon, i) => (
-                <Reveal key={i} delay={0.3 + i * 0.1}>
-                  <motion.span
-                    className="flex h-12 w-12 cursor-pointer items-center justify-center rounded-full bg-neutral-800 text-white transition-colors duration-300 hover:bg-[#f15a3a] hover:text-white light:bg-[#eeeeee] light:text-[#1c1c1c]"
-                    whileHover={
-                      shouldReduceMotion
-                        ? {}
-                        : {
+              {/* Technology icons: always stay together in one row */}
+              <div className="flex items-center gap-2 sm:ml-auto sm:gap-3">
+                {[FaWordpress, FaShopify, FaFigma].map((Icon, i) => (
+                  <Reveal key={i} delay={0.3 + i * 0.1}>
+                    <motion.span
+                      className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-full bg-neutral-800 text-white transition-colors duration-300 hover:bg-[#f15a3a] hover:text-white sm:h-12 sm:w-12 light:bg-[#eeeeee] light:text-[#1c1c1c]"
+                      whileHover={
+                        shouldReduceMotion
+                          ? {}
+                          : {
                             scale: 1.15,
                             rotate: 8,
                             y: -5,
                           }
-                    }
-                    whileTap={
-                      shouldReduceMotion ? {} : { scale: 0.9 }
-                    }
-                    transition={{ duration: 0.3 }}
-                  >
-                    <Icon size={21} />
-                  </motion.span>
-                </Reveal>
-              ))}
+                      }
+                      whileTap={
+                        shouldReduceMotion ? {} : { scale: 0.9 }
+                      }
+                      transition={{ duration: 0.3 }}
+                    >
+                      <Icon size={21} />
+                    </motion.span>
+                  </Reveal>
+                ))}
+              </div>
             </div>
           </div>
         </div>
@@ -294,7 +228,7 @@ export default function Hero() {
             src="/images/wordpress-strip.png"
             alt="WordPress"
             loading="lazy"
-            className="max-h-[710px] w-full object-cover"
+            className="max-h-[710px] min-h-[160px] w-full object-cover"
             initial={{
               scale: shouldReduceMotion ? 1 : 1.06,
             }}
