@@ -1,0 +1,72 @@
+import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
+import AppDevelopment from "./Pages/AppDevelopmentPage";
+import WebDevelopment from "./components/Services/WebDevelopment";
+import DigitalPage from "./Pages/DigitalPage";
+import WordpressPage from "./Pages/WordpressPage";
+import ShopifyDevelopment from "./Pages/ShopifyDevelopmentPage";
+import Home from "./Pages/HomePage";
+import ContactPage from "./components/Contact/ContactPage";
+import AboutUs from "./components/AboutUs/AboutUs";
+
+import AllServices from "./components/Services/AllServices";
+import Navbar from "./components/Navbar/Navbar";
+import Blog from "./components/blog1/Blog";
+import Footer from "./components/Footer/Footer";
+import WhatsAppButton from "./components/WhatsAppButton/WhatsAppButton";
+import AdminLogin from "./Pages/AdminLogin";
+import AdminBlog from "./Pages/AdminBlog";
+import BlogPost from "./Pages/BlogPost";
+import Careers from "./Pages/Careers";
+import AdminCareers from "./Pages/AdminCareers";
+import RouteSeo from "./components/Seo/RouteSeo";
+import ScrollToTop from "./components/ScrollToTop/ScrollToTop";
+
+// The admin area has its own full-screen layout, so the public website's
+// navbar, footer and WhatsApp button are hidden on /admin pages.
+const AppLayout = () => {
+  const { pathname } = useLocation();
+  const isAdmin = pathname === "/admin" || pathname.startsWith("/admin/");
+
+  return (
+    <>
+      <ScrollToTop />
+      <RouteSeo />
+      {!isAdmin && <Navbar />}
+      {!isAdmin && <WhatsAppButton />}
+
+      <Routes>
+        {/* Main Pages */}
+        <Route path="/" element={<Home />} />
+        <Route path="/contact" element={<ContactPage />} />
+        <Route path="/about" element={<AboutUs />} />
+        <Route path="/blog" element={<Blog />} />
+        <Route path="/blog/:slug" element={<BlogPost />} />
+        <Route path="/careers" element={<Careers />} />
+        <Route path="/careers/:slug" element={<Careers />} />
+
+        {/* Admin */}
+        <Route path="/admin" element={<AdminLogin />} />
+        <Route path="/admin/dashboard" element={<AdminBlog />} />
+        <Route path="/admin/careers" element={<AdminCareers />} />
+
+        {/* Services */}
+        <Route path="/services" element={<AllServices />} />
+        <Route path="/services/app-development" element={<AppDevelopment />} />
+        <Route path="/services/web-development" element={<WebDevelopment />} />
+        <Route path="/services/digital-marketing" element={<DigitalPage />} />
+        <Route path="/services/wordpress-development" element={<WordpressPage />} />
+        <Route path="/services/shopify-development" element={<ShopifyDevelopment />} />
+      </Routes>
+
+      {!isAdmin && <Footer />}
+    </>
+  );
+};
+
+const App = () => (
+  <BrowserRouter>
+    <AppLayout />
+  </BrowserRouter>
+);
+
+export default App;

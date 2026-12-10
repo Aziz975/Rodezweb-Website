@@ -1,0 +1,99 @@
+@import "tailwindcss";
+
+@custom-variant light (&:where(.light, .light *));
+
+
+
+*{
+  font-family: "Manrope", sans-serif;
+}
+
+/* ============================================================
+   Site-wide type scale
+   Based on the 2nd section of the Home page (DigitalMarketing.jsx):
+   dot label -> 55px extrabold heading -> large soft paragraph.
+   Use these classes on every page so headings and text match.
+   - Unlayered, so they win over leftover Tailwind size classes.
+   - !important only on sizing, so they also beat old inline
+     style={{ fontSize }} objects. Colours are left to each element.
+   ============================================================ */
+
+/* Banner title written over a hero image (one per service page) */
+.rw-display {
+  font-size: clamp(2.25rem, 1rem + 5vw, 4.5rem) !important;
+  font-weight: 800 !important;
+  line-height: 1.05 !important;
+  letter-spacing: -0.03em !important;
+  text-transform: uppercase;
+}
+
+/* Page title (h1) and section headings (h2) – 55px on desktop */
+.rw-heading {
+  font-size: clamp(2rem, 1.2rem + 3.2vw, 3.4375rem) !important;
+  font-weight: 800 !important;
+  line-height: 1.08 !important;
+  letter-spacing: -0.025em !important;
+  text-transform: none !important;
+  text-wrap: balance;
+}
+
+/* Second line / smaller heading inside a section (large h3) */
+.rw-subheading {
+  font-size: clamp(1.5rem, 1.1rem + 1.4vw, 2rem) !important;
+  font-weight: 800 !important;
+  line-height: 1.2 !important;
+  letter-spacing: -0.02em !important;
+  text-transform: none !important;
+}
+
+/* Titles inside cards, steps, FAQ items */
+.rw-card-title {
+  font-size: clamp(1.125rem, 1rem + 0.5vw, 1.375rem) !important;
+  font-weight: 700 !important;
+  line-height: 1.3 !important;
+  letter-spacing: -0.01em !important;
+  text-transform: none !important;
+}
+
+/* Small label above a heading (pairs with the glowing orange dot) */
+.rw-eyebrow {
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  line-height: 1.4 !important;
+  letter-spacing: 0.025em !important;
+  text-transform: uppercase;
+}
+
+/* Intro paragraph under a heading */
+.rw-lead {
+  font-size: 1.125rem !important;
+  font-weight: 400 !important;
+  line-height: 1.6 !important;
+  letter-spacing: -0.015em !important;
+}
+@media (min-width: 768px) {
+  .rw-lead { font-size: 1.25rem !important; }
+}
+
+/* Normal body text (cards, steps, answers) */
+.rw-text {
+  font-size: clamp(0.9375rem, 0.88rem + 0.25vw, 1.0625rem) !important;
+  line-height: 1.7 !important;
+  letter-spacing: normal !important;
+}
+
+/* Justified text leaves gaps between words; keep paragraphs left-aligned */
+:is(.rw-lead, .rw-text).text-justify {
+  text-align: left;
+}
+
+/* Glowing orange dot used next to .rw-eyebrow labels */
+.rw-dot {
+  display: inline-block;
+  height: 0.625rem;
+  width: 0.625rem;
+  flex-shrink: 0;
+  border-radius: 9999px;
+  background-color: #f05a2d;
+  box-shadow: 0 0 10px 3px rgba(240, 90, 45, 0.6);
+}

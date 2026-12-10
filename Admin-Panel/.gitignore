@@ -1,0 +1,7 @@
+node_modules/
+.env
+.env.*
+!.env.example
+uploads/
+# Candidate résumés (personal data)
+private_uploads/
