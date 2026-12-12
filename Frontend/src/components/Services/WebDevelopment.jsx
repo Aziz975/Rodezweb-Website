@@ -1,5 +1,6 @@
 import { FaMoneyBillAlt, FaRegUser, FaUserAstronaut, FaCube } from "react-icons/fa";
 import { useState, useEffect, useRef } from "react";
+import { motion, useReducedMotion, useScroll, useSpring, useTransform } from "motion/react";
 import { FaDev, FaAws, FaNodeJs, FaWordpress, FaShopify } from "react-icons/fa6";
 import {
   FaCheck,
@@ -334,7 +335,7 @@ function Hero() {
   return (
     <>
       {/* Banner - remains image-based in both themes */}
-      <section className="relative flex h-40 items-center justify-center overflow-hidden bg-cover bg-center sm:h-52 md:h-80">
+      <section data-nav-hero className="relative flex h-40 items-center justify-center overflow-hidden bg-cover bg-center sm:h-52 md:h-80">
         <img
           src="/images/Web-banner.png"
           alt="Web Development Banner"
@@ -456,6 +457,20 @@ function HeroParallaxImage() {
 /* ---------- CUSTOMERS ONLINE ---------- */
 
 function CustomersOnline() {
+  // Scroll progress of the laptops area:
+  // 0 = it just entered at the bottom of the screen, 1 = it is centred.
+  const stageRef = useRef(null);
+  const reduce = useReducedMotion();
+  const { scrollYProgress } = useScroll({ target: stageRef, offset: ["start end", "center center"] });
+  const p = useSpring(scrollYProgress, { stiffness: 110, damping: 24, mass: 0.4 });
+
+  // Laptops: together in the middle -> out to each end
+  const leftX = useTransform(p, [0, 1], ["28%", "-10%"]);
+  const rightX = useTransform(p, [0, 1], ["-28%", "10%"]);
+  // Cursor arrow: from the middle -> up to the top of the area
+  const cursorY = useTransform(p, [0, 1], [40, -170]);
+  const cursorScale = useTransform(p, [0, 1], [0.8, 1.15]);
+
   return (
     <section className="mx-auto max-w-6xl px-6 pt-10 text-center">
       <h2 className="rw-heading text-[#fdfaf9] light:text-[#1c1c1c]">
@@ -489,29 +504,37 @@ function CustomersOnline() {
         </Reveal>
       </div>
 
-      <div className="mt-12 flex items-center justify-center gap-0 overflow-hidden">
+      {/* Scroll-linked: the laptops start together in the middle and slide
+          out to each end; the cursor arrow rises to the top. */}
+      <div ref={stageRef} className="relative mt-12 flex items-center justify-center gap-0 overflow-hidden pt-24 md:pt-32">
         <Reveal variant="left" delay={200} className="w-1/2 max-w-[520px]">
-          <img
-            src="https://rodezweb.com/wp-content/uploads/2026/06/Left-Mac-1.png"
-            alt="Laptop showing code editor"
-            className="float-slow w-full"
-          />
+          <motion.div style={reduce ? undefined : { x: leftX }} className="will-change-transform">
+            <img
+              src="https://rodezweb.com/wp-content/uploads/2026/06/Left-Mac-1.png"
+              alt="Laptop showing code editor"
+              className="float-slow w-full"
+            />
+          </motion.div>
         </Reveal>
 
         <Reveal variant="zoom" delay={500} className="z-10 mx-[-24px] hidden w-20 md:block">
-          <img
-            src="https://rodezweb.com/wp-content/uploads/2026/06/cursor.webp"
-            alt=""
-            className="w-full"
-          />
+          <motion.div style={reduce ? undefined : { y: cursorY, scale: cursorScale }} className="will-change-transform">
+            <img
+              src="https://rodezweb.com/wp-content/uploads/2026/06/cursor.webp"
+              alt=""
+              className="w-full"
+            />
+          </motion.div>
         </Reveal>
 
         <Reveal variant="right" delay={200} className="hidden w-1/2 max-w-[520px] sm:block">
-          <img
-            src="https://rodezweb.com/wp-content/uploads/2026/06/Right-Mac.png"
-            alt="Laptop showing apps"
-            className="float-slow-delay w-full"
-          />
+          <motion.div style={reduce ? undefined : { x: rightX }} className="will-change-transform">
+            <img
+              src="https://rodezweb.com/wp-content/uploads/2026/06/Right-Mac.png"
+              alt="Laptop showing apps"
+              className="float-slow-delay w-full"
+            />
+          </motion.div>
         </Reveal>
       </div>
     </section>

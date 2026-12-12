@@ -1,0 +1,202 @@
+import { useRef, useState } from "react";
+
+/*
+  Showcase under the hero:
+  - A phone in the middle playing a video (muted, looping; tap to unmute).
+  - Project cards travel along an arc behind the phone: they appear at the
+    left edge, rise over the phone and disappear at the right edge.
+  - "Brands We've Grown": two rows of client logos scrolling in opposite
+    directions.
+
+  ── EDIT HERE ───────────────────────────────────────────────────────
+  VIDEO_SRC : the video in the phone (file in /public).
+  CARDS     : images that fly across (any images in /public/images).
+  BRANDS    : client logos for the two scrolling rows.
+*/
+
+const VIDEO_SRC = "/team/insta.mp4";
+
+const CARDS = [
+  "/images/shopify-phone-store.png",
+  "/images/website.png",
+  "/images/wp-ecommerce.png",
+  "/images/Smartphone-Display-Layout.png",
+  "/images/web-modern-design.png",
+  "/images/wp-ecommerce.png",
+
+];
+
+const BRANDS = [
+  { name: "Banyan Paradise", src: "/images/banyan.png" },
+  { name: "Swapna Srushti Water Park", src: "/images/swapna.png" },
+  { name: "Department of Commerce", src: "/images/commerce.png" },
+  { name: "CAP India", src: "/images/cap-India.png" },
+  { name: "Government of Telangana", src: "/images/govrn-telangana.png" },
+  { name: "KJ Institute of Engineering & Technology", src: "/images/kj-institute.png" },
+  { name: "Eye-care Hospital", src: "/images/eyecare.png" },
+  { name: "Sterling Cancer Hospital", src: "/images/sterling.png" },
+  { name: "Client", src: "/images/img1.png" },
+  { name: "Client", src: "/images/img2.png" },
+  { name: "Client", src: "/images/img3.png" },
+  { name: "Client", src: "/images/img4.png" },
+  { name: "Client", src: "/images/img5.png" },
+  { name: "Client", src: "/images/img6.png" },
+];
+
+// Seconds for one card to cross from left to right
+const CARD_DURATION = 36;
+
+const half = Math.ceil(BRANDS.length / 2);
+const ROW_ONE = BRANDS.slice(0, half);
+const ROW_TWO = BRANDS.slice(half);
+
+function LogoRow({ brands, reverse = false }) {
+  // Rendered twice so the -50% loop is seamless
+  const items = [...brands, ...brands];
+  return (
+    <div className="bs-fade overflow-hidden">
+      <ul className={`flex w-max gap-3 sm:gap-4 ${reverse ? "bs-logos-rev" : "bs-logos"}`}>
+        {items.map((brand, i) => (
+          <li
+            key={`${brand.src}-${i}`}
+            aria-hidden={i >= brands.length}
+            className="flex h-[58px] w-[140px] shrink-0 items-center justify-center rounded-xl border border-[color:var(--bs-chip-border)] bg-white px-4 sm:h-[68px] sm:w-[170px]"
+          >
+            <img
+              src={brand.src}
+              alt={i >= brands.length ? "" : brand.name}
+              loading="lazy"
+              className="max-h-[38px] max-w-full object-contain sm:max-h-[44px]"
+            />
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+export default function BrandShowcase() {
+  const videoRef = useRef(null);
+  const [muted, setMuted] = useState(true);
+
+  const toggleSound = () => {
+    const video = videoRef.current;
+    if (!video) return;
+    video.muted = !video.muted;
+    setMuted(video.muted);
+    if (video.paused) video.play().catch(() => { });
+  };
+
+  return (
+    <section className="bs-root w-full overflow-hidden bg-[color:var(--bs-bg)] pb-20 pt-6 text-[color:var(--bs-text)] lg:pb-28">
+      <style>{`
+        .bs-root {
+          --bs-bg: #121212;
+          --bs-text: #ffffff;
+          --bs-chip-border: rgba(255, 255, 255, 0.08);
+        }
+        html.light .bs-root {
+          --bs-bg: #fff8f5;
+          --bs-text: #0d0d0b;
+          --bs-chip-border: rgba(13, 13, 11, 0.12);
+        }
+
+        /* Cards fly along an arc: left edge -> over the phone -> right edge */
+        @keyframes bs-arc {
+          0%     { left: -14%; top: 82%; transform: translate(-50%, -50%) rotate(-32deg); opacity: 0; }
+          8%     { opacity: 1; }
+          12.5%  { left: 6%;   top: 56%; transform: translate(-50%, -50%) rotate(-24deg); }
+          25%    { left: 22%;  top: 32%; transform: translate(-50%, -50%) rotate(-16deg); }
+          37.5%  { left: 36%;  top: 17%; transform: translate(-50%, -50%) rotate(-8deg); }
+          50%    { left: 50%;  top: 12%; transform: translate(-50%, -50%) rotate(0deg); }
+          62.5%  { left: 64%;  top: 17%; transform: translate(-50%, -50%) rotate(8deg); }
+          75%    { left: 78%;  top: 32%; transform: translate(-50%, -50%) rotate(16deg); }
+          87.5%  { left: 94%;  top: 56%; transform: translate(-50%, -50%) rotate(24deg); }
+          92%    { opacity: 1; }
+          100%   { left: 114%; top: 82%; transform: translate(-50%, -50%) rotate(32deg); opacity: 0; }
+        }
+        .bs-card {
+          animation: bs-arc ${CARD_DURATION}s linear infinite;
+        }
+
+        @keyframes bs-scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+        .bs-logos     { animation: bs-scroll 40s linear infinite; }
+        .bs-logos-rev { animation: bs-scroll 40s linear infinite reverse; }
+
+        /* Soft fade at both ends of the logo rows */
+        .bs-fade {
+          -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+                  mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+        }
+
+        /* Reduced motion: freeze everything where it is (cards stay spread on the arc) */
+        @media (prefers-reduced-motion: reduce) {
+          .bs-card, .bs-logos, .bs-logos-rev { animation-play-state: paused; }
+        }
+      `}</style>
+
+      {/* Stage: flying cards + phone */}
+      <div className="relative mx-auto h-[500px] w-full max-w-[1400px] sm:h-[600px] lg:h-[780px]">
+        {/* Cards (behind the phone) */}
+        <div aria-hidden="true" className="absolute inset-0 z-10 translate-y-50">
+          {CARDS.map((src, i) => (
+            <div
+              key={src}
+              className="bs-card absolute h-[110px] w-[110px] overflow-hidden rounded-2xl border-4 border-white bg-white shadow-[0_14px_30px_rgba(0,0,0,0.25)] sm:h-[150px] sm:w-[150px] lg:h-[230px] lg:w-[230px]"
+              style={{ animationDelay: `${-(CARD_DURATION / CARDS.length) * i}s` }}
+            >
+              <img src={src} alt="" loading="lazy" className="h-full w-full object-cover" />
+            </div>
+          ))}
+        </div>
+
+        {/* Phone */}
+        <div className="absolute bottom-0 left-1/2 z-20 w-[240px] -translate-x-1/2 sm:w-[280px] lg:w-[340px]">
+          <div className="relative aspect-[9/17] rounded-[44px] bg-[#0d0d0b] p-[10px] shadow-[0_30px_60px_rgba(0,0,0,0.45)] ring-1 ring-white/15">
+            <div className="relative h-full w-full overflow-hidden rounded-[34px] bg-black">
+              <video
+                ref={videoRef}
+                src={VIDEO_SRC}
+                autoPlay
+                muted
+                loop
+                playsInline
+                preload="metadata"
+                className="h-full w-full object-cover"
+              />
+
+              {/* Dynamic island */}
+              <span className="absolute left-1/2 top-2.5 h-[22px] w-[80px] -translate-x-1/2 rounded-full bg-black" />
+
+              {/* Sound toggle */}
+              <button
+                type="button"
+                onClick={toggleSound}
+                aria-label={muted ? "Turn sound on" : "Turn sound off"}
+                className="absolute bottom-4 right-4 flex h-10 w-10 items-center justify-center rounded-full bg-black/55 text-white backdrop-blur transition-colors hover:bg-black/75"
+              >
+                <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M11 5 6 9H3v6h3l5 4V5z" fill="currentColor" />
+                  {muted ? (
+                    <path d="M22 9l-6 6M16 9l6 6" />
+                  ) : (
+                    <path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13" />
+                  )}
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Brands */}
+      <h2 className="mt-14 px-5 text-center text-[26px] font-bold tracking-tight sm:text-[34px]">
+        Brands We’ve Grown
+      </h2>
+      <div className="mt-8 flex flex-col gap-3 sm:gap-4">
+        <LogoRow brands={ROW_ONE} />
+        <LogoRow brands={ROW_TWO} reverse />
+      </div>
+    </section>
+  );
+}

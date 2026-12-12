@@ -3,10 +3,11 @@ import { Link } from "react-router-dom";
 import { Check } from "lucide-react";
 import {
   motion,
+  useAnimate,
   useInView,
   useReducedMotion,
 } from "motion/react";
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
 
 /* Image sources */
 const HERO_IMG = "";
@@ -215,6 +216,119 @@ const socials = [
   { name: "LinkedIn", href: "#", Icon: LinkedinIcon },
 ];
 
+/* ---------- Hand flicks the turtle ----------
+   Both images are the same shape (about 1.64 : 1), so equal widths make
+   them the same size. Loop while the scene is on screen:
+   1. hand moves in, 2. index finger flicks the turtle's tail,
+   3. turtle shoots straight left out of the section (speed lines behind it),
+   4. hand pulls back, turtle slides back in, repeat.
+   The contact points are fractions of each image (measured on the pictures):
+   - turtle's tail end:           88% across, 52% down
+   - hand's curled index finger:  56% across, 60% down
+*/
+const TURTLE_TAIL = { x: 0.88, y: 0.52 };
+const HAND_FINGER = { x: 0.56, y: 0.6 };
+
+const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+
+function FlickScene() {
+  const [scope, animate] = useAnimate();
+  const inView = useInView(scope, { amount: 0.5 });
+  const reduce = useReducedMotion();
+
+  useEffect(() => {
+    if (!inView || reduce) return;
+    let alive = true;
+
+    const run = async () => {
+      while (alive) {
+        const root = scope.current;
+        const turtle = root?.querySelector("[data-turtle]");
+        const hand = root?.querySelector("[data-hand]");
+        if (!turtle || !hand) return;
+
+        // Distance the hand must travel so its finger meets the tail
+        const t = turtle.getBoundingClientRect();
+        const h = hand.getBoundingClientRect();
+        const hitX = t.left + t.width * TURTLE_TAIL.x - (h.left + h.width * HAND_FINGER.x);
+        // How far left the turtle must go to leave the section completely
+        const exitX = -(t.right - root.getBoundingClientRect().left) - window.innerWidth * 0.5;
+
+        // 1. wind up: hand eases in close to the turtle
+        await animate(hand, { x: hitX * 0.82, rotate: 4 }, { duration: 0.7, ease: [0.22, 1, 0.36, 1] });
+        if (!alive) return;
+        await wait(180);
+
+        // 2. flick: quick snap forward
+        await animate(hand, { x: hitX, rotate: -10 }, { duration: 0.11, ease: "easeIn" });
+        if (!alive) return;
+
+        // 3. turtle shoots left, hand recoils
+        animate("[data-speed]", { opacity: [0, 1, 0], scaleX: [0.3, 1.2, 1.5] }, { duration: 0.55, ease: "easeOut" });
+        animate(hand, { x: hitX * 0.6, rotate: 6 }, { duration: 0.35, ease: "easeOut" });
+        animate(turtle, { x: [0, 10] }, { duration: 0.06 }); // tiny squash/kick before launch
+        await animate(turtle, { x: exitX }, { duration: 0.75, ease: [0.55, 0, 0.75, 0] });
+        if (!alive) return;
+
+        // 4. reset: hand back home, turtle rolls back in from the left
+        animate(hand, { x: 0, rotate: 0 }, { duration: 0.7, ease: [0.22, 1, 0.36, 1] });
+        await wait(500);
+        if (!alive) return;
+        await animate(turtle, { x: [exitX * 0.35, 0], opacity: [0, 1] }, { duration: 0.9, ease: [0.22, 1, 0.36, 1] });
+        await wait(1400);
+      }
+    };
+
+    run();
+    return () => {
+      alive = false;
+    };
+  }, [inView, reduce, animate, scope]);
+
+  return (
+    <div
+      ref={scope}
+      className="relative mx-auto flex w-full max-w-5xl items-center justify-center gap-[4%] sm:gap-[6%]"
+    >
+      {/* Turtle (left) */}
+      <div className="relative w-[46%] max-w-[380px]">
+        {/* Speed lines, shown for a moment when the turtle is flicked */}
+        <span
+          data-speed
+          aria-hidden="true"
+          className="pointer-events-none absolute right-[-6%] top-[30%] flex h-[40%] w-[60%] origin-right flex-col justify-around opacity-0"
+        >
+          {[70, 100, 55].map((w, i) => (
+            <span
+              key={i}
+              className="ml-auto block h-[3px] rounded-full bg-gradient-to-l from-[#f15a3a] to-transparent"
+              style={{ width: `${w}%` }}
+            />
+          ))}
+        </span>
+
+        <img
+          data-turtle
+          src={TURTLE_IMG}
+          alt="Turtle riding a skateboard representing a slow website"
+          className="relative h-auto w-full object-contain will-change-transform"
+        />
+      </div>
+
+      {/* Hand (right), same size as the turtle; lifted a little so the
+          finger lines up with the tail */}
+      <div className="w-[46%] max-w-[380px]" style={{ transform: `translateY(${(TURTLE_TAIL.y - HAND_FINGER.y) * 100}%)` }}>
+        <img
+          data-hand
+          src={HAND_IMG}
+          alt="Hand flicking the turtle away, representing fast, seamless experiences"
+          className="h-auto w-full origin-[80%_70%] object-contain will-change-transform"
+        />
+      </div>
+    </div>
+  );
+}
+
 /* ---------- Main component ---------- */
 
 export default function BeingOnline() {
@@ -257,43 +371,10 @@ export default function BeingOnline() {
           </Reveal>
         </div>
 
-        {/* Turtle + hand images */}
-
-        <div className="mx-auto mt-12 flex max-w-5xl flex-col items-center justify-center gap-10 sm:flex-row sm:items-center sm:gap-12 md:mt-20 lg:gap-28">
-          <Reveal className="w-[min(78%,340px)] sm:w-[40%] sm:max-w-[340px]" delay={0.1}>
-            <motion.div
-              whileHover={shouldReduceMotion ? {} : { y: -10, scale: 1.045, rotate: -1 }}
-              transition={{ type: "spring", stiffness: 180, damping: 14 }}
-            >
-              {TURTLE_IMG ? (
-                <img
-                  src={TURTLE_IMG}
-                  alt="Turtle riding a skateboard representing a slow website"
-                  className="h-auto w-full object-contain"
-                />
-              ) : (
-                <div className="aspect-[5/3] w-full rounded-lg border border-dashed border-white/10 light:border-[#e5e5e5]" />
-              )}
-            </motion.div>
-          </Reveal>
-
-          <Reveal className="w-[min(40%,150px)] sm:w-[52%] sm:max-w-[160px]" delay={0.25}>
-            <motion.div
-              whileHover={shouldReduceMotion ? {} : { y: -10, scale: 1.06, rotate: 2 }}
-              transition={{ type: "spring", stiffness: 180, damping: 14 }}
-            >
-              {HAND_IMG ? (
-                <img
-                  src={HAND_IMG}
-                  alt="Hand making an OK gesture representing fast, seamless experiences"
-                  className="h-auto w-full object-contain"
-                />
-              ) : (
-                <div className="aspect-square w-full rounded-lg border border-dashed border-white/10 light:border-[#e5e5e5]" />
-              )}
-            </motion.div>
-          </Reveal>
-        </div>
+        {/* Turtle + hand: the hand flicks the turtle off to the left */}
+        <Reveal className="mt-12 md:mt-20" delay={0.1}>
+          <FlickScene />
+        </Reveal>
       </section>
 
       {/* ---------- We Create Growth Opportunities ---------- */}

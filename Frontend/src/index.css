@@ -9,6 +9,44 @@
 }
 
 /* ============================================================
+   Pages start at the very top, behind the floating navbar.
+   --nav-h = navbar height incl. its top gap (see Navbar.jsx):
+   64 + 12 = 76px, from sm 64 + 16 = 80px, from lg 76 + 16 = 92px.
+   The first element of every page is pulled up by --nav-h and given a
+   transparent top border of the same size: the page's own background
+   (colour or image) fills that strip, while its content still starts
+   below the navbar. Pages that handle this themselves are marked
+   with data-nav-offset (Home hero, Careers).
+   ============================================================ */
+:root { --nav-h: 76px; }
+@media (min-width: 640px)  { :root { --nav-h: 80px; } }
+@media (min-width: 1024px) { :root { --nav-h: 92px; } }
+
+.site-main > :first-child:not([data-nav-offset]):not(:has([data-nav-hero])) {
+  margin-top: calc(-1 * var(--nav-h));
+  border-top: var(--nav-h) solid transparent;
+  background-origin: border-box;
+}
+
+/* Pages that open with an image banner (service pages): the banner's image
+   fills the strip behind the navbar instead.
+   - The page wrapper (or the banner, if it is the wrapper) is pulled up.
+     The wrapper is pulled, not the banner, because wrappers with
+     overflow-hidden would clip a banner that sticks out above them.
+   - The banner gets extra top padding of the same size. With content-box its
+     own height (h-40, min-h-[461px], ...) stays the visible part below the
+     navbar, and its image (absolute inset-0 or a background image) also
+     covers the padding behind the navbar. */
+.site-main > :first-child:has([data-nav-hero]),
+.site-main > [data-nav-hero]:first-child {
+  margin-top: calc(-1 * var(--nav-h));
+}
+.site-main [data-nav-hero] {
+  box-sizing: content-box;
+  padding-top: var(--nav-h);
+}
+
+/* ============================================================
    Site-wide type scale
    Based on the 2nd section of the Home page (DigitalMarketing.jsx):
    dot label -> 55px extrabold heading -> large soft paragraph.

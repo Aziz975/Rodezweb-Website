@@ -137,7 +137,7 @@ export default function Hero() {
   return (
     <>
       {/* ---------- Banner ---------- */}
-      <section className="relative flex h-40 items-center justify-center overflow-hidden sm:h-52 md:h-[340px]">
+      <section data-nav-hero className="relative flex h-40 items-center justify-center overflow-hidden sm:h-52 md:h-[340px]">
         {/* Background image */}
         <motion.img
           src="/images/space-man.png"

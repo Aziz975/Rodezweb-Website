@@ -6,6 +6,7 @@ export default function Hero() {
   return (
     <>
       <section
+        data-nav-hero
         className="h-40 sm:h-52 md:h-[340px] flex items-center justify-center bg-cover bg-center"
         style={{
           backgroundImage:

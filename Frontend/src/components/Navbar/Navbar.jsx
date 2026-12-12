@@ -1,5 +1,6 @@
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
+import SearchModal from "./SearchModal";
 
 const links = [
   { label: "Home", href: "/" },
@@ -26,7 +27,7 @@ const services = [
 ];
 
 const MoonIcon = () => (
-  <svg viewBox="0 0 24 24" className="h-7 w-7" fill="currentColor">
+  <svg viewBox="0 0 24 24" className="h-6 w-6" fill="currentColor">
     <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z" />
   </svg>
 );
@@ -34,7 +35,7 @@ const MoonIcon = () => (
 const SunIcon = () => (
   <svg
     viewBox="0 0 24 24"
-    className="h-7 w-7"
+    className="h-6 w-6"
     fill="none"
     stroke="currentColor"
     strokeWidth="2"
@@ -48,7 +49,7 @@ const SunIcon = () => (
 const SearchIcon = () => (
   <svg
     viewBox="0 0 24 24"
-    className="h-7 w-7"
+    className="h-6 w-6"
     fill="none"
     stroke="currentColor"
     strokeWidth="1.6"
@@ -83,197 +84,219 @@ const Navbar = () => {
     }
   }, [dark]);
 
+  const closeAll = () => {
+    setOpen(false);
+    setServicesOpen(false);
+  };
+
+  // Search panel: open with the icon, Ctrl/⌘ + K, or "/" (when not typing)
+  const [searchOpen, setSearchOpen] = useState(false);
+  useEffect(() => {
+    const onKey = (e) => {
+      const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) || e.target.isContentEditable;
+      if ((e.key === "k" || e.key === "K") && (e.ctrlKey || e.metaKey)) {
+        e.preventDefault();
+        setSearchOpen((v) => !v);
+      } else if (e.key === "/" && !typing) {
+        e.preventDefault();
+        setSearchOpen(true);
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
+
   const iconBtn =
-    "rounded p-2 text-[#d4d4d4] transition-colors hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#e8552d]";
+    "rounded-full p-2 text-[#d4d4d4] transition-colors hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#e8552d]";
 
   return (
-    <header className="theme-header sticky top-0 z-50 w-full bg-[#1c1c1c] font-['Plus_Jakarta_Sans',sans-serif]">
+    <header className="relative z-50 w-full px-3 pt-3 font-['Plus_Jakarta_Sans',sans-serif] sm:px-5 sm:pt-4">
+      {/* Floating pill bar. "theme-fixed" keeps it dark in both themes */}
+      <div className="theme-fixed relative mx-auto w-full max-w-[1400px]">
+        <nav className="flex h-[64px] items-center justify-between gap-4 rounded-full bg-[#0d0d0b] pl-5 pr-2 ring-1 ring-white/10 shadow-[0_10px_30px_rgba(0,0,0,0.25)] sm:pl-7 lg:h-[76px] lg:pl-9">
 
-      <nav className="mx-auto flex h-[72px] w-full max-w-[1900px] items-center justify-between px-5 sm:px-6 lg:h-[80px] lg:px-6">
+          {/* Logo */}
+          <Link to="/" className="flex shrink-0 items-center" onClick={closeAll}>
+            <img
+              src="/images/rodezlogo.png"
+              alt="Rodex Web Technologies"
+              className="h-9 w-auto object-contain lg:h-10"
+            />
+          </Link>
 
-        {/* Logo */}
-        <Link
-          to="/"
-          className="flex shrink-0 items-center gap-2 text-white"
-          onClick={() => {
-            setOpen(false);
-            setServicesOpen(false);
-          }}
-        >
-          <img
-            src="/images/rodezlogo.png"
-            alt="Rodex Web Technologies"
-            className="h-10 w-auto object-contain"
-          />
-
-        
-        </Link>
-
-        {/* Desktop Navigation */}
-        <ul className="ml-80 hidden flex-1 items-center gap-x-8 pl-8 lg:flex xl:gap-x-[55px] xl:pl-[70px]">
-
-          {links.map((link) => (
-            <li
-              key={link.label}
-              className="relative"
-              onMouseEnter={() => {
-                if (link.dropdown) setServicesOpen(true);
-              }}
-              onMouseLeave={() => {
-                if (link.dropdown) setServicesOpen(false);
-              }}
-            >
-              <Link
-                to={link.href}
-                className="flex items-center font-semibold gap-1 whitespace-nowrap text-[15px] text-white transition-colors hover:text-[#e8552d] xl:text-[15px]"
+          {/* Desktop Navigation (centered) */}
+          <ul className="hidden flex-1 items-center justify-center gap-x-6 lg:flex xl:gap-x-10">
+            {links.map((link) => (
+              <li
+                key={link.label}
+                className="relative"
+                onMouseEnter={() => {
+                  if (link.dropdown) setServicesOpen(true);
+                }}
+                onMouseLeave={() => {
+                  if (link.dropdown) setServicesOpen(false);
+                }}
               >
-                {link.label}
+                <Link
+                  to={link.href}
+                  className="flex items-center gap-1 whitespace-nowrap text-[15px] font-medium text-white transition-colors hover:text-[#e8552d] xl:text-[16px]"
+                >
+                  {link.label}
+                  {link.dropdown && (
+                    <span className="text-[20px] leading-none">+</span>
+                  )}
+                </Link>
 
-                {link.dropdown && (
-                  <span className="text-[22px] leading-none">+</span>
-                )}
-              </Link>
-
-              {/* Services Dropdown */}
-              {link.dropdown && servicesOpen && (
-                <ul className="absolute left-0 top-full w-64 rounded-md bg-[#262626] py-2 shadow-xl">
-
-                  {services.map((service) => (
-                    <li key={service.label}>
-                      <Link
-                        to={service.href}
-                        className="block px-4 py-3 text-sm text-white transition-colors hover:bg-[#333] hover:text-[#e8552d]"
-                        onClick={() => setServicesOpen(false)}
-                      >
-                        {service.label}
-                      </Link>
-                    </li>
-                  ))}
-
-                </ul>
-              )}
-            </li>
-          ))}
-
-        </ul>
-
-        {/* Right Icons */}
-        <div className="flex shrink-0 items-center gap-2 sm:gap-4">
-
-          {/* Theme toggle: moon -> go dark, sun -> go bright */}
-          <button
-            type="button"
-            onClick={() => setDark((value) => !value)}
-            className={iconBtn}
-            aria-label={dark ? "Switch to bright mode" : "Switch to dark mode"}
-            title={dark ? "Bright mode" : "Dark mode"}
-          >
-            {dark ? <SunIcon /> : <MoonIcon />}
-          </button>
-
-          <button
-            type="button"
-            className={iconBtn}
-            aria-label="Search"
-          >
-            <SearchIcon />
-          </button>
-
-          {/* Mobile Menu Button */}
-          <button
-            type="button"
-            onClick={() => setOpen((value) => !value)}
-            className={`${iconBtn} lg:hidden`}
-            aria-label="Toggle menu"
-            aria-expanded={open}
-          >
-            <svg
-              viewBox="0 0 24 24"
-              className="h-7 w-7"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-            >
-              {open ? (
-                <path d="M6 6l12 12M18 6L6 18" />
-              ) : (
-                <path d="M4 7h16M4 12h16M4 17h16" />
-              )}
-            </svg>
-          </button>
-
-        </div>
-      </nav>
-
-      {/* Mobile Navigation */}
-      <div
-        className={`overflow-hidden bg-[#1c1c1c] transition-all duration-300 lg:hidden ${
-          open
-            ? "max-h-[600px] border-t border-white/10"
-            : "max-h-0"
-        }`}
-      >
-        <ul className="flex flex-col px-5 py-3 sm:px-6">
-
-          {links.map((link) => (
-            <li key={link.label}>
-
-              {link.dropdown ? (
-                <>
-                  <button
-                    type="button"
-                    onClick={() => setServicesOpen((value) => !value)}
-                    className="flex w-full items-center justify-between py-3 text-left text-lg text-white"
-                    aria-expanded={servicesOpen}
-                  >
-                    {link.label}
-
-                    <span className="text-2xl leading-none">
-                      {servicesOpen ? "−" : "+"}
-                    </span>
-                  </button>
-
-                  {servicesOpen && (
-                    <ul className="mb-2 ml-3 border-l border-white/15 pl-4">
-
+                {/* Services Dropdown (pt bridges the gap so hover isn't lost) */}
+                {link.dropdown && servicesOpen && (
+                  <div className="absolute left-1/2 top-full w-64 -translate-x-1/2 pt-6">
+                    <ul className="rounded-2xl bg-[#0d0d0b] py-2 shadow-xl ring-1 ring-white/10">
                       {services.map((service) => (
                         <li key={service.label}>
                           <Link
                             to={service.href}
-                            className="block py-2 text-sm text-[#d4d4d4] transition-colors hover:text-[#e8552d]"
-                            onClick={() => {
-                              setOpen(false);
-                              setServicesOpen(false);
-                            }}
+                            className="block px-5 py-3 text-sm text-white transition-colors hover:bg-white/5 hover:text-[#e8552d]"
+                            onClick={() => setServicesOpen(false)}
                           >
                             {service.label}
                           </Link>
                         </li>
                       ))}
-
                     </ul>
-                  )}
-                </>
-              ) : (
-                <Link
-                  to={link.href}
-                  className="block py-3 text-lg text-white transition-colors hover:text-[#e8552d]"
-                  onClick={() => {
-                    setOpen(false);
-                    setServicesOpen(false);
-                  }}
-                >
-                  {link.label}
-                </Link>
-              )}
+                  </div>
+                )}
+              </li>
+            ))}
+          </ul>
 
+          {/* Right side: icons + CTA */}
+          <div className="flex shrink-0 items-center gap-1 sm:gap-2">
+            {/* Theme toggle: moon -> go dark, sun -> go bright */}
+            <button
+              type="button"
+              onClick={() => setDark((value) => !value)}
+              className={iconBtn}
+              aria-label={dark ? "Switch to bright mode" : "Switch to dark mode"}
+              title={dark ? "Bright mode" : "Dark mode"}
+            >
+              {dark ? <SunIcon /> : <MoonIcon />}
+            </button>
+
+            <button
+              type="button"
+              onClick={() => {
+                closeAll();
+                setSearchOpen(true);
+              }}
+              className={iconBtn}
+              aria-label="Search the website"
+              aria-haspopup="dialog"
+              title="Search (Ctrl + K)"
+            >
+              <SearchIcon />
+            </button>
+
+            {/* Mobile Menu Button */}
+            <button
+              type="button"
+              onClick={() => setOpen((value) => !value)}
+              className={`${iconBtn} lg:hidden`}
+              aria-label="Toggle menu"
+              aria-expanded={open}
+            >
+              <svg
+                viewBox="0 0 24 24"
+                className="h-7 w-7"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+              >
+                {open ? (
+                  <path d="M6 6l12 12M18 6L6 18" />
+                ) : (
+                  <path d="M4 7h16M4 12h16M4 17h16" />
+                )}
+              </svg>
+            </button>
+
+            {/* CTA pill */}
+            <Link
+              to="/contact"
+              onClick={closeAll}
+              className="ml-1 hidden h-[48px] items-center whitespace-nowrap rounded-full bg-[#e8552d] px-6 text-[15px] font-semibold text-white transition-colors hover:bg-[#d4471f] sm:inline-flex lg:hidden lg:h-[60px] lg:px-8 lg:text-[16px] xl:inline-flex"
+            >
+              Get a Free Quote
+            </Link>
+          </div>
+        </nav>
+
+        {/* Mobile Navigation (drops down below the pill) */}
+        <div
+          className={`absolute left-0 right-0 top-full mt-2 overflow-hidden rounded-3xl bg-[#0d0d0b] shadow-xl transition-all duration-300 lg:hidden ${
+            open ? "max-h-[640px] ring-1 ring-white/10" : "max-h-0"
+          }`}
+        >
+          <ul className="flex flex-col px-6 py-4">
+            {links.map((link) => (
+              <li key={link.label}>
+                {link.dropdown ? (
+                  <>
+                    <button
+                      type="button"
+                      onClick={() => setServicesOpen((value) => !value)}
+                      className="flex w-full items-center justify-between py-3 text-left text-lg text-white"
+                      aria-expanded={servicesOpen}
+                    >
+                      {link.label}
+                      <span className="text-2xl leading-none">
+                        {servicesOpen ? "−" : "+"}
+                      </span>
+                    </button>
+
+                    {servicesOpen && (
+                      <ul className="mb-2 ml-3 border-l border-white/15 pl-4">
+                        {services.map((service) => (
+                          <li key={service.label}>
+                            <Link
+                              to={service.href}
+                              className="block py-2 text-sm text-[#d4d4d4] transition-colors hover:text-[#e8552d]"
+                              onClick={closeAll}
+                            >
+                              {service.label}
+                            </Link>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                  </>
+                ) : (
+                  <Link
+                    to={link.href}
+                    className="block py-3 text-lg text-white transition-colors hover:text-[#e8552d]"
+                    onClick={closeAll}
+                  >
+                    {link.label}
+                  </Link>
+                )}
+              </li>
+            ))}
+
+            {/* CTA inside the menu on small phones, where the pill has no room */}
+            <li className="pt-3 sm:hidden">
+              <Link
+                to="/contact"
+                onClick={closeAll}
+                className="flex h-[48px] items-center justify-center rounded-full bg-[#e8552d] text-[15px] font-semibold text-white"
+              >
+                Get a Free Quote
+              </Link>
             </li>
-          ))}
-
-        </ul>
+          </ul>
+        </div>
       </div>
 
+      <SearchModal open={searchOpen} onClose={() => setSearchOpen(false)} />
     </header>
   );
 };

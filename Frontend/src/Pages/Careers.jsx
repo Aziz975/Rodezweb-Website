@@ -4,6 +4,7 @@ import { motion, AnimatePresence, useReducedMotion } from "motion/react";
 import {
   Briefcase, MapPin, Clock, GraduationCap, Wallet, Users, X, Search,
   Upload, CheckCircle2, Rocket, HeartHandshake, TrendingUp, Laptop, ArrowRight,
+  FileText, PhoneCall, MessagesSquare, PartyPopper, Mail, Building2,
 } from "lucide-react";
 import { careersApi } from "../lib/api";
 
@@ -12,17 +13,32 @@ import { careersApi } from "../lib/api";
   /careers         -> list of open vacancies
   /careers/:slug   -> same page with that vacancy (and its application form) open
   Vacancies are managed by the admin at /admin/careers.
+
+  Colours: every colour on this page comes from the --cr-* variables in
+  <CareersTheme />, with one set for dark mode and one for bright mode.
+  "text-white" is only used on orange (bg-[#f05a2d]) elements, which the
+  global bright-mode overrides in theme.css leave white on purpose.
 */
 
 const MAX_RESUME_SIZE = 5 * 1024 * 1024;
 const RESUME_TYPES = [".pdf", ".doc", ".docx"];
 const SITE_URL = "https://rodezweb.com";
+const CAREERS_EMAIL = "info@rodezweb.com";
+const OFFICE_COUNT = 6; // 5 in India + Dubai (same as the footer)
 
 const perks = [
   { icon: Rocket, title: "Real Projects, Real Impact", text: "Work on websites, apps and campaigns for brands across industries from your very first week." },
   { icon: TrendingUp, title: "Grow Your Career", text: "Mentorship, regular feedback and clear growth paths help you level up faster." },
   { icon: HeartHandshake, title: "Supportive Team", text: "A friendly, collaborative culture where ideas are heard and good work is recognised." },
   { icon: Laptop, title: "Modern Tools", text: "Build with the latest technologies, frameworks and marketing platforms." },
+];
+
+// Edit these steps to match your real hiring process
+const hiringSteps = [
+  { icon: FileText, title: "Apply Online", text: "Pick a role, fill in the short form and upload your résumé." },
+  { icon: PhoneCall, title: "Intro Call", text: "A quick conversation about you, your experience and the role." },
+  { icon: MessagesSquare, title: "Interview", text: "Meet the team and show us how you think and work." },
+  { icon: PartyPopper, title: "Welcome Aboard", text: "Get your offer and start building great things with us." },
 ];
 
 const emptyForm = {
@@ -34,29 +50,102 @@ const emptyForm = {
 const toLines = (text) =>
   String(text || "").split(/\r?\n/).map((l) => l.replace(/^[\s•\-*]+/, "").trim()).filter(Boolean);
 
-const Label = ({ children }) => (
-  <p className="rw-eyebrow flex items-center gap-2 text-white/90 light:text-[#555555]">
-    <span className="rw-dot" aria-hidden="true" />
+/* ---------------- Theme ---------------- */
+
+function CareersTheme() {
+  return (
+    <style>{`
+      .cr-root, .cr-modal {
+        --cr-bg: #121212;
+        --cr-bg-alt: #171717;
+        --cr-card: #1c1c1c;
+        --cr-card-hover: #222222;
+        --cr-input: #161616;
+        --cr-border: rgba(255, 255, 255, 0.1);
+        --cr-border-strong: rgba(255, 255, 255, 0.2);
+        --cr-text: #ffffff;
+        --cr-muted: #b8b8b8;
+        --cr-subtle: #8c8c8c;
+        --cr-accent: #f05a2d;
+        --cr-accent-soft: rgba(240, 90, 45, 0.14);
+        --cr-accent-text: #ff8a65;
+        --cr-glow: rgba(240, 90, 45, 0.28);
+        --cr-success: #34d399;
+        --cr-success-soft: rgba(52, 211, 153, 0.1);
+        --cr-error: #f87171;
+        --cr-error-soft: rgba(248, 113, 113, 0.1);
+        --cr-overlay: rgba(0, 0, 0, 0.7);
+        --cr-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      }
+      html.light .cr-root, html.light .cr-modal {
+        --cr-bg: #fffaf7;
+        --cr-bg-alt: #fff3ee;
+        --cr-card: #ffffff;
+        --cr-card-hover: #ffffff;
+        --cr-input: #ffffff;
+        --cr-border: rgba(20, 20, 20, 0.1);
+        --cr-border-strong: rgba(20, 20, 20, 0.22);
+        --cr-text: #141414;
+        --cr-muted: #4f4f4f;
+        --cr-subtle: #6b6b6b;
+        --cr-accent: #e8552d;
+        --cr-accent-soft: rgba(232, 85, 45, 0.1);
+        --cr-accent-text: #b83a14;
+        --cr-glow: rgba(240, 90, 45, 0.2);
+        --cr-success: #047857;
+        --cr-success-soft: rgba(4, 120, 87, 0.08);
+        --cr-error: #b91c1c;
+        --cr-error-soft: rgba(185, 28, 28, 0.07);
+        --cr-overlay: rgba(20, 20, 20, 0.45);
+        --cr-shadow: 0 20px 50px rgba(20, 20, 20, 0.12);
+      }
+      .cr-root, .cr-modal { color: var(--cr-text); }
+      .cr-input::placeholder { color: var(--cr-subtle); opacity: 1; }
+      .cr-input:focus {
+        border-color: var(--cr-accent);
+        box-shadow: 0 0 0 3px var(--cr-accent-soft);
+      }
+      .cr-grid-bg {
+        background-image:
+          linear-gradient(var(--cr-border) 1px, transparent 1px),
+          linear-gradient(90deg, var(--cr-border) 1px, transparent 1px);
+        background-size: 56px 56px;
+        -webkit-mask-image: radial-gradient(ellipse at top, #000 20%, transparent 70%);
+                mask-image: radial-gradient(ellipse at top, #000 20%, transparent 70%);
+      }
+    `}</style>
+  );
+}
+
+/* ---------------- Small building blocks ---------------- */
+
+const Badge = ({ children }) => (
+  <span className="inline-flex items-center gap-2 rounded-full bg-[color:var(--cr-accent-soft)] px-4 py-2 text-[13px] font-semibold text-[color:var(--cr-accent-text)]">
+    <span className="h-2 w-2 rounded-full bg-[color:var(--cr-accent)]" aria-hidden="true" />
     {children}
-  </p>
+  </span>
 );
+
+const Accent = ({ children }) => <span className="text-[color:var(--cr-accent)]">{children}</span>;
 
 const Meta = ({ icon: Icon, children }) =>
   children ? (
-    <span className="inline-flex items-center gap-1.5 text-sm text-gray-300 light:text-[#555555]">
-      <Icon size={15} className="text-[#f05a2d]" aria-hidden="true" />
+    <span className="inline-flex items-center gap-1.5 rounded-full border border-[color:var(--cr-border)] px-3 py-1.5 text-[13px] text-[color:var(--cr-muted)]">
+      <Icon size={14} className="text-[color:var(--cr-accent)]" aria-hidden="true" />
       {children}
     </span>
   ) : null;
 
 const inputClass =
-  "w-full rounded-lg border border-white/15 bg-[#1c1c1c] px-4 py-3 text-[15px] text-white outline-none transition placeholder:text-gray-500 focus:border-[#f05a2d] focus:ring-2 focus:ring-[#f05a2d]/25";
+  "cr-input w-full rounded-xl border border-[color:var(--cr-border-strong)] bg-[color:var(--cr-input)] px-4 py-3 text-[15px] text-[color:var(--cr-text)] outline-none transition";
+
+const labelClass = "mb-1.5 block text-sm font-semibold text-[color:var(--cr-text)]";
 
 function Field({ label, name, required, type = "text", value, onChange, error, placeholder, autoComplete }) {
   return (
     <div>
-      <label htmlFor={`f-${name}`} className="mb-1.5 block text-sm font-semibold text-white">
-        {label} {required && <span className="text-[#f05a2d]">*</span>}
+      <label htmlFor={`f-${name}`} className={labelClass}>
+        {label} {required && <span className="text-[color:var(--cr-accent)]">*</span>}
       </label>
       <input
         id={`f-${name}`}
@@ -70,7 +159,7 @@ function Field({ label, name, required, type = "text", value, onChange, error, p
         aria-invalid={Boolean(error)}
         className={inputClass}
       />
-      {error && <p className="mt-1 text-xs text-red-400">{error}</p>}
+      {error && <p className="mt-1 text-xs text-[color:var(--cr-error)]">{error}</p>}
     </div>
   );
 }
@@ -135,10 +224,13 @@ function ApplyForm({ job }) {
 
   if (message.type === "success") {
     return (
-      <div className="rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-6 text-center" role="status">
-        <CheckCircle2 className="mx-auto text-emerald-400" size={40} aria-hidden="true" />
-        <h3 className="rw-card-title mt-3">Application Submitted!</h3>
-        <p className="rw-text mt-2 text-gray-300 light:text-[#555555]">{message.text}</p>
+      <div
+        className="rounded-2xl border border-[color:var(--cr-success)]/30 bg-[color:var(--cr-success-soft)] p-8 text-center"
+        role="status"
+      >
+        <CheckCircle2 className="mx-auto text-[color:var(--cr-success)]" size={44} aria-hidden="true" />
+        <h3 className="rw-card-title mt-3 font-bold text-[color:var(--cr-text)]">Application Submitted!</h3>
+        <p className="rw-text mt-2 text-[color:var(--cr-muted)]">{message.text}</p>
       </div>
     );
   }
@@ -161,7 +253,7 @@ function ApplyForm({ job }) {
       <Field label="Portfolio / GitHub / Website" name="portfolio_url" type="url" value={form.portfolio_url} onChange={update} error={errors.portfolio_url} placeholder="https://..." />
 
       <div>
-        <label htmlFor="f-cover_letter" className="mb-1.5 block text-sm font-semibold text-white">
+        <label htmlFor="f-cover_letter" className={labelClass}>
           Why should we hire you?
         </label>
         <textarea
@@ -177,23 +269,34 @@ function ApplyForm({ job }) {
       </div>
 
       <div>
-        <span className="mb-1.5 block text-sm font-semibold text-white">
-          Résumé <span className="text-[#f05a2d]">*</span>
+        <span className={labelClass}>
+          Résumé <span className="text-[color:var(--cr-accent)]">*</span>
         </span>
         <label
           htmlFor="f-resume"
-          className="flex cursor-pointer flex-col items-center justify-center gap-2 rounded-lg border border-dashed border-white/15 bg-[#1c1c1c] px-4 py-6 text-center transition hover:border-[#f05a2d]"
+          className={`flex cursor-pointer flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed px-4 py-8 text-center transition hover:border-[color:var(--cr-accent)] ${
+            resume
+              ? "border-[color:var(--cr-accent)] bg-[color:var(--cr-accent-soft)]"
+              : "border-[color:var(--cr-border-strong)] bg-[color:var(--cr-input)]"
+          }`}
         >
-          <Upload size={22} className="text-[#f05a2d]" aria-hidden="true" />
-          <span className="text-sm font-semibold text-white">{resume ? resume.name : "Click to upload your résumé"}</span>
-          <span className="text-xs text-gray-400">PDF, DOC or DOCX · max 5 MB</span>
+          <span className="flex h-11 w-11 items-center justify-center rounded-full bg-[color:var(--cr-accent-soft)]">
+            <Upload size={20} className="text-[color:var(--cr-accent)]" aria-hidden="true" />
+          </span>
+          <span className="text-sm font-semibold text-[color:var(--cr-text)]">
+            {resume ? resume.name : "Click to upload your résumé"}
+          </span>
+          <span className="text-xs text-[color:var(--cr-subtle)]">PDF, DOC or DOCX · max 5 MB</span>
         </label>
         <input id="f-resume" ref={fileRef} type="file" accept=".pdf,.doc,.docx" onChange={pickFile} className="sr-only" />
-        {errors.resume && <p className="mt-1 text-xs text-red-400">{errors.resume}</p>}
+        {errors.resume && <p className="mt-1 text-xs text-[color:var(--cr-error)]">{errors.resume}</p>}
       </div>
 
       {message.type === "error" && (
-        <p className="rounded-lg border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-400" role="alert">
+        <p
+          className="rounded-xl border border-[color:var(--cr-error)]/30 bg-[color:var(--cr-error-soft)] px-4 py-3 text-sm text-[color:var(--cr-error)]"
+          role="alert"
+        >
           {message.text}
         </p>
       )}
@@ -201,9 +304,10 @@ function ApplyForm({ job }) {
       <button
         type="submit"
         disabled={sending}
-        className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#f05a2d] px-7 py-3.5 text-[15px] font-bold text-white transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-60 sm:w-fit"
+        className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#f05a2d] px-8 py-3.5 text-[15px] font-bold text-white shadow-[0_10px_25px_rgba(240,90,45,0.35)] transition hover:-translate-y-0.5 hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-60 sm:w-fit"
       >
         {sending ? "Submitting..." : "Submit Application"}
+        {!sending && <ArrowRight size={18} aria-hidden="true" />}
       </button>
     </form>
   );
@@ -235,7 +339,7 @@ function JobModal({ job, onClose }) {
 
   return (
     <motion.div
-      className="fixed inset-0 z-[100] flex items-end justify-center bg-black/70 p-0 backdrop-blur-sm sm:items-center sm:p-6"
+      className="cr-modal fixed inset-0 z-[100] flex items-end justify-center bg-[color:var(--cr-overlay)] p-0 backdrop-blur-sm sm:items-center sm:p-6"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
@@ -250,52 +354,71 @@ function JobModal({ job, onClose }) {
         animate={{ y: 0, opacity: 1 }}
         exit={reduce ? {} : { y: 40, opacity: 0 }}
         transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-        className="relative max-h-[92vh] w-full max-w-3xl overflow-y-auto rounded-t-2xl bg-[#242424] p-6 text-white sm:rounded-2xl sm:p-10"
+        className="relative max-h-[92vh] w-full max-w-3xl overflow-y-auto rounded-t-3xl border border-[color:var(--cr-border)] bg-[color:var(--cr-card)] text-[color:var(--cr-text)] shadow-[var(--cr-shadow)] sm:rounded-3xl"
       >
-        <button
-          ref={closeRef}
-          type="button"
-          onClick={onClose}
-          aria-label="Close"
-          className="absolute right-4 top-4 rounded-full p-2 text-gray-300 transition hover:bg-white/10 hover:text-white"
-        >
-          <X size={22} />
-        </button>
+        {/* Header band */}
+        <div className="relative overflow-hidden border-b border-[color:var(--cr-border)] bg-[color:var(--cr-bg-alt)] p-6 sm:p-10">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -right-20 -top-24 h-64 w-64 rounded-full blur-3xl"
+            style={{ background: "var(--cr-glow)" }}
+          />
+          <button
+            ref={closeRef}
+            type="button"
+            onClick={onClose}
+            aria-label="Close"
+            className="absolute right-4 top-4 z-10 flex h-10 w-10 items-center justify-center rounded-full border border-[color:var(--cr-border)] bg-[color:var(--cr-card)] text-[color:var(--cr-muted)] transition hover:border-[color:var(--cr-accent)] hover:text-[color:var(--cr-accent)]"
+          >
+            <X size={20} />
+          </button>
 
-        <Label>{job.department || "Open Position"}</Label>
-        <h2 id="job-title" className="rw-subheading mt-3 pr-8">{job.title}</h2>
-
-        <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2">
-          <Meta icon={MapPin}>{job.location}</Meta>
-          <Meta icon={Clock}>{job.employment_type}</Meta>
-          <Meta icon={GraduationCap}>{job.experience}</Meta>
-          <Meta icon={Wallet}>{job.salary}</Meta>
-          <Meta icon={Users}>{job.openings > 1 ? `${job.openings} openings` : null}</Meta>
+          <div className="relative">
+            <Badge>{job.department || "Open Position"}</Badge>
+            <h2 id="job-title" className="rw-subheading mt-4 pr-10 font-extrabold text-[color:var(--cr-text)]">
+              {job.title}
+            </h2>
+            <div className="mt-5 flex flex-wrap gap-2">
+              <Meta icon={MapPin}>{job.location}</Meta>
+              <Meta icon={Clock}>{job.employment_type}</Meta>
+              <Meta icon={GraduationCap}>{job.experience}</Meta>
+              <Meta icon={Wallet}>{job.salary}</Meta>
+              <Meta icon={Users}>{job.openings > 1 ? `${job.openings} openings` : null}</Meta>
+            </div>
+          </div>
         </div>
 
-        {sections.map(([title, text, asList]) =>
-          String(text || "").trim() ? (
-            <div key={title} className="mt-8">
-              <h3 className="rw-card-title">{title}</h3>
-              {asList ? (
-                <ul className="mt-3 space-y-2">
-                  {toLines(text).map((line, i) => (
-                    <li key={i} className="rw-text flex gap-3 text-gray-300 light:text-[#555555]">
-                      <span className="mt-[0.6em] h-1.5 w-1.5 shrink-0 rounded-full bg-[#f05a2d]" aria-hidden="true" />
-                      {line}
-                    </li>
-                  ))}
-                </ul>
-              ) : (
-                <p className="rw-text mt-3 whitespace-pre-line text-gray-300 light:text-[#555555]">{text}</p>
-              )}
-            </div>
-          ) : null
-        )}
+        <div className="p-6 sm:p-10">
+          {sections.map(([title, text, asList]) =>
+            String(text || "").trim() ? (
+              <div key={title} className="mb-9">
+                <h3 className="rw-card-title flex items-center gap-3 font-bold text-[color:var(--cr-text)]">
+                  <span className="h-5 w-1 rounded-full bg-[color:var(--cr-accent)]" aria-hidden="true" />
+                  {title}
+                </h3>
+                {asList ? (
+                  <ul className="mt-4 space-y-2.5">
+                    {toLines(text).map((line, i) => (
+                      <li key={i} className="rw-text flex gap-3 text-[color:var(--cr-muted)]">
+                        <CheckCircle2 size={18} className="mt-[0.2em] shrink-0 text-[color:var(--cr-accent)]" aria-hidden="true" />
+                        {line}
+                      </li>
+                    ))}
+                  </ul>
+                ) : (
+                  <p className="rw-text mt-4 whitespace-pre-line text-[color:var(--cr-muted)]">{text}</p>
+                )}
+              </div>
+            ) : null
+          )}
 
-        <div className="mt-10 border-t border-white/10 pt-8">
-          <h3 className="rw-card-title mb-5">Apply For This Position</h3>
-          <ApplyForm job={job} />
+          <div className="rounded-2xl border border-[color:var(--cr-border)] bg-[color:var(--cr-bg-alt)] p-5 sm:p-8">
+            <h3 className="rw-card-title font-bold text-[color:var(--cr-text)]">Apply For This Position</h3>
+            <p className="mb-6 mt-1 text-sm text-[color:var(--cr-subtle)]">
+              Fields marked <span className="text-[color:var(--cr-accent)]">*</span> are required.
+            </p>
+            <ApplyForm job={job} />
+          </div>
         </div>
       </motion.div>
     </motion.div>
@@ -369,81 +492,175 @@ export default function Careers() {
       ? {}
       : { initial: { opacity: 0, y: 30 }, whileInView: { opacity: 1, y: 0 }, viewport: { once: true, amount: 0.2 }, transition: { duration: 0.6, delay, ease: [0.22, 1, 0.36, 1] } };
 
-  return (
-    <div className="min-h-screen w-full overflow-x-hidden bg-[#1c1c1c] pb-24 text-white light:bg-[#fafafa] light:text-[#1c1c1c]">
-      {/* ===================== HERO ===================== */}
-      <section className="mx-auto w-full max-w-[1300px] px-5 pt-12 sm:px-6 lg:pt-20">
-        <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
-          <motion.div {...fade()}>
-            <Label>Careers</Label>
-            <h1 className="rw-heading mt-4">
-              <span className="text-[#f05a2d]">Build The Future</span> <br className="hidden sm:block" />
-              Of Digital With Us
-            </h1>
-            <p className="rw-lead mt-6 max-w-[560px] text-[#fdfaf9] light:text-[#555555]">
-              Join a team of designers, developers and marketers who help businesses{" "}
-              <span className="text-[#f05a2d]">grow online</span>. Do meaningful work, learn every day and{" "}
-              <span className="text-[#f05a2d]">shape your career</span> with us.
-            </p>
-          </motion.div>
+  const stats = [
+    { value: loading ? "–" : jobs.length, label: jobs.length === 1 ? "Open Role" : "Open Roles", icon: Briefcase },
+    { value: loading ? "–" : Math.max(departments.length - 1, 1), label: "Teams Hiring", icon: Users },
+    { value: OFFICE_COUNT, label: "Offices", icon: Building2 },
+  ];
 
-          <a
-            href="#open-positions"
-            className="inline-flex w-fit items-center gap-2 rounded-full bg-[#f05a2d] px-7 py-3.5 text-[15px] font-bold text-white transition hover:brightness-110"
+  return (
+    // Negative top margin + matching padding: the page background also fills
+    // the area behind the floating navbar (same as the Home hero).
+    <div data-nav-offset className="cr-root -mt-[76px] min-h-screen w-full overflow-x-hidden bg-[color:var(--cr-bg)] pb-24 text-[color:var(--cr-text)] sm:-mt-[80px] lg:-mt-[92px]">
+      <CareersTheme />
+
+      {/* ===================== HERO ===================== */}
+      <section className="relative overflow-hidden px-5 pb-20 pt-[140px] sm:px-6 sm:pt-[150px] lg:pb-28 lg:pt-[180px]">
+        <div aria-hidden="true" className="cr-grid-bg pointer-events-none absolute inset-0" />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute left-1/2 top-[-12%] h-[520px] w-[min(1000px,120vw)] -translate-x-1/2 rounded-full blur-3xl"
+          style={{ background: "radial-gradient(closest-side, var(--cr-glow), transparent)" }}
+        />
+
+        <motion.div {...fade()} className="relative mx-auto flex max-w-[980px] flex-col items-center text-center">
+          <Badge>We&apos;re Hiring</Badge>
+          <h1
+            className="mt-7 font-extrabold leading-[1.08] tracking-[-0.035em] text-[color:var(--cr-text)]"
+            style={{ fontSize: "clamp(2.4rem, 1.2rem + 4.4vw, 5rem)" }}
           >
-            View Open Positions <ArrowRight size={18} aria-hidden="true" />
-          </a>
-        </div>
+            Build The Future
+            <br />
+            Of{" "}
+            <span className="relative inline-block">
+              <span className="relative z-10">Digital</span>
+              <span
+                aria-hidden="true"
+                className="absolute inset-x-[-0.12em] bottom-[0.08em] z-0 h-[0.32em] rounded-sm bg-[color:var(--cr-accent)] opacity-35"
+              />
+            </span>{" "}
+            With Us
+          </h1>
+          <p className="rw-lead mt-7 max-w-[640px] text-[color:var(--cr-muted)]">
+            Join a team of designers, developers and marketers who help businesses{" "}
+            <Accent>grow online</Accent>. Do meaningful work, learn every day and{" "}
+            <Accent>shape your career</Accent> with us.
+          </p>
+
+          <div className="mt-10 flex flex-col items-center gap-4 sm:flex-row">
+            <a
+              href="#open-positions"
+              className="inline-flex items-center gap-2 rounded-full bg-[#f05a2d] px-8 py-4 text-[15px] font-bold text-white shadow-[0_12px_30px_rgba(240,90,45,0.35)] transition hover:-translate-y-0.5 hover:brightness-110"
+            >
+              View Open Positions <ArrowRight size={18} aria-hidden="true" />
+            </a>
+            <a
+              href={`mailto:${CAREERS_EMAIL}`}
+              className="inline-flex items-center gap-2 rounded-full border border-[color:var(--cr-border-strong)] bg-[color:var(--cr-card)] px-8 py-4 text-[15px] font-semibold text-[color:var(--cr-text)] transition hover:border-[color:var(--cr-accent)]"
+            >
+              <Mail size={18} className="text-[color:var(--cr-accent)]" aria-hidden="true" />
+              Send Your Résumé
+            </a>
+          </div>
+
+          {/* Stats */}
+          <dl className="mt-14 grid w-full max-w-[720px] grid-cols-3 divide-x divide-[color:var(--cr-border)] rounded-2xl border border-[color:var(--cr-border)] bg-[color:var(--cr-card)] py-5 shadow-[var(--cr-shadow)]">
+            {stats.map(({ value, label, icon: Icon }) => (
+              <div key={label} className="flex flex-col items-center gap-1 px-2">
+                <Icon size={18} className="text-[color:var(--cr-accent)]" aria-hidden="true" />
+                <dd className="text-[26px] font-extrabold leading-none text-[color:var(--cr-text)] sm:text-[32px]">{value}</dd>
+                <dt className="text-[12px] font-medium text-[color:var(--cr-subtle)] sm:text-[13px]">{label}</dt>
+              </div>
+            ))}
+          </dl>
+        </motion.div>
       </section>
 
       {/* ===================== WHY JOIN ===================== */}
-      <section className="mx-auto mt-20 w-full max-w-[1300px] px-5 sm:px-6 lg:mt-28">
-        <Label>Why Join Us</Label>
-        <h2 className="rw-heading mt-4 max-w-[900px]">
-          A Place Where <span className="text-[#f05a2d]">Talent</span> Meets Opportunity
-        </h2>
+      <section className="mx-auto w-full max-w-[1300px] px-5 sm:px-6">
+        <div className="flex flex-col items-center text-center">
+          <Badge>Why Join Us</Badge>
+          <h2 className="rw-heading mt-5 max-w-[820px] text-[color:var(--cr-text)]">
+            A Place Where <Accent>Talent</Accent> Meets Opportunity
+          </h2>
+        </div>
 
-        <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {perks.map(({ icon: Icon, title, text }, i) => (
-            <motion.div key={title} {...fade(i * 0.08)} className="rounded-xl bg-[#242424] p-6">
-              <span className="flex h-12 w-12 items-center justify-center rounded-full bg-[#f05a2d]/15">
-                <Icon size={22} className="text-[#f05a2d]" aria-hidden="true" />
+            <motion.div
+              key={title}
+              {...fade(i * 0.08)}
+              className="group relative overflow-hidden rounded-2xl border border-[color:var(--cr-border)] bg-[color:var(--cr-card)] p-7 transition duration-300 hover:-translate-y-1 hover:border-[color:var(--cr-accent)] hover:shadow-[var(--cr-shadow)]"
+            >
+              <span className="absolute right-5 top-5 text-[42px] font-extrabold leading-none text-[color:var(--cr-border-strong)]">
+                0{i + 1}
               </span>
-              <h3 className="rw-card-title mt-5">{title}</h3>
-              <p className="rw-text mt-2 text-gray-300 light:text-[#555555]">{text}</p>
+              <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#f05a2d] shadow-[0_10px_24px_rgba(240,90,45,0.35)] transition group-hover:rotate-6">
+                <Icon size={24} className="text-white" aria-hidden="true" />
+              </span>
+              <h3 className="rw-card-title mt-6 font-bold text-[color:var(--cr-text)]">{title}</h3>
+              <p className="rw-text mt-2 text-[color:var(--cr-muted)]">{text}</p>
             </motion.div>
           ))}
         </div>
       </section>
 
+      {/* ===================== HIRING PROCESS ===================== */}
+      <section className="mx-auto mt-24 w-full max-w-[1300px] px-5 sm:px-6 lg:mt-32">
+        <div className="rounded-3xl border border-[color:var(--cr-border)] bg-[color:var(--cr-bg-alt)] px-6 py-12 sm:px-10 lg:px-14 lg:py-16">
+          <div className="flex flex-col items-center text-center">
+            <Badge>How We Hire</Badge>
+            <h2 className="rw-heading mt-5 text-[color:var(--cr-text)]">
+              Simple, <Accent>Quick</Accent> &amp; Transparent
+            </h2>
+          </div>
+
+          <ol className="relative mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
+            {/* Connecting line on desktop */}
+            <span
+              aria-hidden="true"
+              className="absolute left-[12%] right-[12%] top-7 hidden h-px bg-[color:var(--cr-border-strong)] lg:block"
+            />
+            {hiringSteps.map(({ icon: Icon, title, text }, i) => (
+              <motion.li key={title} {...fade(i * 0.08)} className="relative flex flex-col items-center text-center">
+                <span className="relative flex h-14 w-14 items-center justify-center rounded-full border border-[color:var(--cr-border-strong)] bg-[color:var(--cr-card)]">
+                  <Icon size={22} className="text-[color:var(--cr-accent)]" aria-hidden="true" />
+                  <span className="absolute -right-1 -top-1 flex h-6 w-6 items-center justify-center rounded-full bg-[#f05a2d] text-[11px] font-bold text-white">
+                    {i + 1}
+                  </span>
+                </span>
+                <h3 className="mt-5 text-[17px] font-bold text-[color:var(--cr-text)]">{title}</h3>
+                <p className="mt-2 max-w-[240px] text-[14px] leading-relaxed text-[color:var(--cr-muted)]">{text}</p>
+              </motion.li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
       {/* ===================== OPEN POSITIONS ===================== */}
-      <section id="open-positions" className="mx-auto mt-20 w-full max-w-[1300px] scroll-mt-24 px-5 sm:px-6 lg:mt-28">
-        <Label>Open Positions</Label>
-        <div className="mt-4 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-          <h2 className="rw-heading">Find Your Next Role</h2>
-          <div className="flex w-full items-center gap-2 rounded-full border border-white/15 px-4 py-2.5 lg:w-[340px]">
-            <Search size={18} className="text-gray-400" aria-hidden="true" />
+      <section id="open-positions" className="mx-auto mt-24 w-full max-w-[1300px] scroll-mt-8 px-5 sm:px-6 lg:mt-32">
+        <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+          <div>
+            <Badge>Open Positions</Badge>
+            <h2 className="rw-heading mt-5 text-[color:var(--cr-text)]">
+              Find Your <Accent>Next Role</Accent>
+            </h2>
+          </div>
+          <div className="flex w-full items-center gap-2 rounded-full border border-[color:var(--cr-border-strong)] bg-[color:var(--cr-card)] px-5 py-3 transition focus-within:border-[color:var(--cr-accent)] lg:w-[360px]">
+            <Search size={18} className="shrink-0 text-[color:var(--cr-subtle)]" aria-hidden="true" />
             <input
               type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search roles or locations"
               aria-label="Search open positions"
-              className="w-full bg-transparent text-[15px] text-white outline-none placeholder:text-gray-500"
+              className="cr-input w-full bg-transparent text-[15px] text-[color:var(--cr-text)] outline-none focus:shadow-none"
             />
           </div>
         </div>
 
         {departments.length > 2 && (
-          <div className="mt-6 flex flex-wrap gap-2" role="group" aria-label="Filter by department">
+          <div className="mt-7 flex flex-wrap gap-2" role="group" aria-label="Filter by department">
             {departments.map((d) => (
               <button
                 key={d}
                 type="button"
                 onClick={() => setDepartment(d)}
                 aria-pressed={department === d}
-                className={`rounded-full px-4 py-2 text-sm font-semibold transition ${
-                  department === d ? "bg-[#f05a2d] text-white" : "bg-[#242424] text-white hover:brightness-110"
+                className={`rounded-full border px-5 py-2 text-sm font-semibold transition ${
+                  department === d
+                    ? "border-transparent bg-[#f05a2d] text-white shadow-[0_8px_20px_rgba(240,90,45,0.3)]"
+                    : "border-[color:var(--cr-border-strong)] bg-[color:var(--cr-card)] text-[color:var(--cr-text)] hover:border-[color:var(--cr-accent)]"
                 }`}
               >
                 {d}
@@ -453,26 +670,40 @@ export default function Careers() {
         )}
 
         <div className="mt-8 space-y-4">
-          {loading && <p className="rw-text text-gray-400">Loading open positions...</p>}
+          {loading && (
+            <div className="space-y-4" aria-label="Loading open positions" role="status">
+              {[0, 1, 2].map((n) => (
+                <div
+                  key={n}
+                  className="h-[148px] animate-pulse rounded-2xl border border-[color:var(--cr-border)] bg-[color:var(--cr-card)]"
+                />
+              ))}
+            </div>
+          )}
 
           {!loading && error && (
-            <p className="rounded-xl border border-red-500/30 bg-red-500/10 p-5 text-red-400" role="alert">
+            <p
+              className="rounded-2xl border border-[color:var(--cr-error)]/30 bg-[color:var(--cr-error-soft)] p-5 text-[color:var(--cr-error)]"
+              role="alert"
+            >
               {error}
             </p>
           )}
 
           {!loading && !error && visible.length === 0 && (
-            <div className="rounded-xl bg-[#242424] p-8 text-center sm:p-12">
-              <Briefcase size={36} className="mx-auto text-[#f05a2d]" aria-hidden="true" />
-              <h3 className="rw-card-title mt-4">
+            <div className="rounded-2xl border border-dashed border-[color:var(--cr-border-strong)] bg-[color:var(--cr-card)] p-8 text-center sm:p-14">
+              <span className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-[color:var(--cr-accent-soft)]">
+                <Briefcase size={30} className="text-[color:var(--cr-accent)]" aria-hidden="true" />
+              </span>
+              <h3 className="rw-card-title mt-5 font-bold text-[color:var(--cr-text)]">
                 {jobs.length ? "No positions match your search" : "No open positions right now"}
               </h3>
-              <p className="rw-text mx-auto mt-2 max-w-md text-gray-300 light:text-[#555555]">
-                We're always happy to meet talented people. Send your résumé to{" "}
-                <a href="mailto:info@rodezweb.com" className="font-semibold text-[#f05a2d] hover:underline">
-                  info@rodezweb.com
+              <p className="rw-text mx-auto mt-2 max-w-md text-[color:var(--cr-muted)]">
+                We&apos;re always happy to meet talented people. Send your résumé to{" "}
+                <a href={`mailto:${CAREERS_EMAIL}`} className="font-semibold text-[color:var(--cr-accent)] hover:underline">
+                  {CAREERS_EMAIL}
                 </a>{" "}
-                and we'll reach out when a suitable role opens.
+                and we&apos;ll reach out when a suitable role opens.
               </p>
             </div>
           )}
@@ -481,21 +712,26 @@ export default function Careers() {
             <motion.article
               key={job.id}
               {...fade(Math.min(i, 5) * 0.06)}
-              className="group flex flex-col gap-5 rounded-xl bg-[#242424] p-6 transition hover:ring-1 hover:ring-[#f05a2d]/60 sm:p-8 lg:flex-row lg:items-center lg:justify-between"
+              className="group relative flex flex-col gap-6 overflow-hidden rounded-2xl border border-[color:var(--cr-border)] bg-[color:var(--cr-card)] p-6 transition duration-300 hover:border-[color:var(--cr-accent)] hover:bg-[color:var(--cr-card-hover)] hover:shadow-[var(--cr-shadow)] sm:p-8 lg:flex-row lg:items-center lg:justify-between"
             >
+              {/* Accent bar on hover */}
+              <span
+                aria-hidden="true"
+                className="absolute inset-y-0 left-0 w-1 origin-top scale-y-0 bg-[#f05a2d] transition-transform duration-300 group-hover:scale-y-100"
+              />
               <div className="min-w-0">
                 {job.department && (
-                  <span className="inline-block rounded-full bg-[#f05a2d]/15 px-3 py-1 text-xs font-bold uppercase tracking-wide text-[#f05a2d]">
+                  <span className="inline-block rounded-full bg-[color:var(--cr-accent-soft)] px-3 py-1 text-xs font-bold uppercase tracking-wide text-[color:var(--cr-accent-text)]">
                     {job.department}
                   </span>
                 )}
-                <h3 className="rw-subheading mt-3">
-                  <Link to={`/careers/${job.slug}`} className="transition group-hover:text-[#f05a2d]">
+                <h3 className="rw-subheading mt-3 font-extrabold text-[color:var(--cr-text)]">
+                  <Link to={`/careers/${job.slug}`} className="transition group-hover:text-[color:var(--cr-accent)]">
                     {job.title}
                   </Link>
                 </h3>
-                {job.summary && <p className="rw-text mt-2 max-w-3xl text-gray-300 light:text-[#555555]">{job.summary}</p>}
-                <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2">
+                {job.summary && <p className="rw-text mt-2 max-w-3xl text-[color:var(--cr-muted)]">{job.summary}</p>}
+                <div className="mt-4 flex flex-wrap gap-2">
                   <Meta icon={MapPin}>{job.location}</Meta>
                   <Meta icon={Clock}>{job.employment_type}</Meta>
                   <Meta icon={GraduationCap}>{job.experience}</Meta>
@@ -507,7 +743,8 @@ export default function Careers() {
                 to={`/careers/${job.slug}`}
                 className="inline-flex shrink-0 items-center gap-2 self-start rounded-full bg-[#f05a2d] px-6 py-3 text-sm font-bold text-white transition hover:brightness-110 lg:self-center"
               >
-                View & Apply <ArrowRight size={16} aria-hidden="true" />
+                View &amp; Apply
+                <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" aria-hidden="true" />
               </Link>
             </motion.article>
           ))}
@@ -515,10 +752,37 @@ export default function Careers() {
 
         {/* Link opened for a vacancy that is closed / removed */}
         {!loading && slug && !openJob && (
-          <p className="mt-6 rounded-xl border border-white/15 p-5 text-gray-300 light:text-[#555555]" role="status">
-            The position you're looking for is no longer open. Please check the other openings above.
+          <p
+            className="mt-6 rounded-2xl border border-[color:var(--cr-border-strong)] bg-[color:var(--cr-card)] p-5 text-[color:var(--cr-muted)]"
+            role="status"
+          >
+            The position you&apos;re looking for is no longer open. Please check the other openings above.
           </p>
         )}
+      </section>
+
+      {/* ===================== CTA ===================== */}
+      <section className="mx-auto mt-24 w-full max-w-[1300px] px-5 sm:px-6 lg:mt-32">
+        <motion.div
+          {...fade()}
+          className="relative overflow-hidden rounded-3xl bg-[#f05a2d] px-6 py-14 text-center sm:px-12 lg:py-20"
+        >
+          <div aria-hidden="true" className="pointer-events-none absolute -left-16 -top-16 h-56 w-56 rounded-full bg-white/15 blur-2xl" />
+          <div aria-hidden="true" className="pointer-events-none absolute -bottom-20 -right-10 h-64 w-64 rounded-full bg-black/15 blur-2xl" />
+          <div className="relative">
+            <h2 className="rw-heading text-white">Don&apos;t See The Right Role?</h2>
+            <p className="rw-lead mx-auto mt-4 max-w-[600px] text-white/90">
+              We&apos;re always looking for great people. Send us your résumé and tell us what you&apos;d love to work on.
+            </p>
+            <a
+              href={`mailto:${CAREERS_EMAIL}`}
+              className="mt-8 inline-flex items-center gap-2 rounded-full bg-white px-8 py-4 text-[15px] font-bold text-[#141414] transition hover:-translate-y-0.5"
+            >
+              <Mail size={18} aria-hidden="true" />
+              {CAREERS_EMAIL}
+            </a>
+          </div>
+        </motion.div>
       </section>
 
       <AnimatePresence>

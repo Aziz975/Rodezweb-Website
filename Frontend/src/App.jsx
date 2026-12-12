@@ -34,6 +34,8 @@ const AppLayout = () => {
       {!isAdmin && <Navbar />}
       {!isAdmin && <WhatsAppButton />}
 
+      {/* .site-main pulls each page up behind the floating navbar (see index.css) */}
+      <div className={isAdmin ? undefined : "site-main"}>
       <Routes>
         {/* Main Pages */}
         <Route path="/" element={<Home />} />
@@ -57,6 +59,7 @@ const AppLayout = () => {
         <Route path="/services/wordpress-development" element={<WordpressPage />} />
         <Route path="/services/shopify-development" element={<ShopifyDevelopment />} />
       </Routes>
+      </div>
 
       {!isAdmin && <Footer />}
     </>

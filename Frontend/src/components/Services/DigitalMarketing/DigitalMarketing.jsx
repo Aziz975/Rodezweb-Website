@@ -219,7 +219,7 @@ export default function DigitalMarketing() {
     >
       {/* ---------- Hero banner ---------- */}
 
-      <section className="relative h-[clamp(200px,16.8vw,330px)] min-h-[200px] w-full overflow-hidden bg-[#3a1b14]">
+      <section data-nav-hero className="relative h-[clamp(200px,16.8vw,330px)] min-h-[200px] w-full overflow-hidden bg-[#3a1b14]">
         <motion.img
           src={HERO_IMG}
           alt="Digital marketing services by Rodez Web Technologies"
@@ -238,7 +238,7 @@ export default function DigitalMarketing() {
         <LetterReveal
           as="h1"
           text="Digital Marketing"
-          className="rw-display absolute inset-x-0 top-[40%] -translate-y-1/2 px-4 text-center text-white"
+          className="rw-display absolute inset-x-0 top-[calc(40%+0.6*var(--nav-h))] -translate-y-1/2 px-4 text-center text-white"
           style={{
             fontSize: "clamp(2rem, 5.1vw, 6.25rem)",
             letterSpacing: "-0.05em",

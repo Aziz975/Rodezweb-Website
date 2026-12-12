@@ -1,127 +1,101 @@
-import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 
 /*
-  Hero with a starting image, then a background video + continuously
-  scrolling text (right → left).
+  Home hero: full-screen, centered headline with a pill badge,
+  a highlighted line, an underlined phrase and two buttons.
 
-  Flow: when the Home page opens, the image is shown. After
-  VIDEO_DELAY_MS (5 seconds) the video starts and fades in over the image.
+  It fills the whole first screen, including the area behind the navbar:
+  the negative top margin pulls it up under the navbar, and the same
+  amount of top padding keeps the content clear of it.
+  Navbar height = bar + top gap: 64 + 12 = 76px on mobile,
+  64 + 16 = 80px from sm, 76 + 16 = 92px from lg (see Navbar.jsx).
 
-  Font (add once in index.html <head>), same as the navbar:
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  Colours come from the CSS variables below, so bright mode works too.
 */
 
-const MESSAGE = " Because first impressions now happen online ";
-
-// Image shown first (file lives in /public/images). Change it to any image you like.
-const HERO_IMAGE = "/images/hero.png";
-
-// Time (ms) the image is shown before the video starts
-const VIDEO_DELAY_MS = 4000;
-
-// To change the video, paste only the YouTube video ID here: the part after
-// "youtu.be/" or after "watch?v=" (e.g. https://youtu.be/3bWzz0fBnyg → 3bWzz0fBnyg).
-// Share links (youtu.be/...) can't be shown inside a website, so the embed URL
-// below is built from the ID. Browsers only autoplay muted videos.
-const VIDEO_ID = "3bWzz0fBnyg";
-
-const VIDEO_SRC =
-  `https://www.youtube.com/embed/${VIDEO_ID}` +
-  `?autoplay=1&mute=1&loop=1&playlist=${VIDEO_ID}` +
-  `&controls=0&playsinline=1&rel=0&modestbranding=1&iv_load_policy=3&disablekb=1`;
-
-// One "group" = the message repeated with a hollow-circle separator.
-// Two identical groups are rendered so the loop is seamless (-50% translate).
-function MarqueeGroup({ ariaHidden = false }) {
-  return (
-    <div className="flex shrink-0 items-center" aria-hidden={ariaHidden}>
-      {Array.from({ length: 4 }).map((_, i) => (
-        <div key={i} className="flex shrink-0 items-center">
-          <span className="whitespace-nowrap text-8xl">{MESSAGE}</span>
-          <span
-            className="mx-[0.45em] inline-block h-[0.32em] w-[0.32em] shrink-0 rounded-full border-[0.06em] border-white"
-            aria-hidden="true"
-          />
-        </div>
-      ))}
-    </div>
-  );
-}
-
 export default function HeroMarquee() {
-  // false = image only, true = start loading/playing the video
-  const [startVideo, setStartVideo] = useState(false);
-  // true once the video iframe has loaded, so we can fade it in smoothly
-  const [videoReady, setVideoReady] = useState(false);
-
-  // Start the video 5 seconds after the hero appears (every time Home opens)
-  useEffect(() => {
-    const timer = setTimeout(() => setStartVideo(true), VIDEO_DELAY_MS);
-    return () => clearTimeout(timer);
-  }, []);
-
-  // Small delay after load so YouTube's own start-up flash is not visible
-  const handleVideoLoad = () => {
-    setTimeout(() => setVideoReady(true), 1200);
-  };
-
   return (
-    <section className="relative flex h-[65vh] min-h-[360px] w-full items-end overflow-hidden bg-[#050b14] lg:h-[600px]">
-      {/* Keyframes live here so the component is self-contained */}
+    <section data-nav-offset className="hero-root relative -mt-[76px] flex min-h-svh w-full items-center justify-center overflow-hidden bg-[color:var(--hero-bg)] px-5 pb-16 pt-[116px] text-[color:var(--hero-text)] sm:-mt-[80px] sm:pt-[120px] lg:-mt-[92px] lg:pt-[132px]">
       <style>{`
-        @keyframes marquee-rtl {
-          from { transform: translateX(0); }
-          to   { transform: translateX(-50%); }
+        .hero-root {
+          --hero-bg: #121212;
+          --hero-text: #ffffff;
+          --hero-muted: #b5b5b5;
+          --hero-glow: rgba(232, 85, 45, 0.32);
+          --hero-badge-bg: rgba(232, 85, 45, 0.16);
+          --hero-badge-text: #ffb59f;
+          --hero-mark-bg: rgba(232, 85, 45, 0.22);
+          --hero-ghost-bg: transparent;
+          --hero-ghost-border: rgba(255, 255, 255, 0.25);
+          --hero-solid-bg: #ffffff;
+          --hero-solid-text: #0d0d0b;
         }
-        .marquee-track {
-          animation: marquee-rtl 90s linear infinite;
-        }
-        @media (max-width: 640px) {
-          .marquee-track { animation-duration: 20s; }
-        }
-        @media (prefers-reduced-motion: reduce) {
-          .marquee-track { animation: none; }
+        html.light .hero-root {
+          --hero-bg: #fff8f5;
+          --hero-text: #0d0d0b;
+          --hero-muted: #555555;
+          --hero-glow: rgba(232, 85, 45, 0.22);
+          --hero-badge-bg: rgba(232, 85, 45, 0.14);
+          --hero-badge-text: #b83a14;
+          --hero-mark-bg: rgba(232, 85, 45, 0.18);
+          --hero-ghost-bg: #ffffff;
+          --hero-ghost-border: rgba(13, 13, 11, 0.12);
+          --hero-solid-bg: #0d0d0b;
+          --hero-solid-text: #ffffff;
         }
       `}</style>
 
-      {/* Starting image (always underneath, visible for the first 5 seconds) */}
-      <img
-        src={HERO_IMAGE}
-        alt=""
+      {/* Soft glow at the top */}
+      <div
         aria-hidden="true"
-        className="absolute inset-0 h-full w-full object-cover"
+        className="pointer-events-none absolute left-1/2 top-[-18%] h-[520px] w-[min(1100px,120vw)] -translate-x-1/2 rounded-full blur-3xl"
+        style={{ background: "radial-gradient(closest-side, var(--hero-glow), transparent)" }}
       />
 
-      {/* Background video — YouTube embed, mounted only after the delay */}
-      {startVideo && (
-        <div
-          className={`pointer-events-none absolute inset-0 overflow-hidden transition-opacity duration-1000 ${videoReady ? "opacity-100" : "opacity-0"
-            }`}
-        >
-          <iframe
-            src={VIDEO_SRC}
-            title="Background video"
-            allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
-            referrerPolicy="strict-origin-when-cross-origin"
-            tabIndex={-1}
-            aria-hidden="true"
-            onLoad={handleVideoLoad}
-            className="absolute left-1/2 top-1/2 h-[max(100%,56.25vw)] w-[max(100%,177.78vh)] -translate-x-1/2 -translate-y-1/2 border-0"
-          />
-        </div>
-      )}
+      <div className="relative mx-auto flex w-full max-w-[1150px] flex-col items-center text-center">
+        {/* Badge */}
+        <span className="inline-flex items-center gap-3 rounded-full bg-[color:var(--hero-badge-bg)] px-5 py-2.5 text-[14px] font-semibold text-[color:var(--hero-badge-text)] sm:px-7 sm:py-3 sm:text-[17px]">
+          <span className="h-2 w-2 rounded-full bg-[#e8552d] sm:h-2.5 sm:w-2.5" />
+          Web, App &amp; Digital Marketing Agency
+        </span>
 
-      {/* Bottom fade so the text stays readable */}
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-black/50 to-transparent" />
-
-      {/* Scrolling text */}
-      <div className="relative w-full overflow-hidden pb-2 sm:pb-3 lg:pb-4">
-        <div
-          className="marquee-track flex w-max font-['Plus_Jakarta_Sans',sans-serif] font-medium leading-[1.1] tracking-tight text-white"
-          style={{ fontSize: "clamp(2.25rem, 7.2vw, 7rem)" }}
+        {/* Headline */}
+        <h1
+          className="mt-8 font-extrabold leading-[1.12] tracking-[-0.04em] sm:mt-10"
+          style={{ fontSize: "clamp(2.2rem, 1rem + 4.6vw, 5.2rem)" }}
         >
-          <MarqueeGroup />
-          <MarqueeGroup ariaHidden />
+          Because First Impressions
+          <br />
+          <span className="mt-1 inline-block rounded-md bg-[color:var(--hero-mark-bg)] px-3 py-0.5 sm:px-4">
+            Now Happen Online
+          </span>
+          <br />
+          We Build Websites That{" "}
+          <span className="underline decoration-[#e8552d] decoration-[0.09em] underline-offset-[0.12em]">
+            Win Customers!
+          </span>
+        </h1>
+
+        {/* Sub text */}
+        <p className="mt-7 max-w-[680px] text-[15px] font-medium leading-relaxed text-[color:var(--hero-muted)] sm:mt-9 sm:text-[18px]">
+          Websites, apps and digital marketing that turn visitors into
+          customers and help your business grow online.
+        </p>
+
+        {/* Buttons */}
+        <div className="mt-9 flex flex-col items-center gap-4 sm:mt-11 sm:flex-row sm:gap-6">
+          <Link
+            to="/services"
+            className="inline-flex h-[56px] min-w-[220px] items-center justify-center rounded-full border border-[color:var(--hero-ghost-border)] bg-[color:var(--hero-ghost-bg)] px-9 text-[16px] font-semibold text-[color:var(--hero-text)] transition-colors hover:border-[#e8552d] sm:h-[64px] sm:text-[18px]"
+          >
+            Explore Our Services
+          </Link>
+          <Link
+            to="/contact"
+            className="inline-flex h-[56px] min-w-[220px] items-center justify-center rounded-full bg-[color:var(--hero-solid-bg)] px-9 text-[16px] font-semibold text-[color:var(--hero-solid-text)] transition-transform hover:-translate-y-0.5 sm:h-[64px] sm:text-[18px]"
+          >
+            Grow My Business
+          </Link>
         </div>
       </div>
     </section>

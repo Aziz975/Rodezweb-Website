@@ -41,10 +41,12 @@
 // export default PhoneShowcase;
 
 import { useEffect, useRef, useState } from "react";
+import { motion, useReducedMotion, useScroll, useSpring, useTransform } from "motion/react";
 
 export default function PhonesShowcase() {
   const sectionRef = useRef(null);
-  const [show, setShow] = useState(false);
+  // Very old browsers without IntersectionObserver: show the phones straight away
+  const [show, setShow] = useState(() => !("IntersectionObserver" in window));
 
   // start the animation when the section scrolls into view (runs once)
   useEffect(() => {
@@ -52,8 +54,7 @@ export default function PhonesShowcase() {
     if (!el) return;
 
     if (!("IntersectionObserver" in window)) {
-      setShow(true); // old browser fallback
-      return;
+      return; // old browser: already shown (see useState above)
     }
 
     const observer = new IntersectionObserver(
@@ -68,6 +69,34 @@ export default function PhonesShowcase() {
     observer.observe(el);
     return () => observer.disconnect();
   }, []);
+
+  /* ---- Scroll-linked movement ----
+     progress: 0 = section just entering from the bottom,
+               0.5 = section centred, 1 = section leaving at the top.
+     Side phones: tucked in -> fan out and tilt; they move faster than the
+     centre phone, which gives a parallax/depth feel. */
+  const reduce = useReducedMotion();
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start end", "end start"],
+  });
+  const progress = useSpring(scrollYProgress, { stiffness: 120, damping: 24, mass: 0.4 });
+  const range = [0, 0.5, 1];
+
+  const leftX = useTransform(progress, range, ["30%", "0%", "-22%"]);
+  const leftY = useTransform(progress, range, [140, 0, -120]);
+  const leftRotate = useTransform(progress, range, [6, 0, -8]);
+
+  const rightX = useTransform(progress, range, ["-30%", "0%", "22%"]);
+  const rightY = useTransform(progress, range, [180, 0, -150]);
+  const rightRotate = useTransform(progress, range, [-6, 0, 8]);
+
+  const centerY = useTransform(progress, range, [70, 0, -60]);
+  const centerScale = useTransform(progress, range, [0.9, 1, 1.06]);
+
+  const leftStyle = reduce ? undefined : { x: leftX, y: leftY, rotate: leftRotate };
+  const rightStyle = reduce ? undefined : { x: rightX, y: rightY, rotate: rightRotate };
+  const centerStyle = reduce ? undefined : { y: centerY, scale: centerScale };
 
   return (
     <section
@@ -89,6 +118,7 @@ export default function PhonesShowcase() {
 
         {/* Left phone: comes out from behind the center phone */}
         <div className="absolute left-[2%] top-0 w-[27%] -rotate-[8deg] origin-bottom">
+          <motion.div style={leftStyle} className="origin-bottom will-change-transform">
           <div
             className={`transition-all duration-[900ms] ease-out motion-reduce:transition-none ${
               show ? "translate-x-0 opacity-100" : "translate-x-[70%] opacity-0"
@@ -106,10 +136,12 @@ export default function PhonesShowcase() {
               />
             </div>
           </div>
+          </motion.div>
         </div>
 
         {/* Center phone: rises first */}
         <div className="absolute left-1/2 top-[24%] z-10 w-[40%] -translate-x-1/2">
+          <motion.div style={centerStyle} className="will-change-transform">
           <div
             className={`transition-all duration-[900ms] ease-out motion-reduce:transition-none ${
               show ? "translate-y-0 scale-100 opacity-100" : "translate-y-24 scale-95 opacity-0"
@@ -126,10 +158,12 @@ export default function PhonesShowcase() {
               />
             </div>
           </div>
+          </motion.div>
         </div>
 
         {/* Right phone: comes out from behind the center phone */}
         <div className="absolute right-[2%] top-[-1%] w-[29%] rotate-[6deg] origin-bottom">
+          <motion.div style={rightStyle} className="origin-bottom will-change-transform">
           <div
             className={`transition-all duration-[900ms] ease-out motion-reduce:transition-none ${
               show ? "translate-x-0 opacity-100" : "-translate-x-[70%] opacity-0"
@@ -147,6 +181,7 @@ export default function PhonesShowcase() {
               />
             </div>
           </div>
+          </motion.div>
         </div>
 
       </div>

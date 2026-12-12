@@ -1,10 +1,5 @@
-
 import { useEffect, useRef, useState } from "react";
-import {
-  motion,
-  AnimatePresence,
-  useReducedMotion,
-} from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 
 const plans = [
   {
@@ -50,59 +45,64 @@ const plans = [
   },
 ];
 
-const Tick = () => (
-  <svg
-    viewBox="0 0 24 24"
-    className="h-3 w-3 shrink-0 text-[#f05a2d]"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="3"
-    strokeLinecap="round"
-    strokeLinejoin="round"
+// Display order: Freelancer | Rodez Web (center, highlighted) | Traditional Agency
+const displayOrder = [0, 2, 1];
+
+/* ---------- Icons ---------- */
+
+const CheckIcon = ({ highlight }) => (
+  <span
+    className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full ${
+      highlight ? "bg-white text-[#f05a2d]" : "bg-gray-400/70 text-white"
+    }`}
     aria-hidden="true"
   >
-    <path d="M4 12.5l5 5L20 6.5" />
-  </svg>
+    <svg
+      viewBox="0 0 24 24"
+      className="h-3 w-3"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="3.5"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <path d="M5 12.5l4.5 4.5L19 7.5" />
+    </svg>
+  </span>
 );
 
-const Cross = () => (
-  <svg
-    viewBox="0 0 24 24"
-    className="h-3 w-3 shrink-0 text-gray-500"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="2.5"
-    strokeLinecap="round"
+const CrossIcon = () => (
+  <span
+    className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-gray-400/70 text-gray-400"
     aria-hidden="true"
   >
-    <path d="M6 6l12 12M18 6L6 18" />
-  </svg>
+    <svg
+      viewBox="0 0 24 24"
+      className="h-2.5 w-2.5"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="3"
+      strokeLinecap="round"
+    >
+      <path d="M6 6l12 12M18 6L6 18" />
+    </svg>
+  </span>
 );
+
+/* ---------- Animation variants ---------- */
 
 const headingVariants = {
-  hidden: {
-    opacity: 0,
-    y: 45,
-    filter: "blur(8px)",
-  },
+  hidden: { opacity: 0, y: 45, filter: "blur(8px)" },
   visible: {
     opacity: 1,
     y: 0,
     filter: "blur(0px)",
-    transition: {
-      duration: 0.8,
-      ease: [0.22, 1, 0.36, 1],
-    },
+    transition: { duration: 0.8, ease: [0.22, 1, 0.36, 1] },
   },
 };
 
 const cardVariants = {
-  hidden: {
-    opacity: 0,
-    y: 65,
-    scale: 0.94,
-    filter: "blur(8px)",
-  },
+  hidden: { opacity: 0, y: 65, scale: 0.94, filter: "blur(8px)" },
   visible: (index) => ({
     opacity: 1,
     y: 0,
@@ -114,21 +114,6 @@ const cardVariants = {
       ease: [0.22, 1, 0.36, 1],
     },
   }),
-};
-
-const itemVariants = {
-  hidden: {
-    opacity: 0,
-    x: -12,
-  },
-  visible: {
-    opacity: 1,
-    x: 0,
-    transition: {
-      duration: 0.35,
-      ease: "easeOut",
-    },
-  },
 };
 
 export default function WhyChooseSection() {
@@ -152,31 +137,20 @@ export default function WhyChooseSection() {
           wasVisible = false;
         }
       },
-      {
-        threshold: 0.12,
-      }
+      { threshold: 0.12 }
     );
 
     observer.observe(section);
-
     return () => observer.disconnect();
   }, []);
 
   const headingMotion = prefersReducedMotion
     ? {}
-    : {
-        variants: headingVariants,
-        initial: "hidden",
-        animate: "visible",
-      };
+    : { variants: headingVariants, initial: "hidden", animate: "visible" };
 
   const cardMotion = prefersReducedMotion
     ? {}
-    : {
-        variants: cardVariants,
-        initial: "hidden",
-        animate: "visible",
-      };
+    : { variants: cardVariants, initial: "hidden", animate: "visible" };
 
   return (
     <section
@@ -193,6 +167,7 @@ export default function WhyChooseSection() {
           --wc-card-text: #1c1c1c;
           --wc-card-border: transparent;
           --wc-muted: #6b7280;
+          --wc-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.6);
           transition: background-color .3s ease, color .3s ease;
         }
 
@@ -201,10 +176,11 @@ export default function WhyChooseSection() {
           --wc-bg: #ffffff;
           --wc-text: #1c1c1c;
           --wc-text-soft: rgba(28, 28, 28, 0.85);
-          --wc-card: #f1f1f1;
+          --wc-card: #ffffff;
           --wc-card-text: #1c1c1c;
-          --wc-card-border: rgba(0, 0, 0, 0.06);
+          --wc-card-border: rgba(0, 0, 0, 0.1);
           --wc-muted: #6b7280;
+          --wc-shadow: 0 30px 60px -20px rgba(240, 90, 45, 0.35);
         }
 
         @media (prefers-reduced-motion: reduce) {
@@ -215,18 +191,19 @@ export default function WhyChooseSection() {
         }
       `}</style>
 
-      <div className="mx-auto w-full max-w-[1300px] px-5 sm:px-6">
-        {/* Section heading */}
+      <div className="mx-auto w-full max-w-[1100px] px-5 sm:px-6">
+        {/* Section heading (centered) */}
         <motion.div
           key={`heading-${animationKey}`}
           {...headingMotion}
+          className="flex flex-col items-center text-center"
         >
-          <p className="rw-eyebrow flex items-center gap-2 text-[color:var(--wc-text-soft)]">
+          <p className="rw-eyebrow inline-flex items-center gap-2 rounded-full bg-[#f05a2d]/15 px-4 py-2 text-[13px] text-[color:var(--wc-text-soft)]">
             <span className="rw-dot" aria-hidden="true" />
             Partner with Rodez Web Technologies.
           </p>
 
-          <h2 className="rw-heading mt-3 max-w-[760px]">
+          <h2 className="rw-heading mt-5 max-w-[760px]">
             Why Clients Choose Rodez Web Technologies
           </h2>
 
@@ -234,130 +211,147 @@ export default function WhyChooseSection() {
             <motion.div
               initial={{ width: 0 }}
               animate={{ width: "90px" }}
-              transition={{
-                duration: 0.7,
-                delay: 0.45,
-                ease: "easeOut",
-              }}
+              transition={{ duration: 0.7, delay: 0.45, ease: "easeOut" }}
               className="mt-5 h-1 rounded-full bg-[#f05a2d]"
             />
           )}
         </motion.div>
 
-        {/* Comparison cards */}
+        {/* Overlapping comparison cards */}
         <div
           key={`cards-${animationKey}`}
-          className="mt-10 grid grid-cols-1 gap-4 md:grid-cols-3 lg:mt-20 lg:gap-5"
+          className="mt-12 flex flex-col items-stretch gap-4 md:mt-20 md:flex-row md:items-center md:gap-0"
         >
-          {plans.map((plan, index) => (
-            <motion.article
-              key={plan.title}
-              custom={index}
-              {...cardMotion}
-              className="group flex flex-col rounded-2xl border border-[color:var(--wc-card-border)] bg-[color:var(--wc-card)] p-5 text-[color:var(--wc-card-text)] transition-colors duration-300 sm:p-6"
-              whileHover={
-                prefersReducedMotion
-                  ? undefined
-                  : {
-                      y: -8,
-                      transition: { duration: 0.3 },
-                    }
-              }
-            >
-              <motion.h3
-                initial={
-                  prefersReducedMotion
-                    ? false
-                    : { opacity: 0, y: 15 }
+          {displayOrder.map((planIndex, position) => {
+            const plan = plans[planIndex];
+            const isCenter = !!plan.highlight;
+
+            return (
+              <div
+                key={plan.title}
+                className={
+                  isCenter
+                    ? "relative z-20 order-first md:order-none md:-mx-10 md:w-[36.5%] md:-translate-y-4"
+                    : `relative z-10 md:w-[35.7%] ${
+                        position === 0 ? "md:mr-0" : "md:ml-0"
+                      }`
                 }
-                animate={{ opacity: 1, y: 0 }}
-                transition={{
-                  duration: 0.5,
-                  delay: prefersReducedMotion ? 0 : index * 0.16 + 0.25,
-                }}
-                className="text-[20px] font-normal sm:text-[22px]"
               >
-                {plan.title}
-              </motion.h3>
-
-              <ul className="mt-6 flex flex-1 flex-col gap-3.5">
-                {plan.items.map((item, itemIndex) => (
-                  <motion.li
-                    key={item.text}
-                    initial={
-                      prefersReducedMotion
-                        ? false
-                        : { opacity: 0, x: -15 }
-                    }
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{
-                      duration: 0.4,
-                      delay: prefersReducedMotion
-                        ? 0
-                        : index * 0.16 + 0.35 + itemIndex * 0.055,
-                      ease: "easeOut",
-                    }}
-                    className={`flex items-center gap-3 text-[12px] sm:text-[13px] ${
-                      item.ok ? "text-[#2a2a2a]" : "text-gray-500"
-                    }`}
-                  >
-                    {item.ok ? <Tick /> : <Cross />}
-                    <span>{item.text}</span>
-                  </motion.li>
-                ))}
-              </ul>
-
-              {/* Plan button */}
-              {plan.highlight ? (
-                <motion.a
-                  href={plan.href}
-                  initial={
-                    prefersReducedMotion
-                      ? false
-                      : { opacity: 0, y: 15 }
-                  }
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{
-                    duration: 0.5,
-                    delay: prefersReducedMotion
-                      ? 0
-                      : index * 0.16 + 0.85,
-                  }}
+                <motion.article
+                  custom={position}
+                  {...cardMotion}
                   whileHover={
                     prefersReducedMotion
                       ? undefined
-                      : { y: -4, scale: 1.02 }
+                      : { y: -8, transition: { duration: 0.3 } }
                   }
-                  whileTap={
-                    prefersReducedMotion
-                      ? undefined
-                      : { scale: 0.98 }
-                  }
-                  className="mt-7 block rounded-md bg-[#f05a2d] py-2.5 text-center text-[12px] font-semibold text-white transition hover:brightness-110 sm:text-[13px]"
+                  style={isCenter ? { boxShadow: "var(--wc-shadow)" } : undefined}
+                  className={`group flex h-full flex-col rounded-3xl border p-5 transition-colors duration-300 sm:p-7 ${
+                    isCenter
+                      ? "border-transparent bg-[#f05a2d] text-white md:py-9"
+                      : `border-[color:var(--wc-card-border)] bg-[color:var(--wc-card)] text-[color:var(--wc-card-text)] ${
+                          position === 0 ? "md:pr-14" : "md:pl-14"
+                        }`
+                  }`}
                 >
-                  {plan.button}
-                </motion.a>
-              ) : (
-                <motion.div
-                  initial={
-                    prefersReducedMotion
-                      ? false
-                      : { opacity: 0, y: 15 }
-                  }
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{
-                    duration: 0.5,
-                    delay: prefersReducedMotion
-                      ? 0
-                      : index * 0.16 + 0.85,
-                  }}
-                  className="mt-7 rounded-md bg-[#f05a2d]/55 py-2.5 text-center text-[12px] font-semibold text-white sm:text-[13px]"
-                >
-                  {plan.button}
-                </motion.div>
-              )}
-            </motion.article>
-          ))}
+                  <motion.h3
+                    initial={
+                      prefersReducedMotion ? false : { opacity: 0, y: 15 }
+                    }
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{
+                      duration: 0.5,
+                      delay: prefersReducedMotion ? 0 : position * 0.16 + 0.25,
+                    }}
+                    className={
+                      isCenter
+                        ? "text-[24px] font-extrabold tracking-tight sm:text-[26px]"
+                        : "text-[20px] font-normal sm:text-[22px]"
+                    }
+                  >
+                    {plan.title}
+                  </motion.h3>
+
+                  <ul className="mt-6 flex flex-1 flex-col gap-3.5">
+                    {plan.items.map((item, itemIndex) => (
+                      <motion.li
+                        key={item.text}
+                        initial={
+                          prefersReducedMotion ? false : { opacity: 0, x: -15 }
+                        }
+                        animate={{ opacity: 1, x: 0 }}
+                        transition={{
+                          duration: 0.4,
+                          delay: prefersReducedMotion
+                            ? 0
+                            : position * 0.16 + 0.35 + itemIndex * 0.055,
+                          ease: "easeOut",
+                        }}
+                        className={`flex items-center gap-3 text-[13px] sm:text-[14px] ${
+                          isCenter
+                            ? "font-semibold text-white"
+                            : item.ok
+                            ? "text-[#4b4b4b]"
+                            : "text-gray-400"
+                        }`}
+                      >
+                        {item.ok ? (
+                          <CheckIcon highlight={isCenter} />
+                        ) : (
+                          <CrossIcon />
+                        )}
+                        <span>{item.text}</span>
+                      </motion.li>
+                    ))}
+                  </ul>
+
+                  {/* Plan button */}
+                  {isCenter ? (
+                    <motion.a
+                      href={plan.href}
+                      initial={
+                        prefersReducedMotion ? false : { opacity: 0, y: 15 }
+                      }
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{
+                        duration: 0.5,
+                        delay: prefersReducedMotion
+                          ? 0
+                          : position * 0.16 + 0.85,
+                      }}
+                      whileHover={
+                        prefersReducedMotion
+                          ? undefined
+                          : { y: -4, scale: 1.02 }
+                      }
+                      whileTap={
+                        prefersReducedMotion ? undefined : { scale: 0.98 }
+                      }
+                      className="mt-7 block rounded-full bg-[#1c1c1c] py-3 text-center text-[12px] font-semibold text-white transition hover:brightness-125 sm:text-[13px]"
+                    >
+                      {plan.button}
+                    </motion.a>
+                  ) : (
+                    <motion.div
+                      initial={
+                        prefersReducedMotion ? false : { opacity: 0, y: 15 }
+                      }
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{
+                        duration: 0.5,
+                        delay: prefersReducedMotion
+                          ? 0
+                          : position * 0.16 + 0.85,
+                      }}
+                      className="mt-7 rounded-full bg-[#f05a2d]/55 py-3 text-center text-[12px] font-semibold text-white sm:text-[13px]"
+                    >
+                      {plan.button}
+                    </motion.div>
+                  )}
+                </motion.article>
+              </div>
+            );
+          })}
         </div>
       </div>
     </section>

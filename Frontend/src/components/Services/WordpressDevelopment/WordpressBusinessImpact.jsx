@@ -4,6 +4,9 @@ import {
     AnimatePresence,
     useInView,
     useReducedMotion,
+    useScroll,
+    useSpring,
+    useTransform,
 } from "motion/react";
 import { FaCheck, FaArrowRight } from "react-icons/fa";
 
@@ -163,10 +166,146 @@ function LetterReveal({
     );
 }
 
+/* ---------------- SPACE SCENE (UFO + astronaut) ----------------
+   - Stars twinkle in the background, a shooting star crosses now and then.
+   - Scroll: the UFO flies in from the left and drifts towards the moon,
+     tilting as it travels; its light beam switches on as it gets close.
+   - Always: UFO hovers (bob + rock), astronaut floats and sways on the moon.
+   Star positions are calculated (not random) so every render is the same.
+*/
+const STARS = Array.from({ length: 46 }, (_, i) => ({
+    left: (i * 37.7 + 11) % 100,
+    top: (i * 53.3 + 7) % 100,
+    size: 1 + ((i * 7) % 3),
+    delay: (i * 0.37) % 4,
+    duration: 2.4 + ((i * 13) % 20) / 10,
+}));
+
+const SPACE_CSS = `
+    @keyframes ws-twinkle { 0%, 100% { opacity: .15; transform: scale(.7); } 50% { opacity: 1; transform: scale(1); } }
+    @keyframes ws-hover   { 0%, 100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-14px) rotate(2deg); } }
+    @keyframes ws-float   { 0%, 100% { transform: translateY(0) rotate(-4deg); } 50% { transform: translateY(-18px) rotate(5deg); } }
+    @keyframes ws-beam    { 0%, 100% { opacity: .55; transform: scaleX(.92); } 50% { opacity: 1; transform: scaleX(1.05); } }
+    @keyframes ws-glow    { 0%, 100% { opacity: .45; transform: scale(.95); } 50% { opacity: .8; transform: scale(1.08); } }
+    @keyframes ws-shoot {
+        0%   { transform: translate(0, 0) rotate(-18deg); opacity: 0; }
+        4%   { opacity: 1; }
+        14%  { transform: translate(-520px, 170px) rotate(-18deg); opacity: 0; }
+        100% { transform: translate(-520px, 170px) rotate(-18deg); opacity: 0; }
+    }
+    .ws-star   { animation: ws-twinkle var(--d) ease-in-out var(--delay) infinite; }
+    .ws-hover  { animation: ws-hover 5s ease-in-out infinite; }
+    .ws-float  { animation: ws-float 6s ease-in-out infinite; }
+    .ws-beam   { animation: ws-beam 1.8s ease-in-out infinite; transform-origin: top center; }
+    .ws-glow   { animation: ws-glow 4s ease-in-out infinite; }
+    .ws-shoot  { animation: ws-shoot 7s linear 1.5s infinite; }
+    @media (prefers-reduced-motion: reduce) {
+        .ws-star, .ws-hover, .ws-float, .ws-beam, .ws-glow, .ws-shoot { animation: none; }
+        .ws-shoot { display: none; }
+    }
+`;
+
+function SpaceScene() {
+    const ref = useRef(null);
+    const reduce = useReducedMotion();
+    const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
+    const p = useSpring(scrollYProgress, { stiffness: 90, damping: 22, mass: 0.5 });
+
+    // UFO: flies in from the left, ends up closer to the moon
+    const ufoX = useTransform(p, [0, 0.35, 0.75], ["-70%", "0%", "22%"]);
+    const ufoY = useTransform(p, [0, 0.35, 0.75], [60, 0, -20]);
+    const ufoRotate = useTransform(p, [0, 0.35, 0.75], [-14, 0, 6]);
+    // Beam switches on as the UFO approaches the moon
+    const beamOpacity = useTransform(p, [0.4, 0.6], [0, 1]);
+    // Astronaut drifts up slightly, as if pulled by the beam
+    const astroY = useTransform(p, [0.3, 0.8], [30, -25]);
+    const astroScale = useTransform(p, [0, 0.4], [0.7, 1]);
+
+    return (
+        <div ref={ref} className="relative mt-16 overflow-hidden rounded-[32px] py-10">
+            <style>{SPACE_CSS}</style>
+
+            {/* Stars */}
+            <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+                {STARS.map((s, i) => (
+                    <span
+                        key={i}
+                        className="ws-star absolute rounded-full bg-white light:bg-[#f05a2d]/50"
+                        style={{
+                            left: `${s.left}%`,
+                            top: `${s.top}%`,
+                            width: s.size,
+                            height: s.size,
+                            "--d": `${s.duration}s`,
+                            "--delay": `${s.delay}s`,
+                        }}
+                    />
+                ))}
+                {/* Shooting star */}
+                <span className="ws-shoot absolute right-[8%] top-[6%] h-[2px] w-[120px] rounded-full bg-gradient-to-l from-white to-transparent light:from-[#f05a2d]" />
+            </div>
+
+            <div className="relative flex items-center justify-around gap-6">
+                {/* UFO */}
+                <motion.div
+                    style={reduce ? undefined : { x: ufoX, y: ufoY, rotate: ufoRotate }}
+                    className="relative w-1/2 max-w-[560px] will-change-transform"
+                >
+                    <div className="ws-hover relative">
+                        {/* Glow under the hull */}
+                        <span
+                            aria-hidden="true"
+                            className="ws-glow pointer-events-none absolute left-1/2 top-[55%] h-[45%] w-[70%] -translate-x-1/2 rounded-full blur-3xl"
+                            style={{ background: "radial-gradient(closest-side, rgba(255,190,110,0.45), transparent)" }}
+                        />
+                        {/* Light beam */}
+                        <motion.span
+                            aria-hidden="true"
+                            style={{ opacity: reduce ? 0.6 : beamOpacity }}
+                            className="pointer-events-none absolute left-[22%] top-[78%] h-[120%] w-[56%]"
+                        >
+                            <span
+                                className="ws-beam block h-full w-full"
+                                style={{
+                                    clipPath: "polygon(38% 0, 62% 0, 100% 100%, 0 100%)",
+                                    background: "linear-gradient(to bottom, rgba(255,214,140,0.75), rgba(255,214,140,0.18) 55%, transparent)",
+                                }}
+                            />
+                        </motion.span>
+                        <img
+                            src="/images/spaceship.png"
+                            alt="Spaceship with WordPress logo"
+                            loading="lazy"
+                            className="relative w-full drop-shadow-[0_25px_35px_rgba(0,0,0,0.35)]"
+                        />
+                    </div>
+                </motion.div>
+
+                {/* Astronaut on the moon */}
+                <motion.div
+                    style={reduce ? undefined : { y: astroY, scale: astroScale }}
+                    className="relative w-1/5 max-w-[150px] will-change-transform"
+                >
+                    <span
+                        aria-hidden="true"
+                        className="ws-glow pointer-events-none absolute inset-[-35%] rounded-full blur-2xl"
+                        style={{ background: "radial-gradient(closest-side, rgba(255,236,200,0.5), transparent)" }}
+                    />
+                    <img
+                        src="/images/astronaut.png"
+                        alt="Astronaut on the moon"
+                        loading="lazy"
+                        className="ws-float relative w-full"
+                    />
+                </motion.div>
+            </div>
+        </div>
+    );
+}
+
 /* ---------------- GROWING SECTION ---------------- */
 
 function GrowingSection() {
-    const shouldReduceMotion = useReducedMotion();
 
     return (
         <section className="bg-[#1c1c1c] text-white light:bg-[#fafafa] light:text-[#1c1c1c] transition-colors duration-300">
@@ -197,37 +336,8 @@ function GrowingSection() {
                     </Reveal>
                 </div>
 
-                <div className="mt-16 flex items-center justify-around gap-6">
-                    <Reveal className="w-1/2 max-w-[560px]" delay={0.2}>
-                        <motion.img
-                            src="/images/spaceship.png"
-                            alt="Spaceship with WordPress logo"
-                            loading="lazy"
-                            whileHover={
-                                shouldReduceMotion
-                                    ? {}
-                                    : { scale: 1.05, y: -8 }
-                            }
-                            transition={{ duration: 0.5, ease }}
-                            className="w-full"
-                        />
-                    </Reveal>
+                <SpaceScene />
 
-                    <Reveal className="w-1/5 max-w-[140px]" delay={0.4}>
-                        <motion.img
-                            src="/images/astronaut.png"
-                            alt="Astronaut on the moon"
-                            loading="lazy"
-                            whileHover={
-                                shouldReduceMotion
-                                    ? {}
-                                    : { scale: 1.08, rotate: 5, y: -8 }
-                            }
-                            transition={{ duration: 0.5, ease }}
-                            className="w-full"
-                        />
-                    </Reveal>
-                </div>
             </div>
         </section>
     );

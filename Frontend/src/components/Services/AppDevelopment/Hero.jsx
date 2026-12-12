@@ -336,6 +336,7 @@ export default function Hero() {
       {/* ================= HERO BANNER ================= */}
       <section
         ref={heroRef}
+        data-nav-hero
         className="relative flex min-h-[230px] items-center justify-center overflow-hidden bg-[#1e1e1e] px-5 sm:min-h-[280px] lg:min-h-[320px]"
       >
         {/* Hero image */}
