@@ -2,7 +2,8 @@ import { useRef, useState } from "react";
 
 /*
   Showcase under the hero:
-  - A phone in the middle playing a video (muted, looping; tap to unmute).
+  - A phone in the middle with a video: starts paused, the middle button
+    plays it with sound / pauses it; the corner button mutes.
   - Project cards travel along an arc behind the phone: they appear at the
     left edge, rise over the phone and disappear at the right edge.
   - "Brands We've Grown": two rows of client logos scrolling in opposite
@@ -17,30 +18,52 @@ import { useRef, useState } from "react";
 const VIDEO_SRC = "/team/insta.mp4";
 
 const CARDS = [
-  "/images/shopify-phone-store.png",
-  "/images/website.png",
-  "/images/wp-ecommerce.png",
-  "/images/Smartphone-Display-Layout.png",
-  "/images/web-modern-design.png",
-  "/images/wp-ecommerce.png",
+  {
+    name: "Website Development",
+    src: "/work/website.jpg",
+  },
+  {
+    name: "E-commerce Development",
+    src: "/work/ecommerce.jpg",
+  },
+  {
+    name: "D2C Brand Solutions",
+    src: "/work/d2c.jpg",
+  },
+  {
+    name: "Mobile App Development",
+    src: "/work/mobile-app.jpg",
+  },
+  {
+    name: "Branding & Creative Design",
+    src: "/work/web-app.jpg",
+  },
+  {
+    name: "Social Media Marketing",
+    src: "/work/social-media.jpg",
+  },
 
 ];
 
 const BRANDS = [
-  { name: "Banyan Paradise", src: "/images/banyan.png" },
-  { name: "Swapna Srushti Water Park", src: "/images/swapna.png" },
-  { name: "Department of Commerce", src: "/images/commerce.png" },
-  { name: "CAP India", src: "/images/cap-India.png" },
-  { name: "Government of Telangana", src: "/images/govrn-telangana.png" },
-  { name: "KJ Institute of Engineering & Technology", src: "/images/kj-institute.png" },
-  { name: "Eye-care Hospital", src: "/images/eyecare.png" },
-  { name: "Sterling Cancer Hospital", src: "/images/sterling.png" },
-  { name: "Client", src: "/images/img1.png" },
-  { name: "Client", src: "/images/img2.png" },
-  { name: "Client", src: "/images/img3.png" },
-  { name: "Client", src: "/images/img4.png" },
-  { name: "Client", src: "/images/img5.png" },
-  { name: "Client", src: "/images/img6.png" },
+  { name: "Khorraj", src: "/images/KOORRAJ.avif" },
+  { name: "Rudra-ratan", src: "/images/rudra-ratan.jpg" },
+  { name: "Zero-label", src: "/images/ZERO_LABEL_LOGO.avif" },
+  { name: "Shri-Jain", src: "/images/logo-dark.svg" },
+  { name: "La-Diamentes", src: "/images/Ld_New_Logo.avif" },
+  { name: "La-Diamentes", src: "/images/Ld_New_Logo.avif" },
+  { name: "Konsole", src: "/images/Konsole.png" },
+  { name: "Circulogy", src: "/images/circulogy.png" },
+  
+  { name: "La-Diamentes", src: "/images/Ld_New_Logo.avif" },
+  { name: "Konsole", src: "/images/Konsole.png" },
+  { name: "Circulogy", src: "/images/circulogy.png" },
+  { name: "Khorraj", src: "/images/KOORRAJ.avif" },
+  { name: "Rudra-ratan", src: "/images/rudra-ratan.jpg" },
+  { name: "Zero-label", src: "/images/ZERO_LABEL_LOGO.avif" },
+  { name: "Shri-Jain", src: "/images/logo-dark.svg" },
+
+
 ];
 
 // Seconds for one card to cross from left to right
@@ -77,14 +100,27 @@ function LogoRow({ brands, reverse = false }) {
 
 export default function BrandShowcase() {
   const videoRef = useRef(null);
-  const [muted, setMuted] = useState(true);
+  const [muted, setMuted] = useState(false);
+  const [playing, setPlaying] = useState(false);
+
+  // Starts paused; the first click plays WITH sound (allowed because the visitor clicked)
+  const togglePlay = () => {
+    const video = videoRef.current;
+    if (!video) return;
+    if (video.paused) {
+      video.muted = false;
+      setMuted(false);
+      video.play().catch(() => { });
+    } else {
+      video.pause();
+    }
+  };
 
   const toggleSound = () => {
     const video = videoRef.current;
     if (!video) return;
     video.muted = !video.muted;
     setMuted(video.muted);
-    if (video.paused) video.play().catch(() => { });
   };
 
   return (
@@ -138,14 +174,21 @@ export default function BrandShowcase() {
       {/* Stage: flying cards + phone */}
       <div className="relative mx-auto h-[500px] w-full max-w-[1400px] sm:h-[600px] lg:h-[780px]">
         {/* Cards (behind the phone) */}
-        <div aria-hidden="true" className="absolute inset-0 z-10 translate-y-50">
-          {CARDS.map((src, i) => (
+        <div aria-hidden="true" className="absolute inset-0 z-10">
+          {CARDS.map((card, i) => (
             <div
-              key={src}
-              className="bs-card absolute h-[110px] w-[110px] overflow-hidden rounded-2xl border-4 border-white bg-white shadow-[0_14px_30px_rgba(0,0,0,0.25)] sm:h-[150px] sm:w-[150px] lg:h-[230px] lg:w-[230px]"
-              style={{ animationDelay: `${-(CARD_DURATION / CARDS.length) * i}s` }}
+              key={card.src}
+              className="bs-card absolute h-[110px] w-[110px] overflow-hidden rounded-2xl   bg-white shadow-lg sm:h-[150px] sm:w-[150px] lg:h-[230px] lg:w-[230px]"
+              style={{
+                animationDelay: `${-(CARD_DURATION / CARDS.length) * i}s`,
+              }}
             >
-              <img src={src} alt="" loading="lazy" className="h-full w-full object-cover" />
+              <img
+                src={card.src}
+                alt={card.name}
+                loading="eager"
+                className="h-full w-full object-fill  "
+              />
             </div>
           ))}
         </div>
@@ -154,26 +197,52 @@ export default function BrandShowcase() {
         <div className="absolute bottom-0 left-1/2 z-20 w-[240px] -translate-x-1/2 sm:w-[280px] lg:w-[340px]">
           <div className="relative aspect-[9/17] rounded-[44px] bg-[#0d0d0b] p-[10px] shadow-[0_30px_60px_rgba(0,0,0,0.45)] ring-1 ring-white/15">
             <div className="relative h-full w-full overflow-hidden rounded-[34px] bg-black">
+              {/* "#t=0.1" + preload=metadata shows the first frame without downloading the whole video */}
               <video
                 ref={videoRef}
-                src={VIDEO_SRC}
-                autoPlay
-                muted
+                src={`${VIDEO_SRC}#t=0.1`}
                 loop
                 playsInline
                 preload="metadata"
+                onPlay={() => setPlaying(true)}
+                onPause={() => setPlaying(false)}
                 className="h-full w-full object-cover"
               />
 
               {/* Dynamic island */}
               <span className="absolute left-1/2 top-2.5 h-[22px] w-[80px] -translate-x-1/2 rounded-full bg-black" />
 
-              {/* Sound toggle */}
+              {/* Play / pause: the whole screen is clickable, the icon sits in the middle.
+                  Always visible while paused; while playing it only shows on hover / keyboard focus. */}
+              <button
+                type="button"
+                onClick={togglePlay}
+                aria-label={playing ? "Pause video" : "Play video with sound"}
+                className="group absolute inset-0 flex items-center justify-center focus:outline-none"
+              >
+                <span
+                  className={`flex h-16 w-16 items-center justify-center rounded-full bg-black/55 text-white ring-1 ring-white/25 backdrop-blur transition-all duration-300 group-hover:scale-105 group-hover:bg-black/75 group-focus-visible:ring-2 group-focus-visible:ring-white sm:h-20 sm:w-20 ${playing ? "opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100" : "opacity-100"
+                    }`}
+                >
+                  {playing ? (
+                    <svg viewBox="0 0 24 24" className="h-7 w-7 sm:h-8 sm:w-8" fill="currentColor" aria-hidden="true">
+                      <rect x="6" y="5" width="4" height="14" rx="1" />
+                      <rect x="14" y="5" width="4" height="14" rx="1" />
+                    </svg>
+                  ) : (
+                    <svg viewBox="0 0 24 24" className="ml-1 h-7 w-7 sm:h-8 sm:w-8" fill="currentColor" aria-hidden="true">
+                      <path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z" />
+                    </svg>
+                  )}
+                </span>
+              </button>
+
+              {/* Sound toggle (above the play/pause layer) */}
               <button
                 type="button"
                 onClick={toggleSound}
                 aria-label={muted ? "Turn sound on" : "Turn sound off"}
-                className="absolute bottom-4 right-4 flex h-10 w-10 items-center justify-center rounded-full bg-black/55 text-white backdrop-blur transition-colors hover:bg-black/75"
+                className="absolute bottom-4 right-4 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-black/55 text-white backdrop-blur transition-colors hover:bg-black/75"
               >
                 <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                   <path d="M11 5 6 9H3v6h3l5 4V5z" fill="currentColor" />

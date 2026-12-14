@@ -70,7 +70,7 @@ export default function HeroMarquee() {
             Now Happen Online
           </span>
           <br />
-          We Build Websites That{" "}
+          We Build D2C Experiences That{" "}
           <span className="underline decoration-[#e8552d] decoration-[0.09em] underline-offset-[0.12em]">
             Win Customers!
           </span>

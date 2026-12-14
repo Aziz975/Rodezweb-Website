@@ -1,4 +1,3 @@
-
 import { useEffect, useRef, useState } from "react";
 import {
   motion,
@@ -6,7 +5,12 @@ import {
   useReducedMotion,
 } from "framer-motion";
 
-/* Edit / add testimonials here */
+/*
+  Edit / add testimonials here.
+  poster = cover photo of the client or project
+  video  = optional testimonial clip (the play button only shows when a video is set)
+  Put the files in /public/images and /public/videos, or change the paths.
+*/
 const testimonials = [
   {
     quote:
@@ -14,6 +18,9 @@ const testimonials = [
     name: "BrightEdge Solutions",
     role: "Founder",
     image: "/images/most_Master-Avatar-3.png",
+    poster: "/images/testimonial-1.jpg",
+    video: "/team/clientvideo1.pm4",
+    instagram: "https://www.instagram.com/reel/Cl_S7QZMQPe/?fqnt=azlkNnVzdzdhcXgz",
   },
   {
     quote:
@@ -21,6 +28,9 @@ const testimonials = [
     name: "Nexus Ventures",
     role: "Director",
     image: "/images/most_Master-Avatar-2.png",
+    poster: "/images/testimonial-2.jpg",
+    video: "",
+    instagram: "https://www.instagram.com/reel/YOUR_REEL_ID/",
   },
   {
     quote:
@@ -28,6 +38,9 @@ const testimonials = [
     name: "Company Name",
     role: "Owner",
     image: "/images/most_Master-Avatar-2.png",
+    poster: "/images/testimonial-3.jpg",
+    video: "",
+    instagram: "",
   },
 ];
 
@@ -64,11 +77,24 @@ const Chevron = ({ dir }) => (
   </svg>
 );
 
+const PlayIcon = () => (
+  <svg viewBox="0 0 24 24" className="ml-0.5 h-6 w-6" fill="currentColor" aria-hidden="true">
+    <path d="M8 5.5v13a1 1 0 0 0 1.5.86l11-6.5a1 1 0 0 0 0-1.72l-11-6.5A1 1 0 0 0 8 5.5z" />
+  </svg>
+);
+
+const QuoteMark = () => (
+  <svg viewBox="0 0 24 24" className="mx-auto h-7 w-7 text-[#f05a2d]" fill="currentColor" aria-hidden="true">
+    <path d="M9.4 5C6.4 6.4 4 9.2 4 13.3V19h6.5v-6H7.2c.1-2.2 1.2-3.7 3.1-4.6L9.4 5zm9.6 0c-3 1.4-5.4 4.2-5.4 8.3V19H20v-6h-3.3c.1-2.2 1.2-3.7 3.1-4.6L19 5z" />
+  </svg>
+);
+
 export default function TestimonialsSection() {
   const perView = useItemsPerView();
 
   const [page, setPage] = useState(0);
   const [animationKey, setAnimationKey] = useState(0);
+  const [playing, setPlaying] = useState(null); // index of the card playing a video
 
   const touchX = useRef(null);
   const sectionRef = useRef(null);
@@ -84,6 +110,7 @@ export default function TestimonialsSection() {
   /* Reset carousel when responsive layout changes */
   useEffect(() => {
     setPage(0);
+    setPlaying(null);
   }, [perView]);
 
   /*
@@ -111,7 +138,9 @@ export default function TestimonialsSection() {
     return () => observer.disconnect();
   }, []);
 
+  /* Changing slide also stops any playing video */
   const go = (p) => {
+    setPlaying(null);
     setPage((p + pages.length) % pages.length);
   };
 
@@ -217,12 +246,41 @@ export default function TestimonialsSection() {
           box-shadow: 0 18px 40px rgba(0, 0, 0, .13);
         }
 
+        .ts-poster {
+          transition: transform .6s cubic-bezier(.22, 1, .36, 1);
+        }
+
+        .ts-testimonial-card:hover .ts-poster {
+          transform: scale(1.06);
+        }
+
         .ts-avatar {
           transition: transform .35s ease;
         }
 
         .ts-testimonial-card:hover .ts-avatar {
           transform: scale(1.1);
+        }
+
+        .ts-play {
+          transition: transform .25s ease, background-color .25s ease;
+          animation: ts-pulse 2.2s ease-out infinite;
+        }
+
+        .ts-play:hover {
+          transform: translate(-50%, -50%) scale(1.1);
+          background-color: #ff6b3d;
+        }
+
+        .ts-play:focus-visible,
+        .ts-arrow:focus-visible {
+          outline: 2px solid #f05a2d;
+          outline-offset: 3px;
+        }
+
+        @keyframes ts-pulse {
+          0% { box-shadow: 0 0 0 0 rgba(240, 90, 45, .55); }
+          100% { box-shadow: 0 0 0 18px rgba(240, 90, 45, 0); }
         }
 
         .ts-arrow {
@@ -239,12 +297,16 @@ export default function TestimonialsSection() {
         @media (prefers-reduced-motion: reduce) {
           .ts-root,
           .ts-testimonial-card,
+          .ts-poster,
           .ts-avatar,
-          .ts-arrow {
+          .ts-arrow,
+          .ts-play {
             transition: none !important;
+            animation: none !important;
           }
 
-          .ts-testimonial-card:hover .ts-avatar {
+          .ts-testimonial-card:hover .ts-avatar,
+          .ts-testimonial-card:hover .ts-poster {
             transform: none !important;
           }
         }
@@ -252,30 +314,61 @@ export default function TestimonialsSection() {
 
       <div className="mx-auto w-full max-w-[1300px] px-5 sm:px-6">
 
-        {/* Heading */}
-        <motion.div
-          key={`label-${animationKey}`}
-          variants={labelVariants}
-          initial="hidden"
-          animate="visible"
-          className="flex items-center gap-2"
-        >
-          <span className="rw-dot" aria-hidden="true" />
+        {/* Heading + client faces */}
+        <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+          <div>
+            <motion.div
+              key={`label-${animationKey}`}
+              variants={labelVariants}
+              initial="hidden"
+              animate="visible"
+              className="flex items-center gap-2"
+            >
+              <span className="rw-dot" aria-hidden="true" />
 
-          <span className="rw-eyebrow text-[color:var(--ts-text-soft)]">
-            Client Testimonials
-          </span>
-        </motion.div>
+              <span className="rw-eyebrow text-[color:var(--ts-text-soft)]">
+                Client Testimonials
+              </span>
+            </motion.div>
 
-        <motion.h2
-          key={`heading-${animationKey}`}
-          variants={headingVariants}
-          initial="hidden"
-          animate="visible"
-          className="rw-heading mt-4"
-        >
-          Trusted by Businesses That Want to Grow
-        </motion.h2>
+            <motion.h2
+              key={`heading-${animationKey}`}
+              variants={headingVariants}
+              initial="hidden"
+              animate="visible"
+              className="rw-heading mt-4"
+            >
+              Trusted by Businesses That Want to Grow
+            </motion.h2>
+          </div>
+
+          <motion.div
+            key={`faces-${animationKey}`}
+            initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{
+              duration: shouldReduceMotion ? 0 : 0.6,
+              delay: shouldReduceMotion ? 0 : 0.35,
+            }}
+            className="flex shrink-0 items-center gap-3"
+          >
+            <div className="flex">
+              {testimonials.map((t, i) => (
+                <img
+                  key={`${t.name}-face-${i}`}
+                  src={t.image}
+                  alt=""
+                  loading="lazy"
+                  className="-ml-3 h-10 w-10 rounded-full border-2 border-[color:var(--ts-bg)] bg-gray-300 object-cover first:ml-0"
+                />
+              ))}
+            </div>
+
+            <p className="max-w-[170px] text-[12px] font-medium leading-snug text-[color:var(--ts-text-soft)]">
+              Real stories from the businesses we have worked with
+            </p>
+          </motion.div>
+        </div>
 
         {/* Carousel */}
         <div className="mt-8 flex items-center gap-1 sm:mt-10 sm:gap-3 lg:px-2">
@@ -319,47 +412,110 @@ export default function TestimonialsSection() {
                 }}
                 className="flex min-w-full gap-3 sm:gap-4"
               >
-                {pages[page].map((t, i) => (
-                  <motion.figure
-                    key={`${t.name}-${i}`}
-                    custom={i}
-                    variants={cardVariants}
-                    initial="hidden"
-                    animate="visible"
-                    whileHover={
-                      shouldReduceMotion
-                        ? undefined
-                        : {
-                            y: -7,
-                            transition: { duration: 0.25 },
-                          }
-                    }
-                    className="ts-testimonial-card flex grow basis-0 flex-col justify-between rounded-xl border border-[color:var(--ts-card-border)] bg-[color:var(--ts-card)] px-5 py-5 text-center text-[#1c1c1c] sm:px-6"
-                  >
-                    <blockquote className="text-[13px] font-light italic leading-relaxed text-[#444] sm:text-[15px]">
-                      “{t.quote}”
-                    </blockquote>
+                {pages[page].map((t, i) => {
+                  const idx = page * perView + i;
+                  const isPlaying = playing === idx;
 
-                    <figcaption className="mt-5 flex items-center justify-center gap-3 text-left">
-                      <img
-                        src={t.image}
-                        alt=""
-                        loading="lazy"
-                        className="ts-avatar h-9 w-9 shrink-0 rounded-full bg-gray-300 object-cover sm:h-10 sm:w-10"
-                      />
+                  return (
+                    <motion.figure
+                      key={`${t.name}-${i}`}
+                      custom={i}
+                      variants={cardVariants}
+                      initial="hidden"
+                      animate="visible"
+                      whileHover={
+                        shouldReduceMotion
+                          ? undefined
+                          : {
+                              y: -7,
+                              transition: { duration: 0.25 },
+                            }
+                      }
+                      className="ts-testimonial-card flex grow basis-0 flex-col overflow-hidden rounded-xl border border-[color:var(--ts-card-border)] bg-[color:var(--ts-card)] text-center text-[#1c1c1c]"
+                    >
+                      {/* Photo or video */}
+                      <div className="relative aspect-[16/10] w-full overflow-hidden bg-gradient-to-br from-[#f05a2d]/30 to-[#1c1c1c]/30">
+                        {isPlaying ? (
+                          <video
+                            src={t.video}
+                            poster={t.poster}
+                            controls
+                            autoPlay
+                            playsInline
+                            onEnded={() => setPlaying(null)}
+                            className="absolute inset-0 h-full w-full bg-black object-cover"
+                          />
+                        ) : (
+                          <>
+                            {t.poster && (
+                              <img
+                                src={t.poster}
+                                alt={`${t.name} client`}
+                                loading="lazy"
+                                onError={(e) => {
+                                  e.currentTarget.style.display = "none";
+                                }}
+                                className="ts-poster absolute inset-0 h-full w-full object-cover"
+                              />
+                            )}
 
-                      <div className="leading-tight">
-                        <p className="text-[11px] font-bold text-[#f05a2d] sm:text-[12px]">
-                          {t.name}
-                        </p>
+                            <div
+                              className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent"
+                              aria-hidden="true"
+                            />
 
-                        <p className="mt-0.5 text-[11px] text-gray-600 sm:text-[12px]">
-                          {t.role}
-                        </p>
+                            {t.video && (
+                              <>
+                                <button
+                                  type="button"
+                                  onClick={() => setPlaying(idx)}
+                                  aria-label={`Play ${t.name} video testimonial`}
+                                  className="ts-play absolute left-1/2 top-1/2 flex h-14 w-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-[#f05a2d] text-white sm:h-16 sm:w-16"
+                                >
+                                  <PlayIcon />
+                                </button>
+
+                                <span className="absolute bottom-3 left-3 rounded-full bg-black/60 px-3 py-1 text-[11px] font-semibold text-white">
+                                  Watch their story
+                                </span>
+                              </>
+                            )}
+                          </>
+                        )}
                       </div>
-                    </figcaption>
-                  </motion.figure>
-                ))}
+
+                      {/* Quote + author */}
+                      <div className="flex flex-1 flex-col justify-between px-5 pb-5 pt-5 sm:px-6">
+                        <div>
+                          <QuoteMark />
+
+                          <blockquote className="mt-3 text-[13px] font-light italic leading-relaxed text-[#444] sm:text-[15px]">
+                            “{t.quote}”
+                          </blockquote>
+                        </div>
+
+                        <figcaption className="mt-5 flex items-center justify-center gap-3 text-left">
+                          <img
+                            src={t.image}
+                            alt=""
+                            loading="lazy"
+                            className="ts-avatar h-9 w-9 shrink-0 rounded-full bg-gray-300 object-cover sm:h-10 sm:w-10"
+                          />
+
+                          <div className="leading-tight">
+                            <p className="text-[11px] font-bold text-[#f05a2d] sm:text-[12px]">
+                              {t.name}
+                            </p>
+
+                            <p className="mt-0.5 text-[11px] text-gray-600 sm:text-[12px]">
+                              {t.role}
+                            </p>
+                          </div>
+                        </figcaption>
+                      </div>
+                    </motion.figure>
+                  );
+                })}
               </motion.div>
             </AnimatePresence>
           </div>
@@ -396,7 +552,7 @@ export default function TestimonialsSection() {
             <button
               key={i}
               type="button"
-              onClick={() => setPage(i)}
+              onClick={() => go(i)}
               aria-label={`Go to slide ${i + 1}`}
               aria-current={i === page}
               className="p-1.5"

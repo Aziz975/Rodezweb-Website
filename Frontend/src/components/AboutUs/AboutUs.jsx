@@ -24,7 +24,7 @@ const steps = [
   {
     year: "2016",
     title: "The Beginning",
-    text: "Rodez Web Technologies was founded by Aman Singh with a passion for technology, creativity, and helping businesses establish a strong digital presence.",
+    text: "Rodez Web Technologies was founded by Aman Singh with a passion for technology, creativity, and helping businesses establish a strong digital presence. What began as a vision to make technology more accessible and meaningful has grown into a digital solutions company focused on innovation, quality, and delivering real business value.",
   },
   {
     year: "2018",
