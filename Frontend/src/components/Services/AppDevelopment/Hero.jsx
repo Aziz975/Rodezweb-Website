@@ -381,7 +381,7 @@ export default function Hero() {
             </p>
 
             {/* CTA + Platform Icons */}
-            <div className="flex flex-wrap items-center gap-3">
+            <div className="flex flex-wrap items-center gap-1">
 
               {/* Discovery call button */}
               <a

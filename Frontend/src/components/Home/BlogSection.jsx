@@ -221,7 +221,7 @@ export default function BlogSection() {
                   src={post.image}
                   alt={post.title}
                   loading="lazy"
-                  className="bl-card-image h-full w-full object-cover"
+                  className="bl-card-image h-full w-full"
                 />
               </div>
 

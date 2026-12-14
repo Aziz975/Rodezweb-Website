@@ -303,7 +303,7 @@ export default function DigitalMarketing() {
               <Link
                 to="/contact"
                 className="inline-block rounded-full bg-[#2a2a2a] px-6 py-3.5 text-base font-medium text-[#fdfaf9] transition duration-300 hover:bg-[#f15a3a] sm:px-7 sm:text-lg lg:text-[1.2rem] light:bg-[#eeeeee] light:text-[#1c1c1c] light:hover:bg-[#f15a3a] light:hover:text-white"
-                style={{ letterSpacing: "-0.03em" }}
+                style={{ letterSpacing: "-0.01em" }}
               >
                 Book A Consultation
               </Link>
