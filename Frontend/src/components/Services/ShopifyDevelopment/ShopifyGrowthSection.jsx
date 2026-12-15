@@ -13,17 +13,17 @@ const features = [
   {
     title: "Custom Store Design",
     desc: "A unique shopping experience built around your brand.",
-    img: "/images/shopify-custom-design.png",
+    img: "/images/custom-design.png",
   },
   {
     title: "Mobile Optimized",
     desc: "Designed for customers who shop on the go.",
-    img: "/images/shopify-mobile.png",
+    img: "/images/mobile-responsive.png",
   },
   {
     title: "Secure Checkout",
     desc: "Fast and trusted payment experiences that reduce cart abandonment.",
-    img: "/images/shopify-checkout.png",
+    img: "/images/secure-payment.png",
   },
   {
     title: "Easy Store Management",

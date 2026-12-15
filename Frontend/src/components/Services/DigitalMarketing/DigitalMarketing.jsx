@@ -2,6 +2,7 @@
 import { Link } from "react-router-dom";
 import { useRef } from "react";
 import { motion, useInView, useReducedMotion } from "motion/react";
+import { ArrowUpRight } from "lucide-react";
 
 /* Image source */
 const HERO_IMG = "/images/shopify-custom-design.png";
@@ -296,18 +297,18 @@ export default function DigitalMarketing() {
             {/* Consultation button */}
 
             <motion.div
-              whileHover={shouldReduceMotion ? {} : { scale: 1.05, y: -3 }}
-              whileTap={shouldReduceMotion ? {} : { scale: 0.97 }}
-              transition={{ duration: 0.25 }}
-            >
-              <Link
-                to="/contact"
-                className="inline-block rounded-full bg-[#2a2a2a] px-6 py-3.5 text-base font-medium text-[#fdfaf9] transition duration-300 hover:bg-[#f15a3a] sm:px-7 sm:text-lg lg:text-[1.2rem] light:bg-[#eeeeee] light:text-[#1c1c1c] light:hover:bg-[#f15a3a] light:hover:text-white"
-                style={{ letterSpacing: "-0.01em" }}
-              >
-                Book A Consultation
-              </Link>
-            </motion.div>
+  whileHover={shouldReduceMotion ? {} : { scale: 1.05, y: -3 }}
+  whileTap={shouldReduceMotion ? {} : { scale: 0.97 }}
+  transition={{ duration: 0.25 }}
+>
+  <Link
+    to="/contact"
+    className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#f15a3a] px-5 py-3 text-sm font-medium text-white transition-all duration-300 hover:bg-[#ff704d] hover:shadow-[0_0_25px_rgba(241,90,58,0.2)] sm:w-auto sm:px-6 sm:text-base"
+  >
+    Book A Consultation
+    <ArrowUpRight size={18} />
+  </Link>
+</motion.div>
 
             {/* Social icons */}
 

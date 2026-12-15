@@ -381,68 +381,68 @@ export default function Hero() {
             </p>
 
             {/* CTA + Platform Icons */}
-           <div className="flex flex-col items-stretch gap-4 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3">
+            <div className="flex flex-col items-stretch gap-4 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3">
 
-  {/* Discovery call button */}
-  <a
-    href="#contact"
-    className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#f15a3a] px-5 py-3 text-sm font-medium text-white transition-all duration-300 hover:bg-[#ff704d] hover:shadow-[0_0_25px_rgba(241,90,58,0.2)] sm:w-auto sm:px-6 sm:text-base"
-  >
-    Book A Discovery Call
-    <ArrowUpRight size={18} />
-  </a>
+              {/* Discovery call button */}
+              <a
+                href="#contact"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#f15a3a] px-5 py-3 text-sm font-medium text-white transition-all duration-300 hover:bg-[#ff704d] hover:shadow-[0_0_25px_rgba(241,90,58,0.2)] sm:w-auto sm:px-6 sm:text-base"
+              >
+                Book A Discovery Call
+                <ArrowUpRight size={18} />
+              </a>
 
-  {/* Icons row: stays together on one line, centered on mobile */}
-  <div className="flex items-center justify-center gap-2 sm:gap-3">
+              {/* Icons row: stays together on one line, centered on mobile */}
 
-    {/* Android */}
-    <div
-      title="Android Development"
-      className="flex h-11 w-11 items-center justify-center rounded-full bg-[#292929] text-white transition-colors hover:bg-[#333333] light:bg-[#eeeeee] light:text-[#1c1c1c] light:hover:bg-[#e2e2e2] sm:h-[52px] sm:w-[52px]"
-    >
-      <Smartphone strokeWidth={1.8} className="h-5 w-5 sm:h-[26px] sm:w-[26px]" />
-    </div>
+              <div className="flex items-center justify-center gap-2 sm:gap-3">
 
-    {/* AWS */}
-    <div
-      title="AWS Cloud"
-      className="flex h-11 w-11 items-center justify-center rounded-full bg-[#292929] text-white transition-colors hover:bg-[#333333] light:bg-[#eeeeee] light:text-[#1c1c1c] light:hover:bg-[#e2e2e2] sm:h-[52px] sm:w-[52px]"
-    >
-      <span className="relative text-[15px] font-bold tracking-tight sm:text-[17px]">
-        aws
-        <span className="absolute -bottom-1 left-0 right-0 mx-auto h-[2px] w-[20px] rounded-full bg-[#fdfaf9] light:bg-[#1c1c1c] sm:w-[22px]" />
-      </span>
-    </div>
+                {/* Android */}
+                <div
+                  title="Android Development"
+                  className="flex h-11 w-11 items-center justify-center rounded-full bg-[#292929] text-white transition duration-300 hover:-translate-y-1 hover:rotate-6 hover:bg-[#f0603a] hover:text-white light:bg-[#eeeeee] light:text-[#1c1c1c] light:hover:bg-[#f0603a] light:hover:text-white sm:h-[52px] sm:w-[52px]"
+                >
+                  <Smartphone strokeWidth={1.8} className="h-5 w-5 sm:h-[26px] sm:w-[26px]" />
+                </div>
 
-    {/* App Store */}
-    <div
-      title="App Store"
-      className="flex h-11 w-11 items-center justify-center rounded-full bg-[#292929] text-white transition-colors hover:bg-[#333333] light:bg-[#eeeeee] light:text-[#1c1c1c] light:hover:bg-[#e2e2e2] sm:h-[52px] sm:w-[52px]"
-    >
-      <svg
-        viewBox="0 0 24 24"
-        className="h-5 w-5 sm:h-[25px] sm:w-[25px]"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      >
-        <path d="M12 5.5 5 18" />
-        <path d="m8.5 5.5 7 13" />
-        <path d="M4.5 14.5h15" />
-      </svg>
-    </div>
+                {/* AWS */}
+                <div
+                  title="AWS Cloud"
+                  className="group flex h-11 w-11 items-center justify-center rounded-full bg-[#292929] text-white transition duration-300 hover:-translate-y-1 hover:rotate-6 hover:bg-[#f0603a] hover:text-white light:bg-[#eeeeee] light:text-[#1c1c1c] light:hover:bg-[#f0603a] light:hover:text-white sm:h-[52px] sm:w-[52px]"
+                >
+                  <span className="relative text-[15px] font-bold tracking-tight sm:text-[17px]">
+                    aws
+                    <span className="absolute -bottom-1 left-0 right-0 mx-auto h-[2px] w-[20px] rounded-full bg-[#fdfaf9] light:bg-[#1c1c1c] light:group-hover:bg-white sm:w-[22px]" />
+                  </span>
+                </div>
 
-    {/* Apple */}
-    <div
-      title="Apple Development"
-      className="flex h-11 w-11 items-center justify-center rounded-full bg-[#292929] text-white transition-colors hover:bg-[#333333] light:bg-[#eeeeee] light:text-[#1c1c1c] light:hover:bg-[#e2e2e2] sm:h-[52px] sm:w-[52px]"
-    >
-      <Apple fill="currentColor" strokeWidth={1.5} className="h-5 w-5 sm:h-[25px] sm:w-[25px]" />
-    </div>
-  </div>
-</div>
+                {/* App Store */}
+                <div
+                  title="App Store"
+                  className="flex h-11 w-11 items-center justify-center rounded-full bg-[#292929] text-white transition duration-300 hover:-translate-y-1 hover:rotate-6 hover:bg-[#f0603a] hover:text-white light:bg-[#eeeeee] light:text-[#1c1c1c] light:hover:bg-[#f0603a] light:hover:text-white sm:h-[52px] sm:w-[52px]"
+                >
+                  <svg
+                    viewBox="0 0 24 24"
+                    className="h-5 w-5 sm:h-[25px] sm:w-[25px]"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  >
+                    <path d="M12 5.5 5 18" />
+                    <path d="m8.5 5.5 7 13" />
+                    <path d="M4.5 14.5h15" />
+                  </svg>
+                </div>
+                {/* Apple */}
+                <div
+                  title="Apple Development"
+                  className="flex h-11 w-11 items-center justify-center rounded-full bg-[#292929] text-white transition duration-300 hover:-translate-y-1 hover:rotate-6 hover:bg-[#f0603a] hover:text-white light:bg-[#eeeeee] light:text-[#1c1c1c] light:hover:bg-[#f0603a] light:hover:text-white sm:h-[52px] sm:w-[52px]"
+                >
+                  <Apple fill="currentColor" strokeWidth={1.5} className="h-5 w-5 sm:h-[25px] sm:w-[25px]" />
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -464,7 +464,7 @@ export default function Hero() {
           />
         </div>
       </section>
-      
+
 
       {/* ================= WHATSAPP FLOATING BUTTON ================= */}
 
@@ -473,36 +473,36 @@ export default function Hero() {
 }
 
 
-      {/* ================= WHATSAPP FLOATING BUTTON ================= */}
-      // <a
-      //   href={WHATSAPP_URL}
-      //   target="_blank"
-      //   rel="noopener noreferrer"
-      //   aria-label="Get Free Consultation for the Project on WhatsApp"
-      //   className="fixed bottom-5 right-4 z-50 inline-flex items-center gap-2.5 rounded-full bg-[#25d366] px-4 py-3 text-sm font-semibold text-white shadow-lg transition-all duration-300 hover:scale-[1.03] hover:bg-[#20bd5a] sm:right-6 sm:gap-3 sm:px-6 sm:py-3.5 sm:text-base md:bottom-7"
-      // >
-      //   {/* WhatsApp Icon */}
-      //   <svg
-      //     viewBox="0 0 24 24"
-      //     width="29"
-      //     height="29"
-      //     className="shrink-0"
-      //     aria-hidden="true"
-      //   >
-      //     <path
-      //       fill="none"
-      //       stroke="currentColor"
-      //       strokeWidth="1.6"
-      //       d="M12 3a9 9 0 0 0-7.7 13.6L3 21l4.5-1.2A9 9 0 1 0 12 3Z"
-      //     />
+{/* ================= WHATSAPP FLOATING BUTTON ================= */ }
+// <a
+//   href={WHATSAPP_URL}
+//   target="_blank"
+//   rel="noopener noreferrer"
+//   aria-label="Get Free Consultation for the Project on WhatsApp"
+//   className="fixed bottom-5 right-4 z-50 inline-flex items-center gap-2.5 rounded-full bg-[#25d366] px-4 py-3 text-sm font-semibold text-white shadow-lg transition-all duration-300 hover:scale-[1.03] hover:bg-[#20bd5a] sm:right-6 sm:gap-3 sm:px-6 sm:py-3.5 sm:text-base md:bottom-7"
+// >
+//   {/* WhatsApp Icon */}
+//   <svg
+//     viewBox="0 0 24 24"
+//     width="29"
+//     height="29"
+//     className="shrink-0"
+//     aria-hidden="true"
+//   >
+//     <path
+//       fill="none"
+//       stroke="currentColor"
+//       strokeWidth="1.6"
+//       d="M12 3a9 9 0 0 0-7.7 13.6L3 21l4.5-1.2A9 9 0 1 0 12 3Z"
+//     />
 
-      //     <path
-      //       fill="currentColor"
-      //       d="M16.4 14.3c-.2-.1-1.3-.6-1.5-.7-.2-.1-.4-.1-.5.1l-.7.9c-.1.2-.3.2-.5.1a6 6 0 0 1-3-2.6c-.2-.3.2-.3.6-1 .1-.1 0-.3 0-.4l-.7-1.6c-.2-.4-.3-.4-.5-.4h-.4a.8.8 0 0 0-.6.3 2.5 2.5 0 0 0-.8 1.9c0 1.1.8 2.2.9 2.3.1.2 1.6 2.5 3.9 3.5 1.5.6 2 .6 2.7.5.4-.1 1.3-.5 1.5-1.1.2-.5.2-1 .1-1.1l-.5-.3Z"
-      //     />
-      //   </svg>
+//     <path
+//       fill="currentColor"
+//       d="M16.4 14.3c-.2-.1-1.3-.6-1.5-.7-.2-.1-.4-.1-.5.1l-.7.9c-.1.2-.3.2-.5.1a6 6 0 0 1-3-2.6c-.2-.3.2-.3.6-1 .1-.1 0-.3 0-.4l-.7-1.6c-.2-.4-.3-.4-.5-.4h-.4a.8.8 0 0 0-.6.3 2.5 2.5 0 0 0-.8 1.9c0 1.1.8 2.2.9 2.3.1.2 1.6 2.5 3.9 3.5 1.5.6 2 .6 2.7.5.4-.1 1.3-.5 1.5-1.1.2-.5.2-1 .1-1.1l-.5-.3Z"
+//     />
+//   </svg>
 
-      //   <span className="hidden sm:inline">
-      //     Get Free Consultation for the Project !
-      //   </span>
-      // </a>
+//   <span className="hidden sm:inline">
+//     Get Free Consultation for the Project !
+//   </span>
+// </a>
