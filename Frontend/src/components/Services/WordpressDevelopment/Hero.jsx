@@ -38,10 +38,10 @@ const Reveal = ({
           transition: shouldReduceMotion
             ? { duration: 0 }
             : {
-                duration: 0.7,
-                delay,
-                ease: [0.22, 1, 0.36, 1],
-              },
+              duration: 0.7,
+              delay,
+              ease: [0.22, 1, 0.36, 1],
+            },
         },
       }}
     >
@@ -77,9 +77,8 @@ const LetterReveal = ({
 
       <span
         aria-hidden="true"
-        className={`inline-flex flex-wrap ${
-          align === "left" ? "justify-start" : "justify-center"
-        }`}
+        className={`inline-flex flex-wrap ${align === "left" ? "justify-start" : "justify-center"
+          }`}
       >
         {words.map((word, wordIndex) => (
           <span
@@ -97,26 +96,26 @@ const LetterReveal = ({
                 animate={
                   isInView
                     ? {
-                        opacity: 1,
-                        y: 0,
-                        rotateX: 0,
-                      }
+                      opacity: 1,
+                      y: 0,
+                      rotateX: 0,
+                    }
                     : {
-                        opacity: shouldReduceMotion ? 1 : 0,
-                        y: shouldReduceMotion ? 0 : 22,
-                        rotateX: shouldReduceMotion ? 0 : -60,
-                      }
+                      opacity: shouldReduceMotion ? 1 : 0,
+                      y: shouldReduceMotion ? 0 : 22,
+                      rotateX: shouldReduceMotion ? 0 : -60,
+                    }
                 }
                 transition={
                   shouldReduceMotion
                     ? { duration: 0 }
                     : {
-                        duration: 0.45,
-                        delay:
-                          wordIndex * 0.12 +
-                          letterIndex * 0.035,
-                        ease: [0.22, 1, 0.36, 1],
-                      }
+                      duration: 0.45,
+                      delay:
+                        wordIndex * 0.12 +
+                        letterIndex * 0.035,
+                      ease: [0.22, 1, 0.36, 1],
+                    }
                 }
                 className="inline-block"
               >
@@ -262,10 +261,10 @@ export default function Hero() {
                       shouldReduceMotion
                         ? {}
                         : {
-                            scale: 1.15,
-                            rotate: 8,
-                            y: -5,
-                          }
+                          scale: 1.15,
+                          rotate: 8,
+                          y: -5,
+                        }
                     }
                     whileTap={
                       shouldReduceMotion ? {} : { scale: 0.9 }
