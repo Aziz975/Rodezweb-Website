@@ -35,14 +35,14 @@ const faqs = [
 /* ================= CLIENT LOGOS ================= */
 
 const logos = [
-  { src: "images/img1.png", alt: "Client 1" },
-  { src: "images/img2.png", alt: "Client 2" },
-  { src: "images/img3.png", alt: "Client 3" },
-  { src: "images/img4.png", alt: "Client 4" },
-  { src: "images/img5.png", alt: "Client 5" },
-  { src: "images/img6.png", alt: "Client 6" },
-  { src: "images/kj-institute.png", alt: "Client 7" },
-  { src: "images/sterling.png", alt: "Client 8" },
+  { src: "images/Furrvita_Logo.avif", alt: "Client 1" },
+  { src: "images/Ld_New_Logo.avif", alt: "Client 2" },
+  { src: "images/logo-dark.svg", alt: "Client 3" },
+  { src: "images/ZERO_LABEL_LOGO.avif", alt: "Client 4" },
+  { src: "images/Nidal_Logo_TM.avif", alt: "Client 5" },
+  { src: "images/rudra-ratan.jpg", alt: "Client 6" },
+  { src: "images/KOORRAJ.avif", alt: "Client 7" },
+  { src: "images/Konsole.png", alt: "Client 8" },
 ];
 
 /* ================= ANIMATION VARIANTS ================= */

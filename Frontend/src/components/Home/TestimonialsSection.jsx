@@ -5,42 +5,42 @@ import {
   useReducedMotion,
 } from "framer-motion";
 
-/*
-  Edit / add testimonials here.
-  poster = cover photo of the client or project
-  video  = optional testimonial clip (the play button only shows when a video is set)
-  Put the files in /public/images and /public/videos, or change the paths.
-*/
 const testimonials = [
   {
     quote:
       "Working with Rodez Web Technologies was one of the best decisions for our business. Their team redesigned our website and improved our online presence, resulting in more inquiries and better customer engagement.",
-    name: "BrightEdge Solutions",
+    name: "Richard",
     role: "Founder",
     image: "/images/most_Master-Avatar-3.png",
-    poster: "/images/testimonial-1.jpg",
-    video: "/team/clientvideo1.pm4",
-    instagram: "https://www.instagram.com/reel/Cl_S7QZMQPe/?fqnt=azlkNnVzdzdhcXgz",
+    poster: "/images/testimonial1.png",
+    video: "/team/clientvideo1.mp4",
   },
   {
     quote:
       "The team understood our vision from day one and delivered a website that exceeded our expectations. Their communication, professionalism, and attention to detail were outstanding.",
-    name: "Nexus Ventures",
+    name: "Jennifer",
     role: "Director",
     image: "/images/most_Master-Avatar-2.png",
-    poster: "/images/testimonial-2.jpg",
-    video: "",
-    instagram: "https://www.instagram.com/reel/YOUR_REEL_ID/",
+    poster: "/images/testimonial2.png",
+    video: "/team/clientvideo2.mp4",
   },
   {
     quote:
       "From design to launch, the process was smooth and transparent. Our new website loads faster and looks far more professional than before.",
-    name: "Company Name",
-    role: "Owner",
+    name: "Peterxpanos",
+    role: "Business Owner",
     image: "/images/most_Master-Avatar-2.png",
-    poster: "/images/testimonial-3.jpg",
-    video: "",
-    instagram: "",
+    poster: "/images/testimonial4.png",
+    video: "/team/clientvideo3.mp4",
+  },
+  {
+    quote:
+      "Their creative approach and digital expertise helped us strengthen our brand and reach more customers.",
+    name: "Client Story 4",
+    role: "Founder",
+    image: "/images/most_Master-Avatar-3.png",
+    poster: "/images/testimonial5.png",
+    video: "/team/clientvideo4.mp4",
   },
 ];
 
@@ -78,13 +78,23 @@ const Chevron = ({ dir }) => (
 );
 
 const PlayIcon = () => (
-  <svg viewBox="0 0 24 24" className="ml-0.5 h-6 w-6" fill="currentColor" aria-hidden="true">
+  <svg
+    viewBox="0 0 24 24"
+    className="ml-0.5 h-6 w-6"
+    fill="currentColor"
+    aria-hidden="true"
+  >
     <path d="M8 5.5v13a1 1 0 0 0 1.5.86l11-6.5a1 1 0 0 0 0-1.72l-11-6.5A1 1 0 0 0 8 5.5z" />
   </svg>
 );
 
 const QuoteMark = () => (
-  <svg viewBox="0 0 24 24" className="mx-auto h-7 w-7 text-[#f05a2d]" fill="currentColor" aria-hidden="true">
+  <svg
+    viewBox="0 0 24 24"
+    className="mx-auto h-7 w-7 text-[#f05a2d]"
+    fill="currentColor"
+    aria-hidden="true"
+  >
     <path d="M9.4 5C6.4 6.4 4 9.2 4 13.3V19h6.5v-6H7.2c.1-2.2 1.2-3.7 3.1-4.6L9.4 5zm9.6 0c-3 1.4-5.4 4.2-5.4 8.3V19H20v-6h-3.3c.1-2.2 1.2-3.7 3.1-4.6L19 5z" />
   </svg>
 );
@@ -94,29 +104,28 @@ export default function TestimonialsSection() {
 
   const [page, setPage] = useState(0);
   const [animationKey, setAnimationKey] = useState(0);
-  const [playing, setPlaying] = useState(null); // index of the card playing a video
+  const [activeVideo, setActiveVideo] = useState(null);
 
   const touchX = useRef(null);
   const sectionRef = useRef(null);
+  const videoRefs = useRef({});
 
   const shouldReduceMotion = useReducedMotion();
 
+  /* Generate carousel pages automatically */
   const pages = [];
 
   for (let i = 0; i < testimonials.length; i += perView) {
     pages.push(testimonials.slice(i, i + perView));
   }
 
-  /* Reset carousel when responsive layout changes */
+  /* Reset carousel on responsive layout change */
   useEffect(() => {
     setPage(0);
-    setPlaying(null);
+    setActiveVideo(null);
   }, [perView]);
 
-  /*
-    Restart entrance animations every time the section
-    enters the viewport after being outside it.
-  */
+  /* Section entrance animation */
   useEffect(() => {
     const section = sectionRef.current;
 
@@ -128,9 +137,7 @@ export default function TestimonialsSection() {
           setAnimationKey((prev) => prev + 1);
         }
       },
-      {
-        threshold: 0,
-      }
+      { threshold: 0 }
     );
 
     observer.observe(section);
@@ -138,12 +145,46 @@ export default function TestimonialsSection() {
     return () => observer.disconnect();
   }, []);
 
-  /* Changing slide also stops any playing video */
+  /* Stop all videos */
+  const stopVideos = () => {
+    Object.values(videoRefs.current).forEach((video) => {
+      if (video) {
+        video.pause();
+        video.currentTime = 0;
+      }
+    });
+
+    setActiveVideo(null);
+  };
+
+  /* Play selected video */
+  const playVideo = (idx) => {
+    const video = videoRefs.current[idx];
+
+    if (!video) return;
+
+    /* Stop any other video */
+    Object.entries(videoRefs.current).forEach(([key, otherVideo]) => {
+      if (Number(key) !== idx && otherVideo) {
+        otherVideo.pause();
+        otherVideo.currentTime = 0;
+      }
+    });
+
+    setActiveVideo(idx);
+
+    video.play().catch((error) => {
+      console.error("Video playback error:", error);
+    });
+  };
+
+  /* Change carousel slide */
   const go = (p) => {
-    setPlaying(null);
+    stopVideos();
     setPage((p + pages.length) % pages.length);
   };
 
+  /* Swipe support */
   const onTouchEnd = (e) => {
     if (touchX.current === null) return;
 
@@ -172,7 +213,7 @@ export default function TestimonialsSection() {
     },
   };
 
-  /* Description / label animation */
+  /* Label animation */
   const labelVariants = {
     hidden: {
       opacity: 0,
@@ -187,7 +228,7 @@ export default function TestimonialsSection() {
     },
   };
 
-  /* Testimonial card animation */
+  /* Card animation */
   const cardVariants = {
     hidden: {
       opacity: 0,
@@ -212,46 +253,39 @@ export default function TestimonialsSection() {
       className="ts-root w-full overflow-x-clip bg-[color:var(--ts-bg)] py-16 font-['Manrope',sans-serif] text-[color:var(--ts-text)] sm:py-20 lg:py-28"
     >
       <style>{`
-        /* ---------- Dark mode ---------- */
         .ts-root {
           --ts-bg: #1c1c1c;
           --ts-text: #ffffff;
-          --ts-text-soft: rgba(255, 255, 255, 0.9);
+          --ts-text-soft: rgba(255,255,255,.9);
           --ts-card: #ffffff;
           --ts-card-border: transparent;
           --ts-dot: #ffffff;
-
-          transition:
-            background-color .3s ease,
-            color .3s ease;
+          transition: background-color .3s ease, color .3s ease;
         }
 
-        /* ---------- Bright mode ---------- */
         html.light .ts-root {
           --ts-bg: #ffffff;
           --ts-text: #1c1c1c;
-          --ts-text-soft: rgba(28, 28, 28, 0.85);
+          --ts-text-soft: rgba(28,28,28,.85);
           --ts-card: #f1f1f1;
-          --ts-card-border: rgba(0, 0, 0, 0.06);
-          --ts-dot: rgba(28, 28, 28, 0.25);
+          --ts-card-border: rgba(0,0,0,.06);
+          --ts-dot: rgba(28,28,28,.25);
         }
 
         .ts-testimonial-card {
-          transition:
-            box-shadow .35s ease,
-            background-color .3s ease;
+          transition: box-shadow .35s ease, background-color .3s ease;
         }
 
         .ts-testimonial-card:hover {
-          box-shadow: 0 18px 40px rgba(0, 0, 0, .13);
+          box-shadow: 0 18px 40px rgba(0,0,0,.13);
         }
 
         .ts-poster {
-          transition: transform .6s cubic-bezier(.22, 1, .36, 1);
+          transition: transform .6s cubic-bezier(.22,1,.36,1);
         }
 
         .ts-testimonial-card:hover .ts-poster {
-          transform: scale(1.06);
+          transform: scale(1.04);
         }
 
         .ts-avatar {
@@ -262,14 +296,36 @@ export default function TestimonialsSection() {
           transform: scale(1.1);
         }
 
+        /*
+          Play button.
+          The button is centered by a flex wrapper (.ts-play-wrap), NOT by
+          translate transforms. The old hover rule re-applied translate(-50%,-50%)
+          on top of Tailwind's translate, which pushed the button away from the
+          cursor, un-hovered it, and made it jump back = shaking.
+          Now hover only scales, so the hit area never moves.
+        */
+        .ts-play-wrap {
+          pointer-events: none;
+        }
+
         .ts-play {
+          pointer-events: auto;
+          transform: scale(1);
+          transform-origin: center;
+          will-change: transform;
+          backface-visibility: hidden;
           transition: transform .25s ease, background-color .25s ease;
           animation: ts-pulse 2.2s ease-out infinite;
         }
 
         .ts-play:hover {
-          transform: translate(-50%, -50%) scale(1.1);
+          transform: scale(1.1);
           background-color: #ff6b3d;
+          animation-play-state: paused;
+        }
+
+        .ts-play:active {
+          transform: scale(0.96);
         }
 
         .ts-play:focus-visible,
@@ -279,14 +335,12 @@ export default function TestimonialsSection() {
         }
 
         @keyframes ts-pulse {
-          0% { box-shadow: 0 0 0 0 rgba(240, 90, 45, .55); }
-          100% { box-shadow: 0 0 0 18px rgba(240, 90, 45, 0); }
+          0% { box-shadow: 0 0 0 0 rgba(240,90,45,.55); }
+          100% { box-shadow: 0 0 0 18px rgba(240,90,45,0); }
         }
 
         .ts-arrow {
-          transition:
-            transform .3s ease,
-            color .3s ease;
+          transition: transform .3s ease, color .3s ease;
         }
 
         .ts-arrow:hover {
@@ -306,7 +360,8 @@ export default function TestimonialsSection() {
           }
 
           .ts-testimonial-card:hover .ts-avatar,
-          .ts-testimonial-card:hover .ts-poster {
+          .ts-testimonial-card:hover .ts-poster,
+          .ts-play:hover {
             transform: none !important;
           }
         }
@@ -314,7 +369,7 @@ export default function TestimonialsSection() {
 
       <div className="mx-auto w-full max-w-[1300px] px-5 sm:px-6">
 
-        {/* Heading + client faces */}
+        {/* Heading */}
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <div>
             <motion.div
@@ -325,7 +380,6 @@ export default function TestimonialsSection() {
               className="flex items-center gap-2"
             >
               <span className="rw-dot" aria-hidden="true" />
-
               <span className="rw-eyebrow text-[color:var(--ts-text-soft)]">
                 Client Testimonials
               </span>
@@ -338,10 +392,11 @@ export default function TestimonialsSection() {
               animate="visible"
               className="rw-heading mt-4"
             >
-              Trusted by Businesses That Want to Grow
+              Trusted by Companies Building Their Future
             </motion.h2>
           </div>
 
+          {/* Client faces */}
           <motion.div
             key={`faces-${animationKey}`}
             initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 16 }}
@@ -351,29 +406,13 @@ export default function TestimonialsSection() {
               delay: shouldReduceMotion ? 0 : 0.35,
             }}
             className="flex shrink-0 items-center gap-3"
-          >
-            <div className="flex">
-              {testimonials.map((t, i) => (
-                <img
-                  key={`${t.name}-face-${i}`}
-                  src={t.image}
-                  alt=""
-                  loading="lazy"
-                  className="-ml-3 h-10 w-10 rounded-full border-2 border-[color:var(--ts-bg)] bg-gray-300 object-cover first:ml-0"
-                />
-              ))}
-            </div>
-
-            <p className="max-w-[170px] text-[12px] font-medium leading-snug text-[color:var(--ts-text-soft)]">
-              Real stories from the businesses we have worked with
-            </p>
-          </motion.div>
+          ></motion.div>
         </div>
 
         {/* Carousel */}
         <div className="mt-8 flex items-center gap-1 sm:mt-10 sm:gap-3 lg:px-2">
 
-          {/* Previous button */}
+          {/* Previous */}
           <button
             type="button"
             onClick={() => go(page - 1)}
@@ -398,10 +437,7 @@ export default function TestimonialsSection() {
                   opacity: 0,
                   x: shouldReduceMotion ? 0 : 45,
                 }}
-                animate={{
-                  opacity: 1,
-                  x: 0,
-                }}
+                animate={{ opacity: 1, x: 0 }}
                 exit={{
                   opacity: 0,
                   x: shouldReduceMotion ? 0 : -35,
@@ -414,11 +450,11 @@ export default function TestimonialsSection() {
               >
                 {pages[page].map((t, i) => {
                   const idx = page * perView + i;
-                  const isPlaying = playing === idx;
+                  const isActive = activeVideo === idx;
 
                   return (
                     <motion.figure
-                      key={`${t.name}-${i}`}
+                      key={`${t.name}-${idx}`}
                       custom={i}
                       variants={cardVariants}
                       initial="hidden"
@@ -433,58 +469,85 @@ export default function TestimonialsSection() {
                       }
                       className="ts-testimonial-card flex grow basis-0 flex-col overflow-hidden rounded-xl border border-[color:var(--ts-card-border)] bg-[color:var(--ts-card)] text-center text-[#1c1c1c]"
                     >
-                      {/* Photo or video */}
-                      <div className="relative aspect-[16/10] w-full overflow-hidden bg-gradient-to-br from-[#f05a2d]/30 to-[#1c1c1c]/30">
-                        {isPlaying ? (
-                          <video
-                            src={t.video}
-                            poster={t.poster}
-                            controls
-                            autoPlay
-                            playsInline
-                            onEnded={() => setPlaying(null)}
-                            className="absolute inset-0 h-full w-full bg-black object-cover"
-                          />
-                        ) : (
-                          <>
-                            {t.poster && (
-                              <img
-                                src={t.poster}
-                                alt={`${t.name} client`}
-                                loading="lazy"
-                                onError={(e) => {
-                                  e.currentTarget.style.display = "none";
-                                }}
-                                className="ts-poster absolute inset-0 h-full w-full object-cover"
-                              />
-                            )}
 
-                            <div
-                              className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent"
-                              aria-hidden="true"
+                      {/* Video and thumbnail */}
+                      <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#111]">
+
+                        {t.video ? (
+                          <>
+                            {/* Keep video mounted */}
+                            <video
+                              ref={(el) => {
+                                videoRefs.current[idx] = el;
+                              }}
+                              src={t.video}
+                              poster={t.poster || t.image}
+                              controls={isActive}
+                              playsInline
+                              preload="metadata"
+                              onEnded={() => {
+                                // Keep final video frame visible.
+                              }}
+                              onError={(e) => {
+                                console.error(
+                                  "Video loading failed:",
+                                  t.video,
+                                  e.currentTarget.error
+                                );
+                              }}
+                              className={`absolute inset-0 h-full w-full bg-black object-cover ${
+                                isActive
+                                  ? "z-10 opacity-100"
+                                  : "pointer-events-none opacity-0"
+                              }`}
                             />
 
-                            {t.video && (
+                            {!isActive && (
                               <>
-                                <button
-                                  type="button"
-                                  onClick={() => setPlaying(idx)}
-                                  aria-label={`Play ${t.name} video testimonial`}
-                                  className="ts-play absolute left-1/2 top-1/2 flex h-14 w-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-[#f05a2d] text-white sm:h-16 sm:w-16"
-                                >
-                                  <PlayIcon />
-                                </button>
+                                <img
+                                  src={t.poster || t.image}
+                                  alt={`${t.name} testimonial thumbnail`}
+                                  loading="lazy"
+                                  className="ts-poster pointer-events-none absolute inset-0 h-full w-full object-cover"
+                                  onError={(e) => {
+                                    e.currentTarget.src = t.image;
+                                  }}
+                                />
 
-                                <span className="absolute bottom-3 left-3 rounded-full bg-black/60 px-3 py-1 text-[11px] font-semibold text-white">
+                                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
+
+                                {/* Flex wrapper centers the button (no translate needed) */}
+                                <div className="ts-play-wrap absolute inset-0 z-20 flex items-center justify-center">
+                                  <button
+                                    type="button"
+                                    onClick={() => playVideo(idx)}
+                                    aria-label={`Play ${t.name} testimonial`}
+                                    className="ts-play flex h-14 w-14 items-center justify-center rounded-full bg-[#f05a2d] text-white sm:h-16 sm:w-16"
+                                  >
+                                    <PlayIcon />
+                                  </button>
+                                </div>
+
+                                <span className="pointer-events-none absolute bottom-3 left-3 z-20 rounded-full bg-black/60 px-3 py-1 text-[11px] font-semibold text-white">
                                   Watch their story
                                 </span>
                               </>
                             )}
                           </>
+                        ) : (
+                          <img
+                            src={t.poster || t.image}
+                            alt={`${t.name} testimonial`}
+                            loading="lazy"
+                            className="absolute inset-0 h-full w-full object-cover"
+                            onError={(e) => {
+                              e.currentTarget.src = t.image;
+                            }}
+                          />
                         )}
                       </div>
 
-                      {/* Quote + author */}
+                      {/* Quote and author */}
                       <div className="flex flex-1 flex-col justify-between px-5 pb-5 pt-5 sm:px-6">
                         <div>
                           <QuoteMark />
@@ -520,7 +583,7 @@ export default function TestimonialsSection() {
             </AnimatePresence>
           </div>
 
-          {/* Next button */}
+          {/* Next */}
           <button
             type="button"
             onClick={() => go(page + 1)}
@@ -538,10 +601,7 @@ export default function TestimonialsSection() {
             opacity: 0,
             y: shouldReduceMotion ? 0 : 12,
           }}
-          animate={{
-            opacity: 1,
-            y: 0,
-          }}
+          animate={{ opacity: 1, y: 0 }}
           transition={{
             duration: shouldReduceMotion ? 0 : 0.5,
             delay: shouldReduceMotion ? 0 : 0.3,

@@ -84,6 +84,30 @@ const serviceLinks = [
   },
 ];
 
+/* NEW: Landing Pages */
+const landingPages = [
+  {
+    label: "Website Development",
+    href: "/landing-pages/website-development",
+  },
+  {
+    label: "Website Design",
+    href: "/landing-pages/website-design",
+  },
+  {
+    label: "SEO Services",
+    href: "/landing-pages/seo-services",
+  },
+  {
+    label: "E-commerce Development",
+    href: "/landing-pages/ecommerce-development",
+  },
+  {
+    label: "Digital Marketing",
+    href: "/landing-pages/digital-marketing",
+  },
+];
+
 const socials = [
   {
     name: "Facebook",
@@ -224,7 +248,10 @@ export default function Footer() {
                     ["100+", "Clients"],
                     ["10+", "Years"],
                   ].map(([n, l]) => (
-                    <div key={l} className="border-l border-[#e8552d] pl-2 sm:pl-3">
+                    <div
+                      key={l}
+                      className="border-l border-[#e8552d] pl-2 sm:pl-3"
+                    >
                       <p className="text-xl font-semibold text-white sm:text-2xl">
                         {n}
                       </p>
@@ -263,7 +290,7 @@ export default function Footer() {
             {/* Right section */}
             <div className="grid min-w-0 grid-cols-1 gap-9 sm:grid-cols-2 sm:gap-8 lg:grid-cols-3 lg:gap-7">
 
-              {/* Quick links */}
+              {/* Quick links + Landing Pages */}
               <div className="min-w-0">
                 <nav aria-label="Quick footer navigation">
                   <ColumnTitle>Quick link</ColumnTitle>
@@ -340,6 +367,27 @@ export default function Footer() {
                     )}
                   </ul>
                 </nav>
+
+                {/* NEW: Landing Pages below Quick Links */}
+                <nav
+                  aria-label="Landing pages navigation"
+                  className="mt-9 border-t border-white/10 pt-6"
+                >
+                  <ColumnTitle>Landing Pages</ColumnTitle>
+
+                  <ul className="mt-4 flex flex-col gap-3 text-sm text-slate-400 sm:text-[15px]">
+                    {landingPages.map((item) => (
+                      <li key={item.href}>
+                        <a
+                          href={item.href}
+                          className="transition duration-300 hover:text-[#f05a2d]"
+                        >
+                          {item.label}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </nav>
               </div>
 
               {/* Office columns */}
@@ -379,7 +427,6 @@ export default function Footer() {
               </p>
 
               <div className="mt-3 flex min-w-0 flex-col gap-2 sm:flex-row sm:flex-wrap">
-
                 <a
                   href="mailto:info@rodezweb.com"
                   className="w-full max-w-full break-all rounded-lg border border-white/15 px-3 py-3 text-xs text-slate-400 transition hover:border-white hover:bg-white/10 hover:text-white sm:w-auto sm:break-normal sm:text-sm"

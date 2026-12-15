@@ -29,17 +29,17 @@ const steps = [
   {
     year: "2018",
     title: "Building Trust",
-    text: "Through dedication, quality work, and client referrals, the company expanded its reach, successfully delivering projects for businesses across multiple industries.",
+    text: "Through consistent dedication, exceptional quality, and strong client relationships, the company steadily expanded its presence in the digital marketplace. By focusing on delivering innovative solutions, maintaining high standards, and building long-term partnerships, we earned the trust of clients across various industries.",
   },
   {
     year: "2021",
     title: "Expanding Services",
-    text: "What started as web development evolved into a full-service digital agency offering web design, SEO, digital marketing, branding, and eCommerce solutions.",
+    text: "What began as a small venture focused primarily on web development gradually evolved into a full-service digital agency dedicated to helping businesses grow and succeed in the digital world. As technology and market demands continued to evolve, we expanded our expertise and services to provide complete digital solutions under one roof.",
   },
   {
     year: "Today",
     title: "Driving Digital Success",
-    text: "Today, Rodez Web Technologies helps businesses worldwide transform ideas into impactful digital experiences while continuing to innovate and grow.",
+    text: "Today, Rodez Web Technologies stands as a growing digital solutions partner, helping businesses of all sizes across the globe turn their ideas, goals, and visions into meaningful digital experiences. With a strong focus on innovation, creativity, and technology, we empower brands to establish a powerful online presence, connect with their target audiences, and achieve sustainable business growth.",
   },
 ];
 
@@ -262,8 +262,8 @@ function LetterReveal({
   const highlightWords = highlight ? highlight.split(" ") : [];
   const start = highlight
     ? words.findIndex((_, i) =>
-        highlightWords.every((hw, j) => words[i + j] === hw)
-      )
+      highlightWords.every((hw, j) => words[i + j] === hw)
+    )
     : -1;
   const isHighlighted = (i) =>
     start !== -1 && i >= start && i < start + highlightWords.length;
@@ -294,9 +294,8 @@ function LetterReveal({
         {words.map((word, wordIndex) => (
           <Fragment key={`${word}-${wordIndex}`}>
             <span
-              className={`inline-block whitespace-nowrap ${
-                isHighlighted(wordIndex) ? highlightClassName : ""
-              }`}
+              className={`inline-block whitespace-nowrap ${isHighlighted(wordIndex) ? highlightClassName : ""
+                }`}
             >
               {Array.from(word).map((letter, index) => (
                 <motion.span
@@ -386,9 +385,9 @@ export default function AboutUs() {
   const transition = shouldReduceMotion
     ? { duration: 0 }
     : {
-        duration: 0.8,
-        ease,
-      };
+      duration: 0.8,
+      ease,
+    };
 
   return (
     <div className="min-h-screen overflow-x-hidden bg-[#1e1e1e] font-['Plus_Jakarta_Sans',system-ui,sans-serif] text-[#fdfaf9] transition-colors duration-300 light:bg-[#fafafa] light:text-[#1c1c1c]">
@@ -406,9 +405,9 @@ export default function AboutUs() {
             shouldReduceMotion
               ? {}
               : {
-                  scale: [1, 1.25, 1],
-                  opacity: [0.3, 0.7, 0.3],
-                }
+                scale: [1, 1.25, 1],
+                opacity: [0.3, 0.7, 0.3],
+              }
           }
           transition={{
             duration: 8,
@@ -428,12 +427,12 @@ export default function AboutUs() {
           /> */}
 
           <LetterReveal
-  as="h1"
-  text="We Are a Digital Marketing Agency For Visually Compelling Stories."
-  highlight="Digital Marketing Agency"
-  reducedMotion={shouldReduceMotion}
-  className={`mx-auto max-w-[1200px] ${type.h1}`}
-/>
+            as="h1"
+            text="We Are a Digital Marketing Agency For Visually Compelling Stories."
+            highlight="Digital Marketing Agency"
+            reducedMotion={shouldReduceMotion}
+            className={`mx-auto max-w-[1200px] ${type.h1}`}
+          />
 
           {/* <Reveal
             delay={0.35}
@@ -453,8 +452,8 @@ export default function AboutUs() {
       <section className="au-hero-img hidden overflow-hidden md:block">
 
         <motion.img
-          src="https://rodezweb.com/wp-content/uploads/2026/06/rodezweb-about-us-.png"
-          alt="Rodezweb team and work"
+          src="/images/digital-marketing.png"
+          alt="Digital marketing agency team and services"
           width="1562"
           height="713"
           fetchPriority="high"
@@ -529,7 +528,7 @@ export default function AboutUs() {
           </Reveal> */}
 
           {/* REASON CARDS */}
-{/* 
+          {/* 
           {reasons.map((r, i) => (
 
             <motion.article
@@ -576,56 +575,56 @@ export default function AboutUs() {
           ))} */}
 
 
-{/* WHY CHOOSE US: heading (left column) */}
-<Reveal
-  className="au-span-all"
-  direction="left"
-  reducedMotion={shouldReduceMotion}
->
-  <h2 className={`self-start ${type.h2Sub}`}>
-    Why You Choose Us?
-  </h2>
-</Reveal>
+          {/* WHY CHOOSE US: heading (left column) */}
+          <Reveal
+            className="au-span-all"
+            direction="left"
+            reducedMotion={shouldReduceMotion}
+          >
+            <h2 className={`self-start ${type.h2Sub}`}>
+              Why You Choose Us?
+            </h2>
+          </Reveal>
 
-{/* REASON CARDS: right side, 2 x 2 */}
-<div className="au-span-all grid grid-cols-1 gap-x-[50px] gap-y-10 sm:grid-cols-2 lg:col-span-2 lg:gap-y-[80px]">
-  {reasons.map((r, i) => (
-    <motion.article
-      key={r.title}
-      initial={{
-        opacity: 0,
-        y: shouldReduceMotion ? 0 : 65,
-      }}
-      whileInView={{
-        opacity: 1,
-        y: 0,
-      }}
-      viewport={{
-        once: false,
-        amount: 0.2,
-        margin: "0px 0px -50px 0px",
-      }}
-      transition={{
-        ...transition,
-        delay: shouldReduceMotion ? 0 : i * 0.13,
-      }}
-      whileHover={shouldReduceMotion ? {} : { y: -7 }}
-      className="border-t border-[#4a4a4a] pt-8 light:border-[#dedede]"
-    >
-      <p className="au-reason-no mb-6 text-[1.15rem] font-light leading-normal">
-        Reason <br /> (No. {String(i + 1).padStart(2, "0")})
-      </p>
+          {/* REASON CARDS: right side, 2 x 2 */}
+          <div className="au-span-all grid grid-cols-1 gap-x-[50px] gap-y-10 sm:grid-cols-2 lg:col-span-2 lg:gap-y-[80px]">
+            {reasons.map((r, i) => (
+              <motion.article
+                key={r.title}
+                initial={{
+                  opacity: 0,
+                  y: shouldReduceMotion ? 0 : 65,
+                }}
+                whileInView={{
+                  opacity: 1,
+                  y: 0,
+                }}
+                viewport={{
+                  once: false,
+                  amount: 0.2,
+                  margin: "0px 0px -50px 0px",
+                }}
+                transition={{
+                  ...transition,
+                  delay: shouldReduceMotion ? 0 : i * 0.13,
+                }}
+                whileHover={shouldReduceMotion ? {} : { y: -7 }}
+                className="border-t border-[#4a4a4a] pt-8 light:border-[#dedede]"
+              >
+                <p className="au-reason-no mb-6 text-[1.15rem] font-light leading-normal">
+                  Reason <br /> (No. {String(i + 1).padStart(2, "0")})
+                </p>
 
-      <h3 className={`au-reason-title mb-4 ${type.h3}`}>
-        {r.title}
-      </h3>
+                <h3 className={`au-reason-title mb-4 ${type.h3}`}>
+                  {r.title}
+                </h3>
 
-      <p className="rw-text au-body text-[#d9d9d9] light:text-[#555555]">
-        {r.text}
-      </p>
-    </motion.article>
-  ))}
-</div>
+                <p className="rw-text au-body text-[#d9d9d9] light:text-[#555555]">
+                  {r.text}
+                </p>
+              </motion.article>
+            ))}
+          </div>
 
         </div>
 
@@ -684,11 +683,10 @@ export default function AboutUs() {
                       ...transition,
                       delay: shouldReduceMotion ? 0 : i * 0.12,
                     }}
-                    className={`au-step relative cursor-pointer overflow-hidden rounded-[28px] p-8 text-[#151515] shadow-lg shadow-black/10 backdrop-blur-sm outline-none transition-[flex-grow,background-color] duration-700 ease-out focus-visible:ring-2 focus-visible:ring-[#ef5d39] motion-reduce:transition-none lg:min-w-0 lg:basis-0 lg:p-8 xl:p-10 ${
-                      isActive
-                        ? "bg-white/90 lg:grow-[2.2] xl:grow-[3.4]"
-                        : "bg-white/55 hover:bg-white/65 lg:grow-[1]"
-                    }`}
+                    className={`au-step relative cursor-pointer overflow-hidden rounded-[28px] p-8 text-[#151515] shadow-lg shadow-black/10 backdrop-blur-sm outline-none transition-[flex-grow,background-color] duration-700 ease-out focus-visible:ring-2 focus-visible:ring-[#ef5d39] motion-reduce:transition-none lg:min-w-0 lg:basis-0 lg:p-8 xl:p-10 ${isActive
+                      ? "bg-white/90 lg:grow-[2.2] xl:grow-[3.4]"
+                      : "bg-white/55 hover:bg-white/65 lg:grow-[1]"
+                      }`}
                   >
 
                     {/* Year is a label, the title is the heading */}
@@ -702,11 +700,10 @@ export default function AboutUs() {
 
                     {/* On desktop only the active card shows its text; on mobile all cards stay open */}
                     <p
-                      className={`rw-text au-step-text relative text-[#4a4a4a] transition-opacity duration-500 lg:min-w-[300px] ${
-                        isActive
-                          ? "lg:opacity-100 lg:delay-300"
-                          : "lg:pointer-events-none lg:opacity-0"
-                      }`}
+                      className={`rw-text au-step-text relative text-[#4a4a4a] transition-opacity duration-500 lg:min-w-[300px] ${isActive
+                        ? "lg:opacity-100 lg:delay-300"
+                        : "lg:pointer-events-none lg:opacity-0"
+                        }`}
                     >
                       {s.text}
                     </p>
@@ -746,91 +743,19 @@ export default function AboutUs() {
           <div className="au-cta-box relative mt-6 overflow-hidden rounded-[28px] bg-[#272727] p-8 lg:-mx-4 lg:flex lg:min-h-[380px] lg:items-center lg:justify-between lg:px-[35px]">
 
             {/* ANIMATED BACKGROUND */}
-
             <div
               aria-hidden="true"
               className="pointer-events-none absolute inset-0 overflow-hidden"
             >
-
-              <motion.div
-                className="au-glow1 absolute left-[56%] top-[-60px] h-[420px] w-[420px] rounded-full bg-[#e8552b]/60 blur-[80px]"
-                animate={
-                  shouldReduceMotion
-                    ? {}
-                    : {
-                        x: [0, 40, -20, 0],
-                        y: [0, 25, -20, 0],
-                      }
-                }
-                transition={{
-                  duration: 12,
-                  repeat: Infinity,
-                  ease: "easeInOut",
+              <div
+                className="absolute inset-0 bg-cover bg-center bg-no-repeat"
+                style={{
+                  backgroundImage: "url('/images/about-background.png')",
                 }}
               />
 
-              <motion.div
-                className="au-glow2 absolute bottom-[-80px] left-[36%] h-[300px] w-[300px] rounded-full bg-teal-400/50 blur-[70px]"
-                animate={
-                  shouldReduceMotion
-                    ? {}
-                    : {
-                        x: [0, -35, 25, 0],
-                        scale: [1, 1.2, 0.9, 1],
-                      }
-                }
-                transition={{
-                  duration: 10,
-                  repeat: Infinity,
-                  ease: "easeInOut",
-                }}
-              />
-
-              <motion.div
-                className="au-ring1 absolute left-1/2 top-[-45px] h-[700px] w-[700px] -translate-x-1/2 rounded-full border border-white/10"
-                animate={
-                  shouldReduceMotion
-                    ? {}
-                    : { rotate: 360 }
-                }
-                transition={{
-                  duration: 35,
-                  repeat: Infinity,
-                  ease: "linear",
-                }}
-              />
-
-              <motion.div
-                className="au-ring2 absolute left-1/2 top-[25px] h-[560px] w-[560px] -translate-x-1/2 rounded-full border border-[#ef7a50]/30"
-                animate={
-                  shouldReduceMotion
-                    ? {}
-                    : { rotate: -360 }
-                }
-                transition={{
-                  duration: 28,
-                  repeat: Infinity,
-                  ease: "linear",
-                }}
-              />
-
-              <motion.div
-                className="au-sphere absolute left-1/2 top-[131px] h-[348px] w-[348px] -translate-x-1/2 rounded-full bg-gradient-to-b from-[#f2784f] to-[#2fe0cc]"
-                animate={
-                  shouldReduceMotion
-                    ? {}
-                    : {
-                        y: [0, -25, 0],
-                        scale: [1, 1.06, 1],
-                      }
-                }
-                transition={{
-                  duration: 6,
-                  repeat: Infinity,
-                  ease: "easeInOut",
-                }}
-              />
-
+              {/* Background overlay for text visibility */}
+              <div className="absolute inset-0 bg-white/70 dark:bg-black/70" />
             </div>
 
             {/* CTA CONTENT */}
@@ -893,9 +818,9 @@ export default function AboutUs() {
                 shouldReduceMotion
                   ? {}
                   : {
-                      scale: 1.07,
-                      y: -5,
-                    }
+                    scale: 1.07,
+                    y: -5,
+                  }
               }
               whileTap={
                 shouldReduceMotion
