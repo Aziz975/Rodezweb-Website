@@ -732,17 +732,17 @@ export default function AboutUs() {
 
       <section className="au-section px-6 pb-28 pt-10 lg:px-[7%]">
 
-        <div className="mx-auto max-w-[1620px] border-t border-[#4a4a4a] pt-6 light:border-[#dedede]">
+        <div className="mx-auto max-w-[1620px] border-t border-[#4a4a4a] pt-6">
 
           <Reveal reducedMotion={shouldReduceMotion}>
-            <p className="au-label text-[1.4rem] font-light">
+            <p className="au-label !black text-[1.4rem] font-light">
               Send A Request
             </p>
           </Reveal>
 
           <div className="au-cta-box relative mt-6 overflow-hidden rounded-[28px] bg-[#272727] p-8 lg:-mx-4 lg:flex lg:min-h-[380px] lg:items-center lg:justify-between lg:px-[35px]">
 
-            {/* ANIMATED BACKGROUND */}
+            {/* Background image */}
             <div
               aria-hidden="true"
               className="pointer-events-none absolute inset-0 overflow-hidden"
@@ -754,12 +754,11 @@ export default function AboutUs() {
                 }}
               />
 
-              {/* Background overlay for text visibility */}
-              <div className="absolute inset-0 bg-white/70 dark:bg-black/70" />
+              {/* Dark overlay in both themes */}
+              <div className="absolute inset-0 bg-black/75" />
             </div>
 
-            {/* CTA CONTENT */}
-
+            {/* CTA Content */}
             <motion.div
               className="relative z-10 max-w-[1060px]"
               initial={{
@@ -781,10 +780,10 @@ export default function AboutUs() {
                 as="h2"
                 text="Ready to be part of our next chapter?"
                 reducedMotion={shouldReduceMotion}
-                className={`mb-6 ${type.h2}`}
+                className={`mb-6 !text-white ${type.h2}`}
               />
 
-              <p className="rw-lead au-body">
+              <p className="rw-lead au-body !text-white">
                 Over the years, Rodez Web Technologies has grown through
                 innovation, dedication, and the trust of businesses that chose
                 us as their digital partner. While we’ve come a long way since
@@ -794,6 +793,7 @@ export default function AboutUs() {
 
             </motion.div>
 
+            {/* CTA Button */}
             <motion.a
               href="/contact"
               initial={{
@@ -827,7 +827,7 @@ export default function AboutUs() {
                   ? {}
                   : { scale: 0.96 }
               }
-              className="au-cta-btn relative z-10 mt-8 inline-block whitespace-nowrap rounded-full bg-[#ef5d39] px-9 py-4 text-[1.4rem] text-white no-underline transition-colors hover:bg-[#d94e2c] lg:mr-[127px] lg:mt-0"
+              className="au-cta-btn relative z-10 mt-8 inline-block whitespace-nowrap rounded-full bg-[#ef5d39] px-9 py-4 text-[1.4rem] !text-white no-underline transition-colors hover:bg-[#d94e2c] lg:mr-[127px] lg:mt-0"
             >
               Start Your Project →
             </motion.a>
