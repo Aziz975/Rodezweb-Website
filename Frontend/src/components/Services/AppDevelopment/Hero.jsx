@@ -381,64 +381,68 @@ export default function Hero() {
             </p>
 
             {/* CTA + Platform Icons */}
-            <div className="flex flex-wrap items-center gap-1">
+           <div className="flex flex-col items-stretch gap-4 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3">
 
-              {/* Discovery call button */}
-              <a
-                href="#contact"
-                className="inline-flex items-center justify-center gap-2 rounded-full bg-[#f15a3a] px-5 py-3 text-sm font-medium text-white transition-all duration-300 hover:bg-[#ff704d] hover:shadow-[0_0_25px_rgba(241,90,58,0.2)] sm:px-6 sm:text-base"
-              >
-                Book A Discovery Call
-                <ArrowUpRight size={18} />
-              </a>
+  {/* Discovery call button */}
+  <a
+    href="#contact"
+    className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#f15a3a] px-5 py-3 text-sm font-medium text-white transition-all duration-300 hover:bg-[#ff704d] hover:shadow-[0_0_25px_rgba(241,90,58,0.2)] sm:w-auto sm:px-6 sm:text-base"
+  >
+    Book A Discovery Call
+    <ArrowUpRight size={18} />
+  </a>
 
-              {/* Android */}
-              <div
-                title="Android Development"
-                className="flex h-[52px] w-[52px] items-center justify-center rounded-full bg-[#292929] text-white transition-colors hover:bg-[#333333] light:bg-[#eeeeee] light:text-[#1c1c1c] light:hover:bg-[#e2e2e2]"
-              >
-                <Smartphone size={26} strokeWidth={1.8} />
-              </div>
+  {/* Icons row: stays together on one line, centered on mobile */}
+  <div className="flex items-center justify-center gap-2 sm:gap-3">
 
-              {/* AWS */}
-              <div
-                title="AWS Cloud"
-                className="flex h-[52px] w-[52px] items-center justify-center rounded-full bg-[#292929] text-white transition-colors hover:bg-[#333333] light:bg-[#eeeeee] light:text-[#1c1c1c] light:hover:bg-[#e2e2e2]"
-              >
-                <span className="relative text-[17px] font-bold tracking-tight">
-                  aws
-                  <span className="absolute -bottom-1 left-0 right-0 mx-auto h-[2px] w-[22px] rounded-full bg-[#fdfaf9] light:bg-[#1c1c1c]" />
-                </span>
-              </div>
+    {/* Android */}
+    <div
+      title="Android Development"
+      className="flex h-11 w-11 items-center justify-center rounded-full bg-[#292929] text-white transition-colors hover:bg-[#333333] light:bg-[#eeeeee] light:text-[#1c1c1c] light:hover:bg-[#e2e2e2] sm:h-[52px] sm:w-[52px]"
+    >
+      <Smartphone strokeWidth={1.8} className="h-5 w-5 sm:h-[26px] sm:w-[26px]" />
+    </div>
 
-              {/* App Store */}
-              <div
-                title="App Store"
-                className="flex h-[52px] w-[52px] items-center justify-center rounded-full bg-[#292929] text-white transition-colors hover:bg-[#333333] light:bg-[#eeeeee] light:text-[#1c1c1c] light:hover:bg-[#e2e2e2]"
-              >
-                <svg
-                  viewBox="0 0 24 24"
-                  className="h-[25px] w-[25px]"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                >
-                  <path d="M12 5.5 5 18" />
-                  <path d="m8.5 5.5 7 13" />
-                  <path d="M4.5 14.5h15" />
-                </svg>
-              </div>
+    {/* AWS */}
+    <div
+      title="AWS Cloud"
+      className="flex h-11 w-11 items-center justify-center rounded-full bg-[#292929] text-white transition-colors hover:bg-[#333333] light:bg-[#eeeeee] light:text-[#1c1c1c] light:hover:bg-[#e2e2e2] sm:h-[52px] sm:w-[52px]"
+    >
+      <span className="relative text-[15px] font-bold tracking-tight sm:text-[17px]">
+        aws
+        <span className="absolute -bottom-1 left-0 right-0 mx-auto h-[2px] w-[20px] rounded-full bg-[#fdfaf9] light:bg-[#1c1c1c] sm:w-[22px]" />
+      </span>
+    </div>
 
-              {/* Apple */}
-              <div
-                title="Apple Development"
-                className="flex h-[52px] w-[52px] items-center justify-center rounded-full bg-[#292929] text-white transition-colors hover:bg-[#333333] light:bg-[#eeeeee] light:text-[#1c1c1c] light:hover:bg-[#e2e2e2]"
-              >
-                <Apple size={25} fill="currentColor" strokeWidth={1.5} />
-              </div>
-            </div>
+    {/* App Store */}
+    <div
+      title="App Store"
+      className="flex h-11 w-11 items-center justify-center rounded-full bg-[#292929] text-white transition-colors hover:bg-[#333333] light:bg-[#eeeeee] light:text-[#1c1c1c] light:hover:bg-[#e2e2e2] sm:h-[52px] sm:w-[52px]"
+    >
+      <svg
+        viewBox="0 0 24 24"
+        className="h-5 w-5 sm:h-[25px] sm:w-[25px]"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      >
+        <path d="M12 5.5 5 18" />
+        <path d="m8.5 5.5 7 13" />
+        <path d="M4.5 14.5h15" />
+      </svg>
+    </div>
+
+    {/* Apple */}
+    <div
+      title="Apple Development"
+      className="flex h-11 w-11 items-center justify-center rounded-full bg-[#292929] text-white transition-colors hover:bg-[#333333] light:bg-[#eeeeee] light:text-[#1c1c1c] light:hover:bg-[#e2e2e2] sm:h-[52px] sm:w-[52px]"
+    >
+      <Apple fill="currentColor" strokeWidth={1.5} className="h-5 w-5 sm:h-[25px] sm:w-[25px]" />
+    </div>
+  </div>
+</div>
           </div>
         </div>
       </section>
