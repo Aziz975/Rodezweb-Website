@@ -589,22 +589,26 @@ function GrowthPlatforms() {
       </Reveal>
 
       {/* Stats banner - intentionally retains its gradient */}
-      <Reveal variant="zoom" delay={100} className="mt-24">
-        <div className="grid grid-cols-2 items-center gap-8 rounded-3xl bg-gradient-to-r from-blue-900 via-red-900/80 to-blue-900 px-6 py-10 text-white transition duration-500 hover:scale-[1.02] hover:shadow-2xl hover:shadow-blue-900/40 md:grid-cols-4">
-          {stats.map(([n, l]) => (
-            <div key={l} className="transition duration-300 hover:-translate-y-1">
-              <div className="text-5xl font-semibold tabular-nums md:text-7xl">
-                <CountUp value={n} />
-              </div>
-              <div className="mt-1 text-sm">{l}</div>
-            </div>
-          ))}
+      <Reveal variant="zoom" delay={100} className="mt-12 sm:mt-16 lg:mt-24">
+  <div className="grid grid-cols-1 items-center gap-y-8 rounded-2xl bg-gradient-to-r from-blue-900 via-red-900/80 to-blue-900 px-4 py-8 text-center text-white transition duration-500 sm:gap-y-10 sm:rounded-3xl sm:px-6 sm:py-10 lg:grid-cols-4 lg:gap-8 lg:text-left lg:hover:scale-[1.02] lg:hover:shadow-2xl lg:hover:shadow-blue-900/40">
+    {/* Heading: first on mobile/tablet, last column on desktop */}
+    <div className="order-first text-lg font-bold text-white sm:text-xl lg:order-last">
+      Why Your Website Matters More Than Ever
+    </div>
 
-          <div className="col-span-2 text-left text-xl font-bold text-white md:col-span-1">
-            Why Your Website Matters More Than Ever
-          </div>
+    {stats.map(([n, l]) => (
+      <div
+        key={l}
+        className="min-w-0 transition duration-300 lg:hover:-translate-y-1"
+      >
+        <div className="text-5xl font-semibold tabular-nums sm:text-6xl lg:text-6xl xl:text-7xl">
+          <CountUp value={n} />
         </div>
-      </Reveal>
+        <div className="mt-1 text-sm sm:text-base lg:text-sm">{l}</div>
+      </div>
+    ))}
+  </div>
+</Reveal>
     </section>
   );
 }

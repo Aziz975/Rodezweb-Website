@@ -395,7 +395,7 @@ export default function AllServices() {
       <link rel="stylesheet" href={FONT_URL} />
 
       {/* ---------- Hero ---------- */}
-      <section
+      {/* <section
         ref={heroRef}
         data-nav-hero
         className="relative flex min-h-[461px] items-center justify-center overflow-hidden bg-gradient-to-b from-[#d99a55] via-[#e0831f] to-[#8a4a14] px-6 text-center"
@@ -433,8 +433,48 @@ export default function AllServices() {
             <LetterReveal text="Business Grow Online" />
           </h1>
         </div>
-      </section>
+      </section> */}
 
+        <section
+  ref={heroRef}
+  data-nav-hero
+  className="relative flex min-h-[360px] items-center justify-center overflow-hidden bg-gradient-to-b from-[#d99a55] via-[#e0831f] to-[#8a4a14] px-4 text-center sm:min-h-[420px] sm:px-6 lg:min-h-[461px]"
+>
+  <motion.img
+    ref={imgRef}
+    src={HERO_IMAGE}
+    alt=""
+    initial={
+      shouldReduceMotion
+        ? { opacity: 1, scale: 1 }
+        : { opacity: 0, scale: 1.12 }
+    }
+    animate={{ opacity: 1, scale: 1 }}
+    transition={{
+      duration: shouldReduceMotion ? 0 : 1.3,
+      ease: [0.22, 1, 0.36, 1],
+    }}
+    className="absolute left-0 top-[-20%] h-[140%] w-full max-w-none object-cover object-center will-change-transform"
+  />
+
+  <div className="absolute inset-0 bg-black/35" />
+
+  <div className="relative z-10 w-full max-w-5xl py-12 text-white sm:py-14 lg:py-16">
+    <Reveal y={25} duration={0.8}>
+      <p className="rw-eyebrow mb-4 flex items-center justify-center gap-2 sm:mb-5">
+        <span className="rw-dot" aria-hidden="true" />
+        Services
+      </p>
+    </Reveal>
+
+    <h1 className="rw-heading text-balance">
+      <LetterReveal text="Services That Help Your" />
+      <br className="hidden sm:block" />
+      <span className="sm:hidden"> </span>
+      <LetterReveal text="Business Grow Online" />
+    </h1>
+  </div>
+</section>
 
       {/* ---------- Services grid ---------- */}
       <section className="as-grid relative overflow-hidden bg-[color:var(--as-bg)] px-6 py-16 transition-colors duration-300 lg:px-[8%] lg:py-[100px]">
