@@ -1,6 +1,6 @@
 import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
 import AppDevelopment from "./Pages/AppDevelopmentPage";
-import WebDevelopment from "./components/Services/WebDevelopment";
+import WebDevelopment from "./components/Services/WebDevelopmentt";
 import DigitalPage from "./Pages/DigitalPage";
 import WordpressPage from "./Pages/WordpressPage";
 import ShopifyDevelopment from "./Pages/ShopifyDevelopmentPage";
@@ -20,6 +20,7 @@ import Careers from "./Pages/Careers";
 import AdminCareers from "./Pages/AdminCareers";
 import RouteSeo from "./components/Seo/RouteSeo";
 import ScrollToTop from "./components/ScrollToTop/ScrollToTop";
+import WebDevelopmentt from "./components/Services/WebDevelopmentt";
 
 // The admin area has its own full-screen layout, so the public website's
 // navbar, footer and WhatsApp button are hidden on /admin pages.
@@ -54,7 +55,7 @@ const AppLayout = () => {
         {/* Services */}
         <Route path="/services" element={<AllServices />} />
         <Route path="/services/app-development" element={<AppDevelopment />} />
-        <Route path="/services/web-development" element={<WebDevelopment />} />
+        <Route path="/services/web-development" element={<WebDevelopmentt />} />
         <Route path="/services/digital-marketing" element={<DigitalPage />} />
         <Route path="/services/wordpress-development" element={<WordpressPage />} />
         <Route path="/services/shopify-development" element={<ShopifyDevelopment />} />

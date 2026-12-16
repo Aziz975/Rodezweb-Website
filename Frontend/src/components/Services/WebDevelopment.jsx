@@ -997,46 +997,7 @@ function LogoCarousel() {
   );
 }
 
-/* ---------- CTA AND CLIENTS ---------- */
 
-function CtaAndClients() {
-  return (
-    <section className="mx-auto max-w-7xl px-6 pb-24">
-      {/* CTA retains dark overlay for image readability */}
-      <Reveal variant="zoom">
-        <div
-          className="rounded-3xl bg-neutral-700/60 bg-cover bg-center px-8 py-14 transition duration-500 hover:shadow-2xl hover:shadow-[#f0603a]/20 md:px-12"
-          style={{
-            backgroundImage:
-              "linear-gradient(rgba(38,38,38,.9),rgba(38,38,38,.9)), url('/images/cta-bg.jpg')",
-          }}
-        >
-          <h2 className="rw-heading text-white">
-            <LetterReveal text="Let’s Build A Website That Works As Hard As You Do" step={0.025} />
-          </h2>
-
-          <p className="rw-lead mt-6 max-w-5xl text-white">
-            Whether you’re launching a new brand, upgrading an outdated website, or looking to
-            generate more leads online, we’ll help you create a digital presence designed for growth.
-          </p>
-
-          <a
-            href="/contact"
-            className={`${ACCENT} mt-8 inline-block rounded-full px-8 py-3 text-white transition duration-300 hover:-translate-y-1 hover:scale-105 hover:shadow-lg hover:shadow-[#f0603a]/40`}
-          >
-            Discuss Your Website Project
-          </a>
-        </div>
-      </Reveal>
-
-      <p className="rw-eyebrow mt-16 text-center text-[#fdfaf9] light:text-[#1c1c1c]">
-        <LetterReveal text="Trusted by growing businesses across industries" step={0.02} />
-      </p>
-
-      <LogoCarousel />
-    </section>
-  );
-}
 
 /* ---------- PAGE ---------- */
 
@@ -1060,7 +1021,7 @@ export default function WebDevelopment() {
       <Process />
       <WhyChoose />
       <Faqs />
-      <CtaAndClients />
+     
     </main>
   );
 }
