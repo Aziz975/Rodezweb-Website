@@ -494,96 +494,43 @@ function Hero() {
 
  function LogoStrip() {
   return (
-    <section className="w-full overflow-hidden bg-white py-6">
-      <svg
-        viewBox="0 0 1869 590"
-        className="block h-auto w-[200%] -ml-[60%] sm:w-[150%] sm:-ml-[25%] lg:ml-0 lg:w-full"
-        role="img"
-        aria-label="Our clients: brands we've helped grow"
-      >
-        <defs>
-          {/* one wave shared by both bands */}
-          <path
-            id="logo-wave"
-            d="M -260 220 C 0 120, 200 92, 360 96 C 660 100, 830 200, 1040 300 C 1180 368, 1290 388, 1440 388 C 1640 388, 1800 335, 2130 220"
-          />
-        </defs>
+    <section className="w-full overflow-hidden bg-[#fff8f3] py-4">
+      <style>{`
+        @keyframes logo-scroll {
+          from { transform: translateX(0); }
+          to { transform: translateX(-50%); }
+        }
+      `}</style>
 
-        {/* Orange band */}
-        <use href="#logo-wave" fill="none" stroke="#F15A2D" strokeWidth="152" />
-
-        {/* Pink band with moving text */}
-        <g transform="translate(0 148)">
-          <use href="#logo-wave" fill="none" stroke="#FFC9B5" strokeWidth="58" />
-          <text
-            fill="#111"
-            fontSize="30"
-            fontWeight="500"
-            dominantBaseline="central"
-            style={{ fontFamily: "Manrope, sans-serif" }}
-          >
-            <textPath href="#logo-wave" textLength="3960" lengthAdjust="spacing">
-              {"Brands we’ve helped grow ✳\u00A0Our Clients ✳\u00A0".repeat(6)}
-              <animate
-                attributeName="startOffset"
-                from="0"
-                to="-660"
-                dur="8s"
-                repeatCount="indefinite"
-              />
-            </textPath>
-          </text>
-        </g>
-
-        {/* Moving logo cards: add each logo path in the empty quotes */}
-        {[1, 2]
-          .flatMap(() => [
-            ["KORRAJ", ""],
-            ["Rudra Centre", ""],
-            ["Nidal Jewels", ""],
-            ["Zero Label", ""],
-            ["Jain Ji", ""],
-            ["La Diamantés", ""],
-            ["Furrvita", ""],
-            ["Konsole Group", ""],
-          ])
-          .map(([name, src], i) => (
-            <g key={i}>
-              <rect x="-66" y="-52" width="132" height="104" rx="22" fill="#fff" />
-              {src ? (
-                <image
-                  href={src}
-                  x="-54"
-                  y="-38"
-                  width="108"
-                  height="76"
-                  preserveAspectRatio="xMidYMid meet"
-                />
-              ) : (
-                <text
-                  textAnchor="middle"
-                  dominantBaseline="central"
-                  fontSize="15"
-                  fontWeight="700"
-                  fill="#111"
-                >
-                  {name}
-                </text>
-              )}
-              <animateMotion
-                dur="32s"
-                begin={`-${i * 2}s`}
-                repeatCount="indefinite"
-                rotate="auto"
-                calcMode="linear"
-                keyPoints="1;0"
-                keyTimes="0;1"
+      <div className="[mask-image:linear-gradient(to_right,transparent,black_6%,black_94%,transparent)]">
+        <ul className="flex w-max animate-[logo-scroll_40s_linear_infinite] hover:[animation-play-state:paused]">
+          {/* list is repeated 4 times so the loop has no gap on wide screens */}
+          {[1, 2, 3, 4]
+            .flatMap(() => [
+              // add each logo path in the empty quotes
+              ["Rudra Centre", "/images/Nidal_Logo_TM.avif"],
+              ["Zero Label", "/images/ZERO_LABEL_LOGO.avif"],
+              ["Jain Ji", "/images/logo-dark.svg"],
+              ["La Diamantés", "/images/Ld_New_Logo.avif"],
+              ["Rudra Ratan", "/images/rudra-ratan.jpg"],
+              ["Circulogy", "/images/Nidal_Logo_TM.avif"],
+              ["KORRAJ", "/images/KOORRAJ.avif"],
+            ])
+            .map(([name, src], i) => (
+              <li
+                key={i}
+                aria-hidden={i >= 7}
+                className="mr-3 flex h-16 w-40 shrink-0 items-center justify-center rounded-2xl border border-[#eee3dc] bg-white px-5 sm:mr-5 sm:h-20 sm:w-52"
               >
-                <mpath href="#logo-wave" />
-              </animateMotion>
-            </g>
-          ))}
-      </svg>
+                {src ? (
+                  <img src={src} alt={name} className="max-h-12 max-w-full object-contain sm:max-h-14" />
+                ) : (
+                  <span className="text-base font-bold text-neutral-800">{name}</span>
+                )}
+              </li>
+            ))}
+        </ul>
+      </div>
     </section>
   );
 }
