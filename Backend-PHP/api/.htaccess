@@ -1,0 +1,25 @@
+# Every request under /api goes to index.php.
+# That also means lib/, routes/, storage/ and config.php can never be opened directly.
+Options -Indexes
+DirectoryIndex index.php
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  # Pass the Authorization header through to PHP (some hosts drop it)
+  RewriteCond %{HTTP:Authorization} .
+  RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+
+  RewriteRule ^index\.php$ - [L]
+  RewriteRule ^ index.php [L,QSA]
+</IfModule>
+
+# Extra safety in case the rewrite above is ever disabled
+<FilesMatch "^(config(\.example)?\.php|\.user\.ini|.*\.sql)$">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+  <IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+  </IfModule>
+</FilesMatch>

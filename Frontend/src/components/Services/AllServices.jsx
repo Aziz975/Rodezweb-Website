@@ -5,7 +5,7 @@ import { motion, useReducedMotion } from "motion/react";
 
 // Same hero photo the original site uses
 const HERO_IMAGE =
-  "https://theme.madsparrow.me/most/wp-content/uploads/2022/11/stock-photo-1040234435.jpg";
+  "/work/Digital Marketing Team Collaboration.png";
 
 const FONT_URL =
   "https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap";

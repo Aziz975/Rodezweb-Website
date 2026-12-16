@@ -1,5 +1,6 @@
 
 import { useState } from "react";
+import ClientRibbon from "./ClientRibbon";
 import {
   motion,
   AnimatePresence,
@@ -34,14 +35,14 @@ const faqs = [
 /* ================= CLIENT LOGOS ================= */
 
 const logos = [
-  { src: "images/img1.png", alt: "Client 1" },
-  { src: "images/img2.png", alt: "Client 2" },
-  { src: "images/img3.png", alt: "Client 3" },
-  { src: "images/img4.png", alt: "Client 4" },
-  { src: "images/img5.png", alt: "Client 5" },
-  { src: "images/img6.png", alt: "Client 6" },
-  { src: "images/kj-institute.png", alt: "Client 7" },
-  { src: "images/sterling.png", alt: "Client 8" },
+  { src: "images/Furrvita_Logo.avif", alt: "Client 1" },
+  { src: "images/Ld_New_Logo.avif", alt: "Client 2" },
+  { src: "images/logo-dark.svg", alt: "Client 3" },
+  { src: "images/ZERO_LABEL_LOGO.avif", alt: "Client 4" },
+  { src: "images/Nidal_Logo_TM.avif", alt: "Client 5" },
+  { src: "images/rudra-ratan.jpg", alt: "Client 6" },
+  { src: "images/KOORRAJ.avif", alt: "Client 7" },
+  { src: "images/Konsole.png", alt: "Client 8" },
 ];
 
 /* ================= ANIMATION VARIANTS ================= */
@@ -223,26 +224,6 @@ export default function FaqSection() {
           --faq-answer: #2a2a2a;
         }
 
-        /* LOGO MARQUEE */
-
-        @keyframes logo-scroll {
-          from {
-            transform: translateX(0);
-          }
-          to {
-            transform: translateX(-50%);
-          }
-        }
-
-        .logo-scroll-track {
-          animation: logo-scroll 35s linear infinite;
-          will-change: transform;
-        }
-
-        .logo-scroll:hover .logo-scroll-track {
-          animation-play-state: paused;
-        }
-
         /* WHATSAPP PULSE */
 
         @keyframes whatsapp-pulse {
@@ -259,10 +240,6 @@ export default function FaqSection() {
         }
 
         @media (prefers-reduced-motion: reduce) {
-          .logo-scroll-track {
-            animation: none !important;
-          }
-
           .whatsapp-pulse {
             animation: none !important;
           }
@@ -480,7 +457,7 @@ export default function FaqSection() {
         </div>
       </section>
 
-      {/* ===================== CLIENT LOGO MARQUEE ===================== */}
+      {/* ===================== CLIENT LOGO RIBBON ===================== */}
 
       <section className="relative mt-24 w-full overflow-hidden pb-20 sm:pb-24 lg:mt-48 lg:pb-8">
 
@@ -511,45 +488,10 @@ export default function FaqSection() {
           transition={{
             duration: 0.8,
           }}
-          className="logo-scroll w-full overflow-hidden"
+          className="w-full"
         >
-          <div className="logo-scroll-track flex w-max">
-
-            {[0, 1].map((group) => (
-              <div
-                key={group}
-                className="flex shrink-0 items-center gap-6 pr-6 sm:gap-8 sm:pr-8 lg:gap-10 lg:pr-10"
-                aria-hidden={group === 1}
-              >
-                {logos.map((logo) => (
-                  <motion.div
-                    key={`${group}-${logo.alt}`}
-                    whileHover={
-                      shouldReduceMotion
-                        ? {}
-                        : {
-                            scale: 1.12,
-                            y: -8,
-                            rotate: 3,
-                          }
-                    }
-                    transition={{
-                      duration: 0.3,
-                    }}
-                    className="flex h-[76px] w-[76px] shrink-0 items-center justify-center overflow-hidden rounded-full bg-white p-2 shadow-sm sm:h-[100px] sm:w-[100px]"
-                  >
-                    <img
-                      src={logo.src}
-                      alt={logo.alt}
-                      loading="lazy"
-                      className="h-full w-full object-contain"
-                    />
-                  </motion.div>
-                ))}
-              </div>
-            ))}
-
-          </div>
+          {/* Logos ride a curved ribbon from right to left (see ClientRibbon.jsx) */}
+          <ClientRibbon logos={logos} />
         </motion.div>
 
   

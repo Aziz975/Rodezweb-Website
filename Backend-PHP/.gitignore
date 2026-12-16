@@ -1,0 +1,6 @@
+# Live secrets and private data never go into git
+api/config.php
+api/storage/resumes/*
+api/storage/ratelimit/*
+!api/storage/resumes/.gitkeep
+!api/storage/ratelimit/.gitkeep

@@ -15,7 +15,7 @@ import {
 
 const ACCENT = "bg-[#f0603a]";
 
-const HERO_PARALLAX_IMG = "/images/wp-redesign.png";
+const HERO_PARALLAX_IMG = "/work/parallaximg.png";
 
 /* ---------- DATA ---------- */
 
@@ -337,7 +337,7 @@ function Hero() {
       {/* Banner - remains image-based in both themes */}
       <section data-nav-hero className="relative flex h-40 items-center justify-center overflow-hidden bg-cover bg-center sm:h-52 md:h-80">
         <img
-          src="/images/Web-banner.png"
+          src="/work/webdevelopment.png"
           alt="Web Development Banner"
           className="hero-zoom absolute inset-0 h-full w-full object-cover"
         />
@@ -439,7 +439,7 @@ function HeroParallaxImage() {
     <Reveal variant="fade">
       <section
         ref={wrapRef}
-        className="relative h-[300px] w-full overflow-hidden bg-[#c9cbc4] sm:h-[420px] md:h-[560px] lg:h-[700px]"
+        className="relative h-[250px] w-full overflow-hidden bg-[#c9cbc4] sm:h-[420px] md:h-[560px] lg:h-[600px]"
       >
         <img
           ref={imgRef}
@@ -766,119 +766,6 @@ function Process() {
     }
   };
 
-  // return (
-  //   <section
-  //     className="bg-cover bg-center"
-  //     style={{
-  //       backgroundImage:
-  //         "linear-gradient(rgba(28,28,28,.6),rgba(28,28,28,.6)), url('/images/space-man.png'), opacity(0.)",
-  //     }}
-  //   >
-  //     <div className="grid gap-12 py-16 lg:min-h-[660px] lg:grid-cols-[382px_minmax(0,1fr)] lg:items-center lg:gap-0 lg:py-[90px]">
-  //       <Reveal variant="left">
-  //         <div className="bg-[#262626] px-6 py-12 text-white sm:px-9 sm:py-14">
-  //           <h2 className="text-center text-4xl font-bold leading-tight text-white md:text-5xl">
-  //             <LetterReveal text="From Vision To Launch" />
-  //           </h2>
-
-  //           <p className="mt-8 text-[1.15rem] leading-8 text-white">
-  //             Whether you’re launching a new business or upgrading an existing presence, we create
-  //             websites that align with your objectives and deliver measurable results.
-  //           </p>
-  //         </div>
-  //       </Reveal>
-
-  //       <Reveal variant="right" delay={150} className="min-w-0">
-  //         <div className="relative h-[370px] min-w-0">
-  //           <button
-  //             aria-label="Previous"
-  //             onClick={prev}
-  //             disabled={idx === 0}
-  //             className="absolute left-1 top-[165px] z-20 flex h-[46px] w-[46px] -translate-y-1/2 items-center justify-center rounded-full bg-white text-neutral-900 shadow-md transition hover:scale-110 hover:bg-[#f0603a] hover:text-white disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:scale-100 disabled:hover:bg-white disabled:hover:text-neutral-900 lg:left-[13px] lg:h-[50px] lg:w-[50px]"
-  //           >
-  //             <FaChevronLeft />
-  //           </button>
-
-  //           <div
-  //             ref={viewportRef}
-  //             onTouchStart={onTouchStart}
-  //             onTouchEnd={onTouchEnd}
-  //             className="relative mx-14 h-full overflow-hidden [--cw:240px] [--gap:32px] sm:[--cw:280px] sm:[--gap:40px] lg:ml-[63px] lg:mr-[39px] lg:[--cw:325px] lg:[--gap:50px]"
-  //           >
-  //             <div
-  //               ref={trackRef}
-  //               className="relative flex h-full w-max gap-[var(--gap)] transition-transform duration-500 ease-in-out"
-  //               style={{
-  //                 transform: `translateX(calc(-1 * ${idx} * (var(--cw) + var(--gap))))`,
-  //               }}
-  //             >
-  //               <div
-  //                 aria-hidden="true"
-  //                 className="absolute left-0 right-0 top-[163px] z-0 h-1 bg-[#d5d9e6]"
-  //               />
-
-  //               {steps.map((s, i) => {
-  //                 const top = i % 2 === 0;
-
-  //                 const marker = (
-  //                   <span
-  //                     className={`mx-auto flex h-14 w-14 shrink-0 items-center justify-center rounded-full border-[3px] border-white text-lg font-semibold text-white transition-transform duration-300 group-hover:scale-110 ${ACCENT}`}
-  //                   >
-  //                     {i + 1}
-  //                   </span>
-  //                 );
-
-  //                 const card = (
-  //                   <div className="relative z-10 rounded-md bg-white px-6 py-6 text-center transition-all duration-300 group-hover:-translate-y-1 group-hover:shadow-xl group-hover:shadow-black/30">
-  //                     <h3 className="text-xl text-neutral-900 transition-colors group-hover:text-[#f0603a]">
-  //                       {s.title}
-  //                     </h3>
-
-  //                     <p className="mt-3 text-[15px] leading-relaxed text-slate-500">
-  //                       {s.desc}
-  //                     </p>
-  //                   </div>
-  //                 );
-
-  //                 return (
-  //                   <div
-  //                     key={s.title}
-  //                     data-step
-  //                     className={`group flex h-[370px] w-[var(--cw)] shrink-0 flex-col ${top ? "pt-[55px]" : "pt-[27px]"
-  //                       }`}
-  //                   >
-  //                     {top ? (
-  //                       <>
-  //                         {card}
-  //                         <div className="mt-6">{marker}</div>
-  //                       </>
-  //                     ) : (
-  //                       <>
-  //                         <div className="mb-[22px]">{marker}</div>
-  //                         {card}
-  //                       </>
-  //                     )}
-  //                   </div>
-  //                 );
-  //               })}
-  //             </div>
-  //           </div>
-
-  //           <button
-  //             aria-label="Next"
-  //             onClick={next}
-  //             disabled={idx >= maxIdx}
-  //             className="absolute right-1 top-[165px] z-20 flex h-[46px] w-[46px] -translate-y-1/2 items-center justify-center rounded-full bg-white text-neutral-900 shadow-md transition hover:scale-110 hover:bg-[#f0603a] hover:text-white disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:scale-100 disabled:hover:bg-white disabled:hover:text-neutral-900 lg:right-[15px] lg:h-[50px] lg:w-[50px]"
-  //           >
-  //             <FaChevronRight />
-  //           </button>
-  //         </div>
-  //       </Reveal>
-  //     </div>
-  //   </section>
-  // );
-
-
   return (
     <section className="relative overflow-hidden bg-[#1c1c1c]">
       {/* Blurred, faded background image */}
@@ -892,108 +779,7 @@ function Process() {
       <div aria-hidden="true" className="absolute inset-0 bg-[#1c1c1c]/50" />
 
       {/* Content */}
-      <div className="relative z-10 grid gap-12 py-16 lg:min-h-[660px] lg:grid-cols-[382px_minmax(0,1fr)] lg:items-center lg:gap-0 lg:py-[90px]">
-        <Reveal variant="left">
-          <div className="bg-[#262626] px-6 py-12 text-white sm:px-9 sm:py-14">
-            <h2 className="rw-heading text-center text-white">
-              <LetterReveal text="From Vision To Launch" />
-            </h2>
 
-            <p className="rw-lead mt-8 text-white">
-              Whether you’re launching a new business or upgrading an existing presence, we create
-              websites that align with your objectives and deliver measurable results.
-            </p>
-          </div>
-        </Reveal>
-
-        <Reveal variant="right" delay={150} className="min-w-0">
-          <div className="relative h-[370px] min-w-0">
-            <button
-              aria-label="Previous"
-              onClick={prev}
-              disabled={idx === 0}
-              className="absolute left-1 top-[165px] z-20 flex h-[46px] w-[46px] -translate-y-1/2 items-center justify-center rounded-full bg-white text-neutral-900 shadow-md transition hover:scale-110 hover:bg-[#f0603a] hover:text-white disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:scale-100 disabled:hover:bg-white disabled:hover:text-neutral-900 lg:left-[13px] lg:h-[50px] lg:w-[50px]"
-            >
-              <FaChevronLeft />
-            </button>
-
-            <div
-              ref={viewportRef}
-              onTouchStart={onTouchStart}
-              onTouchEnd={onTouchEnd}
-              className="relative mx-14 h-full overflow-hidden [--cw:240px] [--gap:32px] sm:[--cw:280px] sm:[--gap:40px] lg:ml-[63px] lg:mr-[39px] lg:[--cw:325px] lg:[--gap:50px]"
-            >
-              <div
-                ref={trackRef}
-                className="relative flex h-full w-max gap-[var(--gap)] transition-transform duration-500 ease-in-out"
-                style={{
-                  transform: `translateX(calc(-1 * ${idx} * (var(--cw) + var(--gap))))`,
-                }}
-              >
-                <div
-                  aria-hidden="true"
-                  className="absolute left-0 right-0 top-[163px] z-0 h-1 bg-[#d5d9e6]"
-                />
-
-                {steps.map((s, i) => {
-                  const top = i % 2 === 0;
-
-                  const marker = (
-                    <span
-                      className={`mx-auto flex h-14 w-14 shrink-0 items-center justify-center rounded-full border-[3px] border-white text-lg font-semibold text-white transition-transform duration-300 group-hover:scale-110 ${ACCENT}`}
-                    >
-                      {i + 1}
-                    </span>
-                  );
-
-                  const card = (
-                    <div className="relative z-10 rounded-md bg-white px-6 py-6 text-center transition-all duration-300 group-hover:-translate-y-1 group-hover:shadow-xl group-hover:shadow-black/30">
-                      <h3 className="rw-card-title text-neutral-900 transition-colors group-hover:text-[#f0603a]">
-                        {s.title}
-                      </h3>
-
-                      <p className="rw-text mt-3 text-slate-500">
-                        {s.desc}
-                      </p>
-                    </div>
-                  );
-
-                  return (
-                    <div
-                      key={s.title}
-                      data-step
-                      className={`group flex h-[370px] w-[var(--cw)] shrink-0 flex-col ${
-                        top ? "pt-[55px]" : "pt-[27px]"
-                      }`}
-                    >
-                      {top ? (
-                        <>
-                          {card}
-                          <div className="mt-6">{marker}</div>
-                        </>
-                      ) : (
-                        <>
-                          <div className="mb-[22px]">{marker}</div>
-                          {card}
-                        </>
-                      )}
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
-
-            <button
-              aria-label="Next"
-              onClick={next}
-              disabled={idx >= maxIdx}
-              className="absolute right-1 top-[165px] z-20 flex h-[46px] w-[46px] -translate-y-1/2 items-center justify-center rounded-full bg-white text-neutral-900 shadow-md transition hover:scale-110 hover:bg-[#f0603a] hover:text-white disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:scale-100 disabled:hover:bg-white disabled:hover:text-neutral-900 lg:right-[15px] lg:h-[50px] lg:w-[50px]"
-            >
-              <FaChevronRight />
-            </button>
-          </div>
-        </Reveal>
-      </div>
     </section>
   );
 }
@@ -1211,46 +997,7 @@ function LogoCarousel() {
   );
 }
 
-/* ---------- CTA AND CLIENTS ---------- */
 
-function CtaAndClients() {
-  return (
-    <section className="mx-auto max-w-7xl px-6 pb-24">
-      {/* CTA retains dark overlay for image readability */}
-      <Reveal variant="zoom">
-        <div
-          className="rounded-3xl bg-neutral-700/60 bg-cover bg-center px-8 py-14 transition duration-500 hover:shadow-2xl hover:shadow-[#f0603a]/20 md:px-12"
-          style={{
-            backgroundImage:
-              "linear-gradient(rgba(38,38,38,.9),rgba(38,38,38,.9)), url('/images/cta-bg.jpg')",
-          }}
-        >
-          <h2 className="rw-heading text-white">
-            <LetterReveal text="Let’s Build A Website That Works As Hard As You Do" step={0.025} />
-          </h2>
-
-          <p className="rw-lead mt-6 max-w-5xl text-white">
-            Whether you’re launching a new brand, upgrading an outdated website, or looking to
-            generate more leads online, we’ll help you create a digital presence designed for growth.
-          </p>
-
-          <a
-            href="/contact"
-            className={`${ACCENT} mt-8 inline-block rounded-full px-8 py-3 text-white transition duration-300 hover:-translate-y-1 hover:scale-105 hover:shadow-lg hover:shadow-[#f0603a]/40`}
-          >
-            Discuss Your Website Project
-          </a>
-        </div>
-      </Reveal>
-
-      <p className="rw-eyebrow mt-16 text-center text-[#fdfaf9] light:text-[#1c1c1c]">
-        <LetterReveal text="Trusted by growing businesses across industries" step={0.02} />
-      </p>
-
-      <LogoCarousel />
-    </section>
-  );
-}
 
 /* ---------- PAGE ---------- */
 
@@ -1274,7 +1021,7 @@ export default function WebDevelopment() {
       <Process />
       <WhyChoose />
       <Faqs />
-      <CtaAndClients />
+     
     </main>
   );
 }
