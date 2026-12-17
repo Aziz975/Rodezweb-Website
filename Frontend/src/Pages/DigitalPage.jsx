@@ -34,6 +34,9 @@ import DigitalMarketingCta from '../components/Services/DigitalMarketing/Digital
 
 const DigitalPage = () => {
   return (
+<<<<<<< HEAD
+    <main data-nav-offset className="-mt-[var(--nav-h)] overflow-x-hidden bg-[#1a1a1a] font-sans text-white">
+=======
     <main className="dm-root overflow-x-hidden bg-[color:var(--dm-bg)] font-sans text-[color:var(--dm-text)]">
       <style>{`
         .dm-root {
@@ -59,6 +62,7 @@ const DigitalPage = () => {
         }
       `}</style>
 
+>>>>>>> d55856333daf42cbaffb6fb96adbb23053cc5b49
       <DigitalMarketing />
       <BeingOnline />
       <DigitalMarketingGrowth />

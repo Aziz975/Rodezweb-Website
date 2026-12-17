@@ -66,6 +66,14 @@ SELECT
 FROM DUAL
 WHERE NOT EXISTS (SELECT 1 FROM hero_sections);
 
+-- Editable home page content: hero text and phone video (/api/home-content)
+CREATE TABLE IF NOT EXISTS site_content (
+  content_key VARCHAR(60) NOT NULL,
+  content_value TEXT NULL,
+  updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (content_key)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
 -- Careers: job vacancies posted by the admin (routes/careerRoutes.js -> /api/careers)
 CREATE TABLE IF NOT EXISTS jobs (
   id INT UNSIGNED NOT NULL AUTO_INCREMENT,

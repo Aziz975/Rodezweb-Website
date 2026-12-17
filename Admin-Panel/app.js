@@ -15,6 +15,7 @@ import authRoutes from './routes/authRoutes.js';
 import blogRoutes from './routes/blogRoutes.js';
 import adminBlogRoutes from './routes/adminBlogRoutes.js';
 import heroRoutes from './routes/hero.js';
+import homeContentRoutes from './routes/homeContentRoutes.js';
 import careerRoutes from './routes/careerRoutes.js';
 import adminCareerRoutes from './routes/adminCareerRoutes.js';
 
@@ -83,6 +84,7 @@ app.use('/api/admin/blogs', adminBlogRoutes);
 
 // NEW HERO ROUTE - MUST BE BEFORE notFound
 app.use('/api/hero', heroRoutes);
+app.use('/api/home-content', homeContentRoutes);
 app.use('/api/careers', careerRoutes);
 app.use('/api/admin/careers', adminCareerRoutes);
 

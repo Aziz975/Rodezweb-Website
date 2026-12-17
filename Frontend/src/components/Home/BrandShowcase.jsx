@@ -1,4 +1,5 @@
 import { useRef, useState } from "react";
+import { useHomeContent } from "../../lib/homeContent";
 
 /*
   Showcase under the hero:
@@ -10,12 +11,10 @@ import { useRef, useState } from "react";
     directions.
 
   ── EDIT HERE ───────────────────────────────────────────────────────
-  VIDEO_SRC : the video in the phone (file in /public).
+  Phone video: change it in the admin panel (/admin/home).
   CARDS     : images that fly across (any images in /public/images).
   BRANDS    : client logos for the two scrolling rows.
 */
-
-const VIDEO_SRC = "/team/insta.mp4";
 
 const CARDS = [
   {
@@ -100,6 +99,7 @@ function LogoRow({ brands, reverse = false }) {
 
 export default function BrandShowcase() {
   const videoRef = useRef(null);
+  const { videoSrc, ready } = useHomeContent();
   const [muted, setMuted] = useState(false);
   const [playing, setPlaying] = useState(false);
 
@@ -130,29 +130,47 @@ export default function BrandShowcase() {
           --bs-bg: #121212;
           --bs-text: #ffffff;
           --bs-chip-border: rgba(255, 255, 255, 0.08);
+          --bs-card-bg: #1b1b1d;
+          --bs-card-edge: rgba(255, 255, 255, 0.28);
+          --bs-card-shadow: 0 22px 45px rgba(0, 0, 0, 0.5), 0 0 34px rgba(240, 90, 45, 0.16);
         }
         html.light .bs-root {
           --bs-bg: #fff8f5;
           --bs-text: #0d0d0b;
           --bs-chip-border: rgba(13, 13, 11, 0.12);
+          --bs-card-bg: #ffffff;
+          --bs-card-edge: rgba(240, 90, 45, 0.25);
+          --bs-card-shadow: 0 20px 40px rgba(70, 35, 20, 0.16), 0 0 28px rgba(240, 90, 45, 0.1);
         }
+
+        /* How far the whole arc sits below its highest position. Small on phones,
+           where lower cards would disappear behind the phone. */
+        .bs-root { --bs-drop: 0%; }
+        @media (min-width: 640px)  { .bs-root { --bs-drop: 3%; } }
+        @media (min-width: 1024px) { .bs-root { --bs-drop: 6%; } }
 
         /* Cards fly along an arc: left edge -> over the phone -> right edge */
         @keyframes bs-arc {
-          0%     { left: -14%; top: 82%; transform: translate(-50%, -50%) rotate(-32deg); opacity: 0; }
+          0%     { left: -14%; top: calc(82% + var(--bs-drop)); transform: translate(-50%, -50%) rotate(-32deg); opacity: 0; }
           8%     { opacity: 1; }
-          12.5%  { left: 6%;   top: 56%; transform: translate(-50%, -50%) rotate(-24deg); }
-          25%    { left: 22%;  top: 32%; transform: translate(-50%, -50%) rotate(-16deg); }
-          37.5%  { left: 36%;  top: 17%; transform: translate(-50%, -50%) rotate(-8deg); }
-          50%    { left: 50%;  top: 12%; transform: translate(-50%, -50%) rotate(0deg); }
-          62.5%  { left: 64%;  top: 17%; transform: translate(-50%, -50%) rotate(8deg); }
-          75%    { left: 78%;  top: 32%; transform: translate(-50%, -50%) rotate(16deg); }
-          87.5%  { left: 94%;  top: 56%; transform: translate(-50%, -50%) rotate(24deg); }
+          12.5%  { left: 6%;   top: calc(56% + var(--bs-drop)); transform: translate(-50%, -50%) rotate(-24deg); }
+          25%    { left: 22%;  top: calc(32% + var(--bs-drop)); transform: translate(-50%, -50%) rotate(-16deg); }
+          37.5%  { left: 36%;  top: calc(17% + var(--bs-drop)); transform: translate(-50%, -50%) rotate(-8deg); }
+          50%    { left: 50%;  top: calc(12% + var(--bs-drop)); transform: translate(-50%, -50%) rotate(0deg); }
+          62.5%  { left: 64%;  top: calc(17% + var(--bs-drop)); transform: translate(-50%, -50%) rotate(8deg); }
+          75%    { left: 78%;  top: calc(32% + var(--bs-drop)); transform: translate(-50%, -50%) rotate(16deg); }
+          87.5%  { left: 94%;  top: calc(56% + var(--bs-drop)); transform: translate(-50%, -50%) rotate(24deg); }
           92%    { opacity: 1; }
-          100%   { left: 114%; top: 82%; transform: translate(-50%, -50%) rotate(32deg); opacity: 0; }
+          100%   { left: 114%; top: calc(82% + var(--bs-drop)); transform: translate(-50%, -50%) rotate(32deg); opacity: 0; }
         }
+        /* Frame: gradient border, thin gap, then the picture */
         .bs-card {
           animation: bs-arc ${CARD_DURATION}s linear infinite;
+          border: 2px solid transparent;
+          background:
+            linear-gradient(var(--bs-card-bg), var(--bs-card-bg)) padding-box,
+            linear-gradient(140deg, #ff8a5c 0%, #f05a2d 30%, var(--bs-card-edge) 58%, #8b5cf6 100%) border-box;
+          box-shadow: var(--bs-card-shadow);
         }
 
         @keyframes bs-scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
@@ -178,7 +196,7 @@ export default function BrandShowcase() {
           {CARDS.map((card, i) => (
             <div
               key={card.src}
-              className="bs-card absolute h-[110px] w-[110px] overflow-hidden rounded-2xl   bg-white shadow-lg sm:h-[150px] sm:w-[150px] lg:h-[230px] lg:w-[230px]"
+              className="bs-card absolute h-[114px] w-[114px] rounded-[18px] p-1 sm:h-[156px] sm:w-[156px] sm:rounded-[22px] sm:p-1.5 lg:h-[240px] lg:w-[240px] lg:rounded-[28px] lg:p-2"
               style={{
                 animationDelay: `${-(CARD_DURATION / CARDS.length) * i}s`,
               }}
@@ -187,7 +205,7 @@ export default function BrandShowcase() {
                 src={card.src}
                 alt={card.name}
                 loading="eager"
-                className="h-full w-full object-fill  "
+                className="h-full w-full rounded-[12px] object-fill sm:rounded-[14px] lg:rounded-[18px]"
               />
             </div>
           ))}
@@ -200,7 +218,7 @@ export default function BrandShowcase() {
               {/* "#t=0.1" + preload=metadata shows the first frame without downloading the whole video */}
               <video
                 ref={videoRef}
-                src={`${VIDEO_SRC}#t=0.1`}
+                src={ready ? `${videoSrc}#t=0.1` : undefined}
                 loop
                 playsInline
                 preload="metadata"

@@ -3,7 +3,7 @@ import AppDevelopment from "./Pages/AppDevelopmentPage";
 import WebDevelopment from "./components/Services/WebDevelopmentt";
 import DigitalPage from "./Pages/DigitalPage";
 import WordpressPage from "./Pages/WordpressPage";
-import ShopifyDevelopment from "./Pages/ShopifyDevelopmentPage";
+
 import Home from "./Pages/HomePage";
 import ContactPage from "./components/Contact/ContactPage";
 import AboutUs from "./components/AboutUs/AboutUs";
@@ -18,9 +18,11 @@ import AdminBlog from "./Pages/AdminBlog";
 import BlogPost from "./Pages/BlogPost";
 import Careers from "./Pages/Careers";
 import AdminCareers from "./Pages/AdminCareers";
+import AdminHome from "./Pages/AdminHome";
 import RouteSeo from "./components/Seo/RouteSeo";
 import ScrollToTop from "./components/ScrollToTop/ScrollToTop";
 import WebDevelopmentt from "./components/Services/WebDevelopmentt";
+import ShopifyDevelopment from "./Pages/ShopifyDevelopmentPage";
 
 // The admin area has its own full-screen layout, so the public website's
 // navbar, footer and WhatsApp button are hidden on /admin pages.
@@ -50,6 +52,7 @@ const AppLayout = () => {
         {/* Admin */}
         <Route path="/admin" element={<AdminLogin />} />
         <Route path="/admin/dashboard" element={<AdminBlog />} />
+        <Route path="/admin/home" element={<AdminHome />} />
         <Route path="/admin/careers" element={<AdminCareers />} />
 
         {/* Services */}

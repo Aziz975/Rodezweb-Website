@@ -219,6 +219,50 @@ export const heroApi = {
 };
 
 /* =========================================
+   HOME PAGE CONTENT API (hero text + phone video)
+========================================= */
+
+// Uploaded files live next to /api: "/uploads/x.mp4" -> "https://site.com/uploads/x.mp4"
+export const uploadUrl = (path) =>
+  path?.startsWith("/uploads/") ? API_URL.replace(/\/api$/, "") + path : path;
+
+export const homeContentApi = {
+  get: () => request("/home-content"),
+  updateHero: (hero) => request("/home-content/hero", { method: "PUT", body: hero }),
+  resetVideo: () => request("/home-content/video", { method: "DELETE" }),
+
+  // XMLHttpRequest because fetch cannot report upload progress.
+  uploadVideo: (file, onProgress) =>
+    new Promise((resolve, reject) => {
+      const form = new FormData();
+      form.append("video", file);
+
+      const xhr = new XMLHttpRequest();
+      xhr.open("POST", `${API_URL}/home-content/video`);
+      xhr.withCredentials = true;
+      xhr.upload.onprogress = (e) => {
+        if (e.lengthComputable) onProgress?.(Math.round((e.loaded / e.total) * 100));
+      };
+      xhr.onerror = () => reject(new Error("Cannot reach the server while uploading the video."));
+      xhr.onload = () => {
+        let data = {};
+        try {
+          data = JSON.parse(xhr.responseText);
+        } catch {
+          /* not JSON, e.g. an error page from the hosting */
+        }
+        if (xhr.status >= 200 && xhr.status < 300) return resolve(data);
+        const error = new Error(
+          data.message || (xhr.status === 413 ? "The video is too large for the server." : "Video upload failed.")
+        );
+        error.status = xhr.status;
+        reject(error);
+      };
+      xhr.send(form);
+    }),
+};
+
+/* =========================================
    CAREERS API
 ========================================= */
 

@@ -16,7 +16,8 @@
    transparent top border of the same size: the page's own background
    (colour or image) fills that strip, while its content still starts
    below the navbar. Pages that handle this themselves are marked
-   with data-nav-offset (Home hero, Careers).
+   with data-nav-offset (Home hero, Careers, and the App, Web, Digital
+   Marketing, WordPress and Shopify service pages).
    ============================================================ */
 :root { --nav-h: 76px; }
 @media (min-width: 640px)  { :root { --nav-h: 80px; } }

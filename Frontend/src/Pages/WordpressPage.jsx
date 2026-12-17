@@ -7,6 +7,9 @@ import TrustedBySection from '../components/Services/WordpressDevelopment/Truste
 
 const WordpressPage = () => {
   return (
+<<<<<<< HEAD
+    <main data-nav-offset className="-mt-[var(--nav-h)] bg-[#1c1c1c] font-sans overflow-x-hidden">
+=======
     <main className="wp-root overflow-x-hidden bg-[color:var(--wp-bg)] font-sans text-[color:var(--wp-text)]">
       <style>{`
         .wp-root {
@@ -34,6 +37,7 @@ const WordpressPage = () => {
         }
       `}</style>
 
+>>>>>>> d55856333daf42cbaffb6fb96adbb23053cc5b49
       <Hero />
       <WordpressBusinessImpact />
       <WordpressGrowthSection />

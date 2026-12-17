@@ -1,44 +1,41 @@
 
+import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import { motion, useReducedMotion } from "framer-motion";
+import { blogApi, uploadUrl } from "../../lib/api";
 
-/* Edit / add posts here */
-const posts = [
-  {
-    category: "Business",
-    title:
-      "Website Redesign Services in Noida to Improve User Experience and Conversions | Rodez Web Technology",
-    date: "Oct 27, 2026",
-    image: "images/image2.png",
-    href: "/services/web-development",
-  },
-  {
-    category: "Business",
-    title:
-      "Best Shopify Developers in Noida for Professional Ecommerce Website Development",
-    date: "Oct 24, 2026",
-    image: "images/image4.png",
-    href: "/blog/best-shopify-developers-in-noida",
-  },
-  {
-    category: "Business",
-    title:
-      "Best Website Design and Development Company in Noida for Business Growth | Rodez Web Technology",
-    date: "Oct 22, 2026",
-    image: "images/RODEZ-Noida-Web-Solutions-Banner-1024x576.png",
-    href: "/blog/best-website-design-company-in-noida",
-  },
-  {
-    category: "Digital Marketing",
-    title:
-      "Best Web Development Services in Noida to Grow Your Online Business | Rodez Web Technology",
-    date: "Oct 19, 2026",
-    image: "images/website.png",
-    href: "/blog/best-web-development-services-in-noida",
-  },
-];
+/*
+  Shows the newest published posts from the admin panel (/admin/dashboard).
+  The API returns published posts only, newest publication date first.
+  The whole section is hidden when there are none or the server is down.
+*/
+const POST_COUNT = 4;
+
+const MotionLink = motion.create(Link);
+
+const formatDate = (value) => {
+  const date = new Date(value || NaN);
+  if (Number.isNaN(date.getTime())) return "";
+  return date.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+};
 
 export default function BlogSection() {
   const shouldReduceMotion = useReducedMotion();
+  const [posts, setPosts] = useState(null); // null = loading
+
+  useEffect(() => {
+    let active = true;
+    blogApi
+      .listPublished()
+      .then((data) => active && setPosts((data.posts || []).slice(0, POST_COUNT)))
+      .catch((err) => {
+        console.error("Latest blogs could not be loaded:", err);
+        if (active) setPosts([]);
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   const headingVariants = {
     hidden: {
@@ -72,6 +69,8 @@ export default function BlogSection() {
       },
     }),
   };
+
+  if (posts?.length === 0) return null;
 
   return (
     <section className="bl-root w-full overflow-x-clip bg-[color:var(--bl-bg)] py-16 font-['Manrope',sans-serif] text-[color:var(--bl-text)] sm:py-20 lg:py-28">
@@ -193,10 +192,20 @@ export default function BlogSection() {
         {/* Blog cards */}
         <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:mt-16 lg:grid-cols-4">
 
-          {posts.map((post, index) => (
-            <motion.a
-              key={post.title}
-              href={post.href}
+          {/* Placeholders keep the layout steady while loading */}
+          {!posts &&
+            Array.from({ length: POST_COUNT }, (_, i) => (
+              <div
+                key={i}
+                aria-hidden="true"
+                className="h-[320px] animate-pulse rounded-lg bg-[color:var(--bl-card)] motion-reduce:animate-none"
+              />
+            ))}
+
+          {posts?.map((post, index) => (
+            <MotionLink
+              key={post.id}
+              to={`/blog/${post.slug}`}
               custom={index}
               variants={cardVariants}
               initial="hidden"
@@ -217,20 +226,24 @@ export default function BlogSection() {
             >
               {/* Image */}
               <div className="aspect-[16/10] w-full overflow-hidden bg-[color:var(--bl-img-bg)]">
-                <img
-                  src={post.image}
-                  alt={post.title}
-                  loading="lazy"
-                  className="bl-card-image h-full w-full"
-                />
+                {post.image && (
+                  <img
+                    src={uploadUrl(post.image)}
+                    alt={post.title}
+                    loading="lazy"
+                    className="bl-card-image h-full w-full object-cover"
+                  />
+                )}
               </div>
 
               {/* Content */}
               <div className="flex flex-1 flex-col px-3.5 pb-4 pt-3.5">
 
-                <span className="w-fit rounded-[3px] bg-[#f05a2d] px-2.5 py-1 text-[9px] font-bold uppercase tracking-wide text-white">
-                  {post.category}
-                </span>
+                {post.categories?.[0] && (
+                  <span className="w-fit rounded-[3px] bg-[#f05a2d] px-2.5 py-1 text-[9px] font-bold uppercase tracking-wide text-white">
+                    {post.categories[0]}
+                  </span>
+                )}
 
                 <h3 className="rw-card-title mt-3 text-[color:var(--bl-text)]">
                   {post.title}
@@ -238,7 +251,7 @@ export default function BlogSection() {
 
                 <div className="mt-auto flex items-center justify-between pt-5">
                   <p className="text-[11px] font-bold text-[color:var(--bl-text-muted)]">
-                    {post.date}
+                    {formatDate(post.publication_date)}
                   </p>
 
                   <span
@@ -250,7 +263,7 @@ export default function BlogSection() {
                 </div>
 
               </div>
-            </motion.a>
+            </MotionLink>
           ))}
 
         </div>
