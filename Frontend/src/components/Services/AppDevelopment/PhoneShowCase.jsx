@@ -197,14 +197,13 @@
 // new
 
 
-
 import { useRef, useState } from "react";
 
 const O = "text-[#ff6b3d]";
 const grad = "bg-gradient-to-r from-[#ff6b3d] to-[#f15a38]";
 
 const Eyebrow = ({ children, center }) => (
-  <p className={`mb-3 flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-white/70 ${center ? "justify-center" : ""}`}>
+  <p className={`mb-3 flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-[color:var(--ap-soft)] ${center ? "justify-center" : ""}`}>
     <i className="h-1.5 w-1.5 rounded-full bg-[#ff6b3d]" />{children}
   </p>
 );
@@ -218,10 +217,7 @@ const projects = [
   { t: "Circulogy Platform", s: "Web App · Sustainability", g: "from-indigo-900 to-violet-500", phone: true },
 ];
 
-/* ---------- ADD YOUR VIDEOS HERE ----------
-   src    : "/videos/client1.mp4"  (put the files in  public/videos/)
-   poster : optional thumbnail, e.g. "/videos/client1.jpg"
-   Leave src as "" to show the empty placeholder. */
+/* ---------- ADD YOUR VIDEOS HERE ---------- */
 const videos = [
   { src: "/team/clientvideo1.mp4", poster: "/images/testimonial1.png" },
   { src: "/team/clientvideo2.mp4", poster: "/images/testimonial2.png" },
@@ -239,7 +235,7 @@ function VideoCard({ src, poster }) {
   };
 
   return (
-    <div className="group relative aspect-video overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-br from-[#2a2a2a] to-[#1c1c1c] transition-all duration-300 hover:border-[#ff6b3d] hover:shadow-[0_20px_40px_-15px_rgba(255,107,61,0.4)]">
+    <div className="group relative aspect-video overflow-hidden rounded-2xl border border-[color:var(--ap-line)] bg-[color:var(--ap-card)] transition-all duration-300 hover:border-[#ff6b3d] hover:shadow-[0_20px_40px_-15px_rgba(255,107,61,0.4)]">
       {src ? (
         <>
           <video
@@ -279,19 +275,19 @@ export default function PhoneShowCase() {
       <section className="mx-auto max-w-7xl px-6 pb-24">
         <div className="mb-10 flex items-end justify-between">
           <div><Eyebrow>Selected work</Eyebrow><Title a="Projects We're" b="Proud Of" c="" /></div>
-          <a href="/projects" className="rounded-full border border-white/20 px-5 py-2 text-xs font-semibold">View All Projects →</a>
+          <a href="/projects" className="rounded-full border border-[color:var(--ap-line)] px-5 py-2 text-xs font-semibold transition hover:border-[#ff6b3d] hover:text-[#ff6b3d]">View All Projects →</a>
         </div>
         <div className="grid gap-6 md:grid-cols-2">
           {projects.map((p) => (
-            <div key={p.t} className="overflow-hidden rounded-2xl border border-white/10 bg-[#242424]">
+            <div key={p.t} className="overflow-hidden rounded-2xl border border-[color:var(--ap-line)] bg-[color:var(--ap-card)]">
               <div className={`flex h-64 items-end justify-center bg-gradient-to-br ${p.g} pt-10`}>
                 {p.phone
                   ? <div className="h-full w-32 rounded-t-3xl border-4 border-b-0 border-black bg-white p-3"><div className={`h-16 rounded-xl ${grad}`} /></div>
                   : <div className="w-[70%] rounded-t-xl bg-white p-3"><div className="h-14 rounded bg-[#111]" /><div className="mt-2 grid grid-cols-3 gap-2">{[...Array(3)].map((_, i) => <div key={i} className="h-8 rounded bg-zinc-200" />)}</div></div>}
               </div>
               <div className="flex items-center justify-between p-5">
-                <div><p className="font-bold">{p.t}</p><p className="text-xs text-white/50">{p.s}</p></div>
-                <span className={`flex h-9 w-9 items-center justify-center rounded-full ${grad}`}>↗</span>
+                <div><p className="font-bold">{p.t}</p><p className="text-xs text-[color:var(--ap-mute)]">{p.s}</p></div>
+                <span className={`flex h-9 w-9 items-center justify-center rounded-full text-white ${grad}`}>↗</span>
               </div>
             </div>
           ))}
@@ -299,7 +295,7 @@ export default function PhoneShowCase() {
       </section>
 
       {/* TESTIMONIALS: 4 videos, 2 per row, no text */}
-      <section className="bg-[#1f1f1f] px-6 py-24">
+      <section className="bg-[color:var(--ap-bg2)] px-6 py-24">
         <div className="mx-auto max-w-5xl text-center">
           <Eyebrow center>Client testimonials</Eyebrow>
           <Title a="Trusted by Companies" b="Building Their Future" c="" />

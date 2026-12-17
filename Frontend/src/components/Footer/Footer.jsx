@@ -198,7 +198,7 @@ export default function Footer() {
 
   return (
     <footer
-      className="theme-fixed relative w-full overflow-x-clip px-2 pb-2 font-['Manrope',sans-serif] text-white sm:px-4 sm:pb-4 lg:px-6 lg:pb-6"
+      className="theme-fixed relative mt-[30px] w-full overflow-x-clip px-2 pb-2 font-['Manrope',sans-serif] text-white sm:px-4 sm:pb-4 lg:px-6 lg:pb-6"
       itemScope
       itemType="https://schema.org/Organization"
     >

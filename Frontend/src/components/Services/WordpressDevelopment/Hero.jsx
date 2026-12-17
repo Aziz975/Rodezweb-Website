@@ -607,12 +607,20 @@ const grad = "bg-gradient-to-r from-[#ff6b3d] to-[#f15a38]";
 const Btn = ({ children, ghost, href = "/contact" }) => (
   <a
     href={href}
-    className={`group relative inline-flex items-center overflow-hidden rounded-full border px-7 py-3.5 text-sm font-semibold text-white transition-all duration-300 hover:-translate-y-0.5 ${
-      ghost ? "border-white/20 bg-white/5 hover:border-[#ff6b3d]" : `border-transparent ${grad} hover:border-black`
+    className={`group relative inline-flex items-center overflow-hidden rounded-full border px-7 py-3.5 text-sm font-semibold transition-all duration-300 hover:-translate-y-0.5 ${
+      ghost
+        ? "border-[color:var(--wp-line)] bg-[color:var(--wp-chip)] text-[color:var(--wp-text)] hover:border-[#ff6b3d] hover:text-white"
+        : `border-transparent ${grad} text-white hover:border-[color:var(--wp-text)]`
     }`}
   >
-    <span className={`absolute inset-0 translate-y-full transition-transform duration-300 ease-out group-hover:translate-y-0 ${ghost ? grad : "bg-black"}`} />
-    <span className="relative z-10 flex items-center gap-2">{children}</span>
+    <span
+      className={`absolute inset-0 translate-y-full transition-transform duration-300 ease-out group-hover:translate-y-0 ${
+        ghost ? grad : "bg-black"
+      }`}
+    />
+    <span className="relative z-10 flex items-center gap-2 transition-colors duration-300">
+      {children}
+    </span>
   </a>
 );
 
@@ -629,7 +637,7 @@ const chips = [
 
 const gridStyle = {
   backgroundImage:
-    "linear-gradient(rgba(255,255,255,0.06) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.06) 1px, transparent 1px)",
+    "linear-gradient(var(--wp-grid-line, rgba(255,255,255,0.06)) 1px, transparent 1px), linear-gradient(90deg, var(--wp-grid-line, rgba(255,255,255,0.06)) 1px, transparent 1px)",
   backgroundSize: "70px 70px",
   WebkitMaskImage: "radial-gradient(ellipse 85% 75% at 50% 30%, #000 30%, transparent 100%)",
   maskImage: "radial-gradient(ellipse 85% 75% at 50% 30%, #000 30%, transparent 100%)",
@@ -637,7 +645,7 @@ const gridStyle = {
 
 export default function Hero() {
   return (
-    <section className="relative overflow-hidden bg-[#1a1a1a] px-6 pb-24 pt-36">
+    <section className="relative overflow-hidden bg-[color:var(--wp-bg)] px-6 pb-24 pt-36 text-[color:var(--wp-text)]">
       <style>{`
         @keyframes wpUp{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:translateY(0)}}
         @keyframes wpFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
@@ -656,11 +664,11 @@ export default function Hero() {
           <span className="wp-up inline-flex items-center gap-2 rounded-full border border-[#ff6b3d]/40 bg-[#ff6b3d]/10 px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#ff6b3d]">
             <i className="h-1.5 w-1.5 rounded-full bg-[#ff6b3d]" /> WordPress Development
           </span>
-          <h1 className="wp-up mt-6 text-5xl font-extrabold leading-[1.05] md:text-6xl" style={{ animationDelay: ".1s" }}>
+          <h1 className="wp-up mt-6 text-5xl font-extrabold leading-[1.05] text-[color:var(--wp-text)] md:text-6xl" style={{ animationDelay: ".1s" }}>
             Custom WordPress Websites That{" "}
             <span className="bg-gradient-to-r from-[#ff6b3d] to-[#f15a38] bg-clip-text text-transparent">Grow Your Business</span>
           </h1>
-          <p className="wp-up mt-6 max-w-lg text-lg text-white/70" style={{ animationDelay: ".2s" }}>
+          <p className="wp-up mt-6 max-w-lg text-lg text-[color:var(--wp-soft)]" style={{ animationDelay: ".2s" }}>
             Fast, secure and easy-to-manage websites, from business sites to WooCommerce stores, built to rank on Google and turn visitors into customers.
           </p>
           <div className="wp-up mt-8 flex flex-wrap gap-3" style={{ animationDelay: ".3s" }}>
@@ -670,8 +678,8 @@ export default function Hero() {
           <div className="wp-up mt-12 flex flex-wrap gap-x-10 gap-y-4" style={{ animationDelay: ".4s" }}>
             {stats.map(([n, l]) => (
               <div key={l}>
-                <p className="text-3xl font-extrabold">{n}</p>
-                <p className="text-xs text-white/50">{l}</p>
+                <p className="text-3xl font-extrabold text-[color:var(--wp-text)]">{n}</p>
+                <p className="text-xs text-[color:var(--wp-mute)]">{l}</p>
               </div>
             ))}
           </div>
@@ -682,37 +690,37 @@ export default function Hero() {
           {chips.map((c) => (
             <div
               key={c.t}
-              className={`wp-float absolute z-20 hidden items-center gap-3 rounded-2xl border border-white/15 bg-[#262626]/95 px-4 py-3 shadow-2xl backdrop-blur md:flex ${c.pos}`}
+              className={`wp-float absolute z-20 hidden items-center gap-3 rounded-2xl border border-[color:var(--wp-line)] bg-[color:var(--wp-card)] px-4 py-3 shadow-2xl backdrop-blur md:flex ${c.pos}`}
               style={{ animationDelay: c.d }}
             >
               <span className={`flex h-9 w-9 items-center justify-center rounded-xl text-xs font-extrabold text-white ${c.bg}`}>{c.ic}</span>
               <div>
-                <p className="text-xs font-bold">{c.t}</p>
-                <p className="text-[10px] text-white/50">{c.s}</p>
+                <p className="text-xs font-bold text-[color:var(--wp-text)]">{c.t}</p>
+                <p className="text-[10px] text-[color:var(--wp-mute)]">{c.s}</p>
               </div>
             </div>
           ))}
 
-          <div className="wp-tilt overflow-hidden rounded-2xl border border-white/10 bg-[#202020] shadow-[0_40px_80px_-30px_rgba(0,0,0,.9)]">
+          <div className="wp-tilt overflow-hidden rounded-2xl border border-[color:var(--wp-line)] bg-[color:var(--wp-bg2)] shadow-[0_40px_80px_-30px_rgba(0,0,0,.9)]">
             {/* browser bar */}
-            <div className="flex items-center gap-3 border-b border-white/10 bg-[#1b1b1b] px-4 py-3">
+            <div className="flex items-center gap-3 border-b border-[color:var(--wp-line)] bg-[color:var(--wp-bg2)] px-4 py-3">
               <span className="flex gap-1.5"><i className="h-2.5 w-2.5 rounded-full bg-red-500" /><i className="h-2.5 w-2.5 rounded-full bg-yellow-400" /><i className="h-2.5 w-2.5 rounded-full bg-green-500" /></span>
-              <span className="mx-auto w-3/5 rounded-full bg-white/5 px-3 py-1 text-center text-[10px] text-white/50">🔒 yourbrand.com</span>
+              <span className="mx-auto w-3/5 rounded-full bg-[color:var(--wp-chip)] px-3 py-1 text-center text-[10px] text-[color:var(--wp-mute)]">🔒 yourbrand.com</span>
             </div>
 
             <div className="flex">
               {/* admin sidebar */}
-              <aside className="hidden w-36 shrink-0 bg-[#161616] p-3 sm:block">
+              <aside className="hidden w-36 shrink-0 bg-[color:var(--wp-bg)] p-3 sm:block">
                 <div className="mb-4 flex items-center gap-2">
                   <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#3858e9] text-[11px] font-extrabold">W</span>
-                  <span className="text-[11px] font-semibold text-white/80">My Site</span>
+                  <span className="text-[11px] font-semibold text-[color:var(--wp-text)]">My Site</span>
                 </div>
                 <ul className="space-y-1">
                   {menu.map((m) => (
-                    <li key={m} className={`rounded-md px-2.5 py-1.5 text-[11px] ${m === "Pages" ? "border-l-2 border-[#ff6b3d] bg-[#2b2b2b] font-semibold text-white" : "text-white/45"}`}>{m}</li>
+                    <li key={m} className={`rounded-md px-2.5 py-1.5 text-[11px] ${m === "Pages" ? "border-l-2 border-[#ff6b3d] bg-[color:var(--wp-card)] font-semibold text-[color:var(--wp-text)]" : "text-[color:var(--wp-mute)]"}`}>{m}</li>
                   ))}
                 </ul>
-                <div className={`mt-5 rounded-md py-1.5 text-center text-[10px] font-bold ${grad}`}>+ Add New</div>
+                <div className={`mt-5 rounded-md py-1.5 text-center text-[10px] font-bold text-white ${grad}`}>+ Add New</div>
               </aside>
 
               {/* site preview */}

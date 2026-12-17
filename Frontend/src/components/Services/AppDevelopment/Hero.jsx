@@ -515,10 +515,10 @@ const grad = "bg-gradient-to-r from-[#ff6b3d] to-[#f15a38]";
 const Btn = ({ children, ghost, href = "/contact" }) => (
   <a
     href={href}
-    className={`group relative inline-flex items-center overflow-hidden rounded-full border px-6 py-3 text-sm font-semibold text-white transition-all duration-300 hover:-translate-y-0.5 ${
+    className={`group relative inline-flex items-center overflow-hidden rounded-full border px-6 py-3 text-sm font-semibold transition-all duration-300 hover:-translate-y-0.5 ${
       ghost
-        ? "border-white/20 bg-white/5 hover:border-[#ff6b3d]"
-        : `border-transparent ${grad} hover:border-black`
+        ? "border-[color:var(--ap-line)] bg-[color:var(--ap-chip)] text-[color:var(--ap-text)] hover:border-[#ff6b3d] hover:text-white"
+        : `border-transparent text-white ${grad} hover:border-black`
     }`}
   >
     <span
@@ -540,8 +540,7 @@ const stats = [
 
 export default function Hero() {
   return (
-    <section className="relative bg-gradient-to-br from-[#2a1a3a]/60 via-[#1a1a1a] to-[#1a1a1a] px-6 pb-24 pt-32">
-      <div className="mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-2">
+<section className="relative bg-gradient-to-br from-[#8b5cf6]/15 via-[color:var(--ap-bg)] to-[color:var(--ap-bg)] px-6 pb-24 pt-32">      <div className="mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-2">
 
         {/* LEFT CONTENT */}
         <div>
@@ -553,7 +552,7 @@ export default function Hero() {
             Into Loyal Customers
           </h1>
 
-          <p className="mt-6 max-w-lg text-white/70">
+          <p className="mt-6 max-w-lg text-[color:var(--ap-soft)]">
             We design and build fast, secure and beautifully crafted Android
             and iOS apps using React Native, Node.js and modern cloud tooling,
             made to grow your brand and your revenue.
@@ -570,7 +569,7 @@ export default function Hero() {
             {stats.map(([n, l]) => (
               <div key={l}>
                 <p className="text-2xl font-extrabold">{n}</p>
-                <p className="text-xs text-white/50">{l}</p>
+                <p className="text-xs text-[color:var(--ap-mute)]">{l}</p>
               </div>
             ))}
           </div>

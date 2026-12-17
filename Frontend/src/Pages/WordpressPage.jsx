@@ -7,7 +7,33 @@ import TrustedBySection from '../components/Services/WordpressDevelopment/Truste
 
 const WordpressPage = () => {
   return (
-    <main className="bg-[#1c1c1c] font-sans overflow-x-hidden">
+    <main className="wp-root overflow-x-hidden bg-[color:var(--wp-bg)] font-sans text-[color:var(--wp-text)]">
+      <style>{`
+        .wp-root {
+          --wp-bg: #1a1a1a;
+          --wp-bg2: #222222;
+          --wp-card: #262626;
+          --wp-line: rgba(255,255,255,.1);
+          --wp-chip: rgba(255,255,255,.1);
+          --wp-grid-line: rgba(255,255,255,.06);
+          --wp-text: #ffffff;
+          --wp-soft: rgba(255,255,255,.65);
+          --wp-mute: rgba(255,255,255,.5);
+          transition: background-color .3s ease, color .3s ease;
+        }
+        html.light .wp-root {
+          --wp-bg: #ffffff;
+          --wp-bg2: #f6f6f6;
+          --wp-card: #f1f1f1;
+          --wp-line: rgba(0,0,0,.1);
+          --wp-chip: rgba(0,0,0,.08);
+          --wp-grid-line: rgba(28,28,28,.08);
+          --wp-text: #1c1c1c;
+          --wp-soft: rgba(28,28,28,.7);
+          --wp-mute: rgba(28,28,28,.55);
+        }
+      `}</style>
+
       <Hero />
       <WordpressBusinessImpact />
       <WordpressGrowthSection />

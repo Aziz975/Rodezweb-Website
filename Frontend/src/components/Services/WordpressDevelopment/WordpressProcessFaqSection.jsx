@@ -649,7 +649,7 @@ const O = "text-[#ff6b3d]";
 const grad = "bg-gradient-to-r from-[#ff6b3d] to-[#f15a38]";
 
 const Eyebrow = ({ children, center }) => (
-  <p className={`mb-3 flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-white/70 ${center ? "justify-center" : ""}`}>
+  <p className={`mb-3 flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-[color:var(--wp-mute)] ${center ? "justify-center" : ""}`}>
     <i className="h-1.5 w-1.5 rounded-full bg-[#ff6b3d]" />{children}
   </p>
 );
@@ -706,19 +706,19 @@ export default function WordpressProcessFaqSection() {
   return (
     <>
       {/* PROCESS */}
-      <section className="bg-[#222] px-6 py-24">
+      <section className="bg-[color:var(--wp-bg2)] px-6 py-24 text-[color:var(--wp-text)]">
         <div className="mx-auto max-w-7xl">
           <div className="mx-auto mb-14 max-w-3xl text-center">
             <Eyebrow center>How we work</Eyebrow>
-            <h2 className="text-3xl font-extrabold leading-tight md:text-5xl">
+            <h2 className="text-3xl font-extrabold leading-tight text-[color:var(--wp-text)] md:text-5xl">
               From Idea To <span className={O}>Live Website</span> In 5 Steps
             </h2>
-            <p className="mt-4 text-white/60">A simple, transparent process, so you always know what's happening and what comes next.</p>
+            <p className="mt-4 text-[color:var(--wp-soft)]">A simple, transparent process, so you always know what's happening and what comes next.</p>
           </div>
 
           <div ref={ref}>
             {/* progress bar */}
-            <div className="mb-8 h-1.5 overflow-hidden rounded-full bg-white/10">
+            <div className="mb-8 h-1.5 overflow-hidden rounded-full bg-[color:var(--wp-chip)]">
               <div className={`h-full rounded-full ${grad} shadow-[0_0_14px_rgba(255,107,61,0.7)] transition-[width] duration-300`} style={{ width: `${p * 100}%` }} />
             </div>
 
@@ -728,11 +728,11 @@ export default function WordpressProcessFaqSection() {
                 return (
                   <div
                     key={n}
-                    className={`relative rounded-2xl border p-6 transition-all duration-500 ${on ? "-translate-y-1.5 border-[#ff6b3d]/60 bg-[#2c2c2c] shadow-[0_20px_40px_-20px_rgba(255,107,61,0.45)]" : "border-white/10 bg-[#262626] opacity-60"}`}
+                    className={`relative rounded-2xl border p-6 transition-all duration-500 ${on ? "-translate-y-1.5 border-[#ff6b3d]/60 bg-[color:var(--wp-card)] shadow-[0_20px_40px_-20px_rgba(255,107,61,0.45)]" : "border-[color:var(--wp-line)] bg-[color:var(--wp-card)] opacity-60"}`}
                   >
-                    <span className={`flex h-11 w-11 items-center justify-center rounded-full text-sm font-bold transition-all duration-500 ${on ? "bg-[#ff6b3d] text-white shadow-[0_0_22px_rgba(255,107,61,0.6)]" : "bg-white/10 text-white/50"}`}>{n}</span>
-                    <h3 className="mt-5 text-lg font-bold">{t}</h3>
-                    <p className="mt-2 text-sm leading-relaxed text-white/55">{d}</p>
+                    <span className={`flex h-11 w-11 items-center justify-center rounded-full text-sm font-bold transition-all duration-500 ${on ? "bg-[#ff6b3d] text-white shadow-[0_0_22px_rgba(255,107,61,0.6)]" : "bg-[color:var(--wp-chip)] text-[color:var(--wp-mute)]"}`}>{n}</span>
+                    <h3 className="mt-5 text-lg font-bold text-[color:var(--wp-text)]">{t}</h3>
+                    <p className="mt-2 text-sm leading-relaxed text-[color:var(--wp-soft)]">{d}</p>
                   </div>
                 );
               })}
@@ -745,21 +745,21 @@ export default function WordpressProcessFaqSection() {
       <section className="mx-auto max-w-4xl px-6 py-24">
         <div className="mb-12 text-center">
           <Eyebrow center>FAQs</Eyebrow>
-          <h2 className="text-3xl font-extrabold leading-tight md:text-5xl">Questions About <span className={O}>WordPress?</span></h2>
-          <p className="mt-4 text-white/60">Quick answers to what clients ask us most.</p>
+          <h2 className="text-3xl font-extrabold leading-tight text-[color:var(--wp-text)] md:text-5xl">Questions About <span className={O}>WordPress?</span></h2>
+          <p className="mt-4 text-[color:var(--wp-soft)]">Quick answers to what clients ask us most.</p>
         </div>
 
         <div className="space-y-3">
           {faqs.map(([q, a], i) => {
             const isOpen = open === i;
             return (
-              <div key={q} className={`overflow-hidden rounded-2xl border transition-all duration-300 ${isOpen ? "border-[#ff6b3d]/60 bg-[#2a2a2a]" : "border-white/10 bg-[#242424] hover:border-white/25"}`}>
+              <div key={q} className={`overflow-hidden rounded-2xl border transition-all duration-300 ${isOpen ? "border-[#ff6b3d]/60 bg-[color:var(--wp-card)]" : "border-[color:var(--wp-line)] bg-[color:var(--wp-card)] hover:border-[color:var(--wp-text)]/25"}`}>
                 <button onClick={() => setOpen(isOpen ? -1 : i)} className="flex w-full items-center gap-4 p-5 text-left">
-                  <span className="flex-1 font-semibold">{q}</span>
-                  <span className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-lg leading-none transition-all duration-300 ${isOpen ? `${grad} rotate-45 text-white` : "bg-white/10 text-[#ff6b3d]"}`}>+</span>
+                  <span className="flex-1 font-semibold text-[color:var(--wp-text)]">{q}</span>
+                  <span className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-lg leading-none transition-all duration-300 ${isOpen ? `${grad} rotate-45 text-white` : "bg-[color:var(--wp-chip)] text-[#ff6b3d]"}`}>+</span>
                 </button>
                 <div className={`grid transition-all duration-300 ease-out ${isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}>
-                  <div className="overflow-hidden"><p className="px-5 pb-5 text-sm leading-relaxed text-white/60">{a}</p></div>
+                  <div className="overflow-hidden"><p className="px-5 pb-5 text-sm leading-relaxed text-[color:var(--wp-soft)]">{a}</p></div>
                 </div>
               </div>
             );
@@ -769,28 +769,28 @@ export default function WordpressProcessFaqSection() {
 
       {/* CTA */}
       <section className="mx-auto max-w-7xl px-6 pb-24">
-        <div className="relative overflow-hidden rounded-[2rem] border border-[#ff6b3d]/30 bg-gradient-to-br from-[#2a1d18] via-[#1f1f1f] to-[#1a1a1a] p-10 md:p-16">
+        <div className="relative overflow-hidden rounded-[2rem] border border-[#ff6b3d]/30 bg-gradient-to-br from-[color:var(--wp-card)] via-[color:var(--wp-bg2)] to-[color:var(--wp-bg)] p-10 text-[color:var(--wp-text)] md:p-16">
           <div className="pointer-events-none absolute inset-0" style={gridStyle} />
           <div className="pointer-events-none absolute -right-20 -top-20 h-80 w-80 rounded-full bg-[#ff6b3d]/30 blur-[100px]" />
 
           <div className="relative grid items-center gap-10 lg:grid-cols-[1.4fr_1fr]">
             <div>
               <Eyebrow>Let's build it</Eyebrow>
-              <h2 className="text-4xl font-extrabold leading-[1.05] md:text-6xl">
+              <h2 className="text-4xl font-extrabold leading-[1.05] text-[color:var(--wp-text)] md:text-6xl">
                 Ready For A WordPress Website <span className={O}>That Works?</span>
               </h2>
-              <p className="mt-5 max-w-xl text-white/65">Tell us about your project and get a free consultation and quote within 24 hours.</p>
+              <p className="mt-5 max-w-xl text-[color:var(--wp-soft)]">Tell us about your project and get a free consultation and quote within 24 hours.</p>
               <div className="mt-8 flex flex-wrap gap-3">
                 <a href="/contact" className="group relative inline-flex items-center overflow-hidden rounded-full border border-transparent bg-gradient-to-r from-[#ff6b3d] to-[#f15a38] px-7 py-3.5 text-sm font-semibold text-white transition-all duration-300 hover:-translate-y-0.5 hover:border-white">
                   <span className="absolute inset-0 translate-y-full bg-white transition-transform duration-300 ease-out group-hover:translate-y-0" />
                   <span className="relative z-10 transition-colors duration-300 group-hover:text-[#f15a38]">Get Free Quote →</span>
                 </a>
-                <a href="/projects" className="inline-flex items-center rounded-full border border-white/20 px-7 py-3.5 text-sm font-semibold transition-all duration-300 hover:-translate-y-0.5 hover:border-[#ff6b3d] hover:bg-white/5">View Our Work</a>
+                <a href="/projects" className="inline-flex items-center rounded-full border border-[color:var(--wp-line)] px-7 py-3.5 text-sm font-semibold text-[color:var(--wp-text)] transition-all duration-300 hover:-translate-y-0.5 hover:border-[#ff6b3d] hover:bg-[color:var(--wp-chip)]">View Our Work</a>
               </div>
             </div>
 
-            <div className="rounded-3xl border border-white/10 bg-white/[0.04] p-6 backdrop-blur">
-              <p className="mb-4 text-xs font-bold uppercase tracking-widest text-white/60">What you get</p>
+            <div className="rounded-3xl border border-[color:var(--wp-line)] bg-[color:var(--wp-chip)] p-6 backdrop-blur">
+              <p className="mb-4 text-xs font-bold uppercase tracking-widest text-[color:var(--wp-mute)]">What you get</p>
               <ul className="space-y-3">
                 {perks.map((x) => (
                   <li key={x} className="flex items-center gap-3 text-sm">

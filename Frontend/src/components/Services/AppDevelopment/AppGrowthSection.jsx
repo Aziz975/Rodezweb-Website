@@ -242,14 +242,13 @@
 // new
 
 
-
 import { useEffect, useRef, useState } from "react";
 
 const O = "text-[#ff6b3d]";
 const grad = "bg-gradient-to-r from-[#ff6b3d] to-[#f15a38]";
 
 const Eyebrow = ({ children, center }) => (
-  <p className={`mb-3 flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-white/70 ${center ? "justify-center" : ""}`}>
+  <p className={`mb-3 flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-[color:var(--ap-soft)] ${center ? "justify-center" : ""}`}>
     <i className="h-1.5 w-1.5 rounded-full bg-[#ff6b3d]" />{children}
   </p>
 );
@@ -259,7 +258,7 @@ const Title = ({ a, b, c }) => (
 );
 
 const Btn = ({ children, href = "/contact" }) => (
-  <a href={href} className={`inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition hover:-translate-y-0.5 hover:brightness-110 hover:shadow-lg hover:shadow-[#ff6b3d]/40 ${grad}`}>{children}</a>
+  <a href={href} className={`inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold text-white transition hover:-translate-y-0.5 hover:brightness-110 hover:shadow-lg hover:shadow-[#ff6b3d]/40 ${grad}`}>{children}</a>
 );
 
 const steps = [
@@ -270,14 +269,12 @@ const steps = [
   ["05", "Launch", "Publish on the stores, monitor and keep improving."],
 ];
 
-const stack = [["Re", "React Native", "text-sky-400"], ["No", "Node.js", "text-green-400"], ["Ex", "Express", "text-zinc-300"], ["My", "MySQL", "text-blue-400"], ["Fl", "Flutter", "text-cyan-400"], ["Fb", "Firebase", "text-yellow-400"], ["Aw", "AWS", "text-orange-400"], ["Do", "Docker", "text-blue-400"]];
+const stack = [["Re", "React Native", "text-sky-400"], ["No", "Node.js", "text-green-400"], ["Ex", "Express", "text-zinc-500"], ["My", "MySQL", "text-blue-400"], ["Fl", "Flutter", "text-cyan-400"], ["Fb", "Firebase", "text-yellow-400"], ["Aw", "AWS", "text-orange-400"], ["Do", "Docker", "text-blue-400"]];
 const checks = ["Smooth on Android and iOS", "Fast, offline-friendly and lightweight", "Secure login and data protection", "Push notifications and analytics ready"];
 
 const STEP_DELAY = 1100; // ms between each roadmap step
 
-/* ---------- REUSABLE SCROLL HOOK ----------
-   inView becomes true when the section is visible and false again
-   once it is fully out of view, so the animation replays every time. */
+/* ---------- REUSABLE SCROLL HOOK ---------- */
 function useInView(threshold = 0.25) {
   const ref = useRef(null);
   const [inView, setInView] = useState(false);
@@ -299,8 +296,7 @@ function useInView(threshold = 0.25) {
   return [ref, inView];
 }
 
-/* Wraps any element with a reveal animation.
-   from = where it comes from: "up" | "left" | "scale" */
+/* Wraps any element with a reveal animation. */
 function Reveal({ show, delay = 0, from = "up", className = "", children }) {
   const hidden = {
     up: "opacity-0 translate-y-8",
@@ -373,7 +369,7 @@ function Roadmap() {
   const progress = (Math.max(active, 0) / (steps.length - 1)) * 80;
 
   return (
-    <section ref={sectionRef} className="bg-[#222] px-6 py-24 text-center">
+    <section ref={sectionRef} className="bg-[color:var(--ap-bg2)] px-6 py-24 text-center">
       <Eyebrow center>Our process</Eyebrow>
       <h2 className="text-3xl font-extrabold md:text-5xl">The Roadmap Behind <span className={O}>Every App</span></h2>
 
@@ -394,14 +390,14 @@ function Roadmap() {
                   isActive
                     ? "scale-110 bg-[#ff6b3d] text-white shadow-[0_0_28px_rgba(255,107,61,0.65)]"
                     : isDone
-                    ? "bg-[#3a241c] text-[#ff6b3d]"
-                    : "bg-[#222] text-[#ff6b3d]"
+                    ? "bg-[#ffd9cc] text-[#ff6b3d] dark-done"
+                    : "bg-[color:var(--ap-bg2)] text-[#ff6b3d]"
                 }`}
               >
                 {n}
               </span>
-              <h3 className={`mt-4 font-bold transition-colors duration-500 ${isActive ? "text-[#ff6b3d]" : "text-white"}`}>{t}</h3>
-              <p className={`mt-1 text-xs transition-colors duration-500 ${isActive ? "text-white/80" : "text-white/50"}`}>{d}</p>
+              <h3 className={`mt-4 font-bold transition-colors duration-500 ${isActive ? "text-[#ff6b3d]" : "text-[color:var(--ap-text)]"}`}>{t}</h3>
+              <p className={`mt-1 text-xs transition-colors duration-500 ${isActive ? "text-[color:var(--ap-text)]" : "text-[color:var(--ap-mute)]"}`}>{d}</p>
             </div>
           );
         })}
@@ -416,7 +412,7 @@ function TechStack() {
 
   return (
     <section ref={ref} className="mx-auto grid max-w-7xl items-center gap-12 px-6 py-24 lg:grid-cols-2">
-      {/* LEFT: text slides in one by one */}
+      {/* LEFT */}
       <div>
         <Reveal show={show} from="left">
           <Eyebrow>Technology</Eyebrow>
@@ -427,10 +423,10 @@ function TechStack() {
           {checks.map((c, i) => (
             <li key={c}>
               <Reveal show={show} from="left" delay={250 + i * 140}>
-                <div className="flex items-center gap-3 text-sm text-white/80">
+                <div className="flex items-center gap-3 text-sm text-[color:var(--ap-soft)]">
                   <span
                     className={`flex h-5 w-5 items-center justify-center rounded-full text-[10px] transition-all duration-500 ${
-                      show ? "bg-[#ff6b3d] text-white" : "bg-white/10 text-[#ff6b3d]"
+                      show ? "bg-[#ff6b3d] text-white" : "bg-[color:var(--ap-chip)] text-[#ff6b3d]"
                     }`}
                     style={{ transitionDelay: show ? `${700 + i * 140}ms` : "0ms" }}
                   >
@@ -448,13 +444,13 @@ function TechStack() {
         </Reveal>
       </div>
 
-      {/* RIGHT: tiles pop in one after another */}
+      {/* RIGHT */}
       <div className="grid grid-cols-4 gap-3">
         {stack.map(([a, n, c], i) => (
           <Reveal key={n} show={show} from="scale" delay={200 + i * 100}>
-            <div className="group flex aspect-[4/3] cursor-pointer flex-col items-center justify-center rounded-xl border border-white/10 bg-[#242424] transition-all duration-300 hover:-translate-y-1.5 hover:border-[#ff6b3d] hover:shadow-[0_15px_30px_-12px_rgba(255,107,61,0.45)]">
-              <span className={`mb-2 flex h-8 w-8 items-center justify-center rounded-lg bg-white/5 text-xs font-bold transition-transform duration-300 group-hover:scale-110 ${c}`}>{a}</span>
-              <span className="text-[11px] text-white/80">{n}</span>
+            <div className="group flex aspect-[4/3] cursor-pointer flex-col items-center justify-center rounded-xl border border-[color:var(--ap-line)] bg-[color:var(--ap-card)] transition-all duration-300 hover:-translate-y-1.5 hover:border-[#ff6b3d] hover:shadow-[0_15px_30px_-12px_rgba(255,107,61,0.45)]">
+              <span className={`mb-2 flex h-8 w-8 items-center justify-center rounded-lg bg-[color:var(--ap-chip)] text-xs font-bold transition-transform duration-300 group-hover:scale-110 ${c}`}>{a}</span>
+              <span className="text-[11px] text-[color:var(--ap-soft)]">{n}</span>
             </div>
           </Reveal>
         ))}

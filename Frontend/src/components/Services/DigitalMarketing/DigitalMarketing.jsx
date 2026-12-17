@@ -446,14 +446,15 @@
 // }
 
 
-
 const grad = "bg-gradient-to-r from-[#ff6b3d] to-[#f15a38]";
 
 const Btn = ({ children, ghost, href = "/contact" }) => (
   <a
     href={href}
-    className={`group relative inline-flex items-center overflow-hidden rounded-full border px-7 py-3.5 text-sm font-semibold text-white transition-all duration-300 hover:-translate-y-0.5 ${
-      ghost ? "border-white/20 bg-white/5 hover:border-[#ff6b3d]" : `border-transparent ${grad} hover:border-black`
+    className={`group relative inline-flex items-center overflow-hidden rounded-full border px-7 py-3.5 text-sm font-semibold transition-all duration-300 hover:-translate-y-0.5 ${
+      ghost
+        ? "border-[color:var(--dm-line)] bg-[color:var(--dm-chip)] text-[color:var(--dm-text)] hover:border-[#ff6b3d] hover:text-white"
+        : `border-transparent text-white ${grad} hover:border-black`
     }`}
   >
     <span className={`absolute inset-0 translate-y-full transition-transform duration-300 ease-out group-hover:translate-y-0 ${ghost ? grad : "bg-black"}`} />
@@ -463,9 +464,9 @@ const Btn = ({ children, ghost, href = "/contact" }) => (
 
 const kpis = [
   ["+240%", "Organic Traffic", "text-[#ff6b3d]"],
-  ["3.2x", "Qualified Leads", "text-white"],
-  ["-38%", "Cost per Lead", "text-green-400"],
-  ["Top 3", "Keyword Rankings", "text-white"],
+  ["3.2x", "Qualified Leads", "text-[color:var(--dm-text)]"],
+  ["-38%", "Cost per Lead", "text-green-500"],
+  ["Top 3", "Keyword Rankings", "text-[color:var(--dm-text)]"],
 ];
 
 const chips = [
@@ -475,18 +476,9 @@ const chips = [
   { t: "Email", dot: "bg-green-500", pos: "-right-10 bottom-10", delay: "3s" },
 ];
 
-/* grid pattern (same look as the Careers hero) */
-const gridStyle = {
-  backgroundImage:
-    "linear-gradient(rgba(255,255,255,0.06) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.06) 1px, transparent 1px)",
-  backgroundSize: "70px 70px",
-  WebkitMaskImage: "radial-gradient(ellipse 85% 75% at 50% 30%, #000 30%, transparent 100%)",
-  maskImage: "radial-gradient(ellipse 85% 75% at 50% 30%, #000 30%, transparent 100%)",
-};
-
 export default function DigitalMarketing() {
   return (
-    <section className="relative overflow-hidden bg-[#1a1a1a] px-6 pb-24 pt-36 text-center">
+    <section className="relative overflow-hidden bg-[color:var(--dm-bg)] px-6 pb-24 pt-36 text-center">
       <style>{`
         @keyframes dmUp{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:translateY(0)}}
         @keyframes dmDraw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
@@ -498,10 +490,22 @@ export default function DigitalMarketing() {
         .dm-area{opacity:0;animation:dmFade 1.2s 1.6s ease-out forwards}
         .dm-float{animation:dmFloat 5s ease-in-out infinite}
         .dm-pulse{animation:dmPulse 2s 2.6s ease-out infinite}
+
+        /* grid pattern: safed lines dark mode mein, kali lines light mode mein */
+        .dm-grid{
+          --dm-grid-line: rgba(255,255,255,0.06);
+          background-image:
+            linear-gradient(var(--dm-grid-line) 1px, transparent 1px),
+            linear-gradient(90deg, var(--dm-grid-line) 1px, transparent 1px);
+          background-size: 70px 70px;
+          -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 30%, #000 30%, transparent 100%);
+          mask-image: radial-gradient(ellipse 85% 75% at 50% 30%, #000 30%, transparent 100%);
+        }
+        html.light .dm-grid{ --dm-grid-line: rgba(0,0,0,0.07); }
       `}</style>
 
       {/* GRID BACKGROUND */}
-      <div className="pointer-events-none absolute inset-0" style={gridStyle} />
+      <div className="dm-grid pointer-events-none absolute inset-0" />
       {/* orange glow at the top */}
       <div className="pointer-events-none absolute left-1/2 top-0 h-[520px] w-[900px] -translate-x-1/2 rounded-full bg-[#ff6b3d]/20 blur-[130px]" />
 
@@ -516,7 +520,7 @@ export default function DigitalMarketing() {
           <span className="bg-gradient-to-r from-[#ff6b3d] to-[#f15a38] bg-clip-text text-transparent">Get Customers.</span>
         </h1>
 
-        <p className="dm-up mx-auto mt-6 max-w-2xl text-lg text-white/70" style={{ animationDelay: ".2s" }}>
+        <p className="dm-up mx-auto mt-6 max-w-2xl text-lg text-[color:var(--dm-soft)]" style={{ animationDelay: ".2s" }}>
           We plan, run and optimise SEO, social media and paid campaigns that bring the right people to your business and turn them into paying customers.
         </p>
 
@@ -531,7 +535,7 @@ export default function DigitalMarketing() {
         {chips.map((c) => (
           <span
             key={c.t}
-            className={`dm-float absolute z-10 hidden items-center gap-2 rounded-full border border-white/15 bg-[#262626]/95 px-4 py-2 text-xs font-semibold shadow-2xl backdrop-blur lg:flex ${c.pos}`}
+            className={`dm-float absolute z-10 hidden items-center gap-2 rounded-full border border-[color:var(--dm-line)] bg-[color:var(--dm-card)] px-4 py-2 text-xs font-semibold text-[color:var(--dm-text)] shadow-2xl backdrop-blur lg:flex ${c.pos}`}
             style={{ animationDelay: c.delay }}
           >
             <i className={`h-2 w-2 rounded-full ${c.dot}`} />
@@ -539,18 +543,19 @@ export default function DigitalMarketing() {
           </span>
         ))}
 
-        <div className="grid gap-5 rounded-3xl border border-white/10 bg-gradient-to-br from-[#262626] to-[#1d1d1d] p-5 text-left shadow-[0_40px_80px_-30px_rgba(0,0,0,.8)] md:grid-cols-[1.6fr_1fr] md:p-7">
+        <div className="grid gap-5 rounded-3xl border border-[color:var(--dm-line)] bg-[color:var(--dm-card)] p-5 text-left shadow-[0_40px_80px_-30px_rgba(0,0,0,.35)] md:grid-cols-[1.6fr_1fr] md:p-7">
           {/* chart */}
-          <div className="rounded-2xl bg-[#1a1a1a] p-5">
+          <div className="rounded-2xl bg-[color:var(--dm-bg)] p-5">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-xs text-white/50">Website Performance</p>
-                <p className="text-xl font-extrabold">12,480 <span className="text-sm font-semibold text-green-400">▲ 24%</span></p>
+                <p className="text-xs text-[color:var(--dm-mute)]">Website Performance</p>
+                <p className="text-xl font-extrabold">12,480 <span className="text-sm font-semibold text-green-500">▲ 24%</span></p>
               </div>
-              <span className="rounded-full bg-white/5 px-3 py-1 text-[11px] text-white/60">Last 6 months</span>
+              <span className="rounded-full bg-[color:var(--dm-chip)] px-3 py-1 text-[11px] text-[color:var(--dm-soft)]">Last 6 months</span>
             </div>
 
-            <svg viewBox="0 0 520 220" className="mt-4 w-full">
+            {/* text color se SVG ki grid/dashed lines theme ke hisaab se badlengi */}
+            <svg viewBox="0 0 520 220" className="mt-4 w-full text-[color:var(--dm-text)]">
               <defs>
                 <linearGradient id="dmArea" x1="0" y1="0" x2="0" y2="1">
                   <stop offset="0" stopColor="#ff6b3d" stopOpacity=".45" />
@@ -558,15 +563,15 @@ export default function DigitalMarketing() {
                 </linearGradient>
               </defs>
               {[40, 90, 140, 190].map((y) => (
-                <line key={y} x1="0" x2="520" y1={y} y2={y} stroke="#fff" strokeOpacity=".07" />
+                <line key={y} x1="0" x2="520" y1={y} y2={y} stroke="currentColor" strokeOpacity=".08" />
               ))}
-              <path d="M10 195 C80 190 140 185 200 178 S320 165 400 160 S480 150 510 145" fill="none" stroke="#fff" strokeOpacity=".25" strokeWidth="2" strokeDasharray="5 6" />
+              <path d="M10 195 C80 190 140 185 200 178 S320 165 400 160 S480 150 510 145" fill="none" stroke="currentColor" strokeOpacity=".25" strokeWidth="2" strokeDasharray="5 6" />
               <path className="dm-area" d="M10 190 C60 180 90 170 130 150 S200 140 240 110 S320 90 360 60 S450 40 510 20 L510 210 L10 210 Z" fill="url(#dmArea)" />
               <path className="dm-draw" pathLength="1" d="M10 190 C60 180 90 170 130 150 S200 140 240 110 S320 90 360 60 S450 40 510 20" fill="none" stroke="#ff6b3d" strokeWidth="3.5" strokeLinecap="round" />
               <circle cx="510" cy="20" r="5" fill="#ff6b3d" />
               <circle className="dm-pulse" cx="510" cy="20" r="5" fill="#ff6b3d" />
             </svg>
-            <div className="mt-2 flex justify-between text-[11px] text-white/40">
+            <div className="mt-2 flex justify-between text-[11px] text-[color:var(--dm-mute)]">
               {["Jan", "Feb", "Mar", "Apr", "May", "Jun"].map((m) => <span key={m}>{m}</span>)}
             </div>
           </div>
@@ -574,9 +579,9 @@ export default function DigitalMarketing() {
           {/* KPI tiles */}
           <div className="grid grid-cols-2 gap-3 md:grid-cols-1 lg:grid-cols-2">
             {kpis.map(([n, l, c]) => (
-              <div key={l} className="flex flex-col justify-center rounded-2xl border border-white/10 bg-[#242424] p-5 transition-all duration-300 hover:-translate-y-1 hover:border-[#ff6b3d]">
+              <div key={l} className="flex flex-col justify-center rounded-2xl border border-[color:var(--dm-line)] bg-[color:var(--dm-bg)] p-5 transition-all duration-300 hover:-translate-y-1 hover:border-[#ff6b3d]">
                 <p className={`text-3xl font-extrabold ${c}`}>{n}</p>
-                <p className="mt-1 text-xs text-white/55">{l}</p>
+                <p className="mt-1 text-xs text-[color:var(--dm-mute)]">{l}</p>
               </div>
             ))}
           </div>

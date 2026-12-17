@@ -1265,7 +1265,7 @@ const O = "text-[#ff6b3d]";
 const grad = "bg-gradient-to-r from-[#ff6b3d] to-[#f15a38]";
 
 const Eyebrow = ({ children, center }) => (
-  <p className={`mb-3 flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-white/70 ${center ? "justify-center" : ""}`}>
+  <p className={`mb-3 flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-[color:var(--wp-mute)] ${center ? "justify-center" : ""}`}>
     <i className="h-1.5 w-1.5 rounded-full bg-[#ff6b3d]" />{children}
   </p>
 );
@@ -1322,7 +1322,7 @@ function Gauge({ value, label, run, delay = 0 }) {
         </svg>
         <span className="absolute inset-0 flex items-center justify-center text-2xl font-extrabold text-green-400"><Counter to={value} run={run} /></span>
       </div>
-      <p className="mt-3 text-xs text-white/60">{label}</p>
+      <p className="mt-3 text-xs text-[color:var(--wp-mute)]">{label}</p>
     </div>
   );
 }
@@ -1349,15 +1349,15 @@ export default function WordpressGrowthSection() {
 
   return (
     <>
-      <section ref={ref} className="bg-[#1f1f1f] px-6 py-24">
+      <section ref={ref} className="bg-[color:var(--wp-bg2)] px-6 py-24 text-[color:var(--wp-text)]">
         <div className="mx-auto grid max-w-7xl items-center gap-14 lg:grid-cols-2">
           {/* LEFT */}
           <div>
             <Eyebrow>Why it matters</Eyebrow>
-            <h2 className="text-3xl font-extrabold leading-tight md:text-5xl">
+            <h2 className="text-3xl font-extrabold leading-tight text-[color:var(--wp-text)] md:text-5xl">
               Fast. Secure. <span className={O}>Built To Rank.</span>
             </h2>
-            <p className="mt-5 max-w-lg text-white/65">
+            <p className="mt-5 max-w-lg text-[color:var(--wp-soft)]">
               A beautiful website only works if it's fast, safe and easy to find. That's why every WordPress site we build is tested against the same performance standards Google uses.
             </p>
             <div className="mt-8 space-y-4">
@@ -1369,23 +1369,23 @@ export default function WordpressGrowthSection() {
                 >
                   <span className={`mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-xs font-bold text-white ${grad}`}>✓</span>
                   <div>
-                    <p className="font-bold">{t}</p>
-                    <p className="text-sm text-white/55">{d}</p>
+                    <p className="font-bold text-[color:var(--wp-text)]">{t}</p>
+                    <p className="text-sm text-[color:var(--wp-soft)]">{d}</p>
                   </div>
                 </div>
               ))}
             </div>
-            <a href="/contact" className={`mt-9 inline-flex rounded-full px-7 py-3.5 text-sm font-semibold transition hover:-translate-y-0.5 hover:shadow-lg hover:shadow-[#ff6b3d]/40 ${grad}`}>
+            <a href="/contact" className={`mt-9 inline-flex rounded-full px-7 py-3.5 text-sm font-semibold text-white transition hover:-translate-y-0.5 hover:shadow-lg hover:shadow-[#ff6b3d]/40 ${grad}`}>
               Get a Free Speed Audit →
             </a>
           </div>
 
           {/* RIGHT: performance report */}
-          <div className="rounded-3xl border border-white/10 bg-gradient-to-br from-[#2a2a2a] to-[#1e1e1e] p-7 shadow-[0_30px_70px_-30px_rgba(0,0,0,.8)]">
+          <div className="rounded-3xl border border-[color:var(--wp-line)] bg-gradient-to-br from-[color:var(--wp-card)] to-[color:var(--wp-bg2)] p-7 text-[color:var(--wp-text)] shadow-[0_30px_70px_-30px_rgba(0,0,0,.8)]">
             <div className="mb-6 flex items-center justify-between">
               <div>
-                <p className="text-xs text-white/45">Site performance report</p>
-                <p className="font-bold">yourbrand.com</p>
+                <p className="text-xs text-[color:var(--wp-mute)]">Site performance report</p>
+                  <p className="font-bold text-[color:var(--wp-text)]">yourbrand.com</p>
               </div>
               <span className="rounded-full bg-green-500/15 px-3 py-1 text-[11px] font-semibold text-green-400">● Excellent</span>
             </div>
@@ -1397,15 +1397,15 @@ export default function WordpressGrowthSection() {
               <Gauge value={100} label="SEO" run={show} delay={450} />
             </div>
 
-            <div className="mt-8 space-y-4 rounded-2xl bg-[#1a1a1a] p-5">
-              <p className="text-xs font-semibold uppercase tracking-widest text-white/50">Page load time</p>
+            <div className="mt-8 space-y-4 rounded-2xl bg-[color:var(--wp-bg)] p-5">
+              <p className="text-xs font-semibold uppercase tracking-widest text-[color:var(--wp-mute)]">Page load time</p>
               <div>
-                <div className="mb-1.5 flex justify-between text-xs"><span className="text-white/60">Typical slow site</span><span className="font-bold text-red-400">6.4 s</span></div>
-                <div className="h-2.5 overflow-hidden rounded-full bg-white/10"><div className="h-full rounded-full bg-red-400 transition-all duration-[1500ms] ease-out" style={{ width: show ? "92%" : "0%", transitionDelay: "500ms" }} /></div>
+                <div className="mb-1.5 flex justify-between text-xs"><span className="text-[color:var(--wp-mute)]">Typical slow site</span><span className="font-bold text-red-400">6.4 s</span></div>
+                <div className="h-2.5 overflow-hidden rounded-full bg-[color:var(--wp-chip)]"><div className="h-full rounded-full bg-red-400 transition-all duration-[1500ms] ease-out" style={{ width: show ? "92%" : "0%", transitionDelay: "500ms" }} /></div>
               </div>
               <div>
-                <div className="mb-1.5 flex justify-between text-xs"><span className="text-white/60">Built by Rodez</span><span className="font-bold text-green-400">1.2 s</span></div>
-                <div className="h-2.5 overflow-hidden rounded-full bg-white/10"><div className="h-full rounded-full bg-green-500 transition-all duration-[1500ms] ease-out" style={{ width: show ? "18%" : "0%", transitionDelay: "700ms" }} /></div>
+                <div className="mb-1.5 flex justify-between text-xs"><span className="text-[color:var(--wp-mute)]">Built by Rodez</span><span className="font-bold text-green-400">1.2 s</span></div>
+                <div className="h-2.5 overflow-hidden rounded-full bg-[color:var(--wp-chip)]"><div className="h-full rounded-full bg-green-500 transition-all duration-[1500ms] ease-out" style={{ width: show ? "18%" : "0%", transitionDelay: "700ms" }} /></div>
               </div>
             </div>
           </div>
@@ -1422,11 +1422,11 @@ export default function WordpressGrowthSection() {
           {tools.map(([a, n, g], i) => (
             <div
               key={n}
-              className={`group flex flex-col items-center rounded-2xl border border-white/10 bg-[#242424] p-6 transition-all duration-500 hover:-translate-y-1.5 hover:border-[#ff6b3d] hover:shadow-[0_15px_30px_-12px_rgba(255,107,61,0.45)] ${show2 ? "translate-y-0 scale-100 opacity-100" : "translate-y-6 scale-90 opacity-0"}`}
+              className={`group flex flex-col items-center rounded-2xl border border-[color:var(--wp-line)] bg-[color:var(--wp-card)] p-6 text-[color:var(--wp-text)] transition-all duration-500 hover:-translate-y-1.5 hover:border-[#ff6b3d] hover:shadow-[0_15px_30px_-12px_rgba(255,107,61,0.45)] ${show2 ? "translate-y-0 scale-100 opacity-100" : "translate-y-6 scale-90 opacity-0"}`}
               style={{ transitionDelay: show2 ? `${i * 90}ms` : "0ms" }}
             >
               <span className={`mb-3 flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br text-sm font-extrabold text-white shadow-lg transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-6 ${g}`}>{a}</span>
-              <span className="text-sm font-semibold text-white/85">{n}</span>
+              <span className="text-sm font-semibold text-[color:var(--wp-text)]">{n}</span>
             </div>
           ))}
         </div>
