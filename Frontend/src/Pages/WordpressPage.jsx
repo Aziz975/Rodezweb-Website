@@ -7,7 +7,7 @@ import TrustedBySection from '../components/Services/WordpressDevelopment/Truste
 
 const WordpressPage = () => {
   return (
-    <main className="bg-[#1c1c1c] font-sans overflow-x-hidden">
+    <main data-nav-offset className="-mt-[var(--nav-h)] bg-[#1c1c1c] font-sans overflow-x-hidden">
       <Hero />
       <WordpressBusinessImpact />
       <WordpressGrowthSection />

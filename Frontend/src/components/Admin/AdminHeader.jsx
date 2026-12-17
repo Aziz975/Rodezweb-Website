@@ -1,9 +1,10 @@
 import { NavLink, useNavigate } from "react-router-dom";
-import { LogOut, BookOpen, Briefcase } from "lucide-react";
+import { LogOut, BookOpen, Briefcase, House } from "lucide-react";
 import { authApi } from "../../lib/api";
 
 // Shared header for every admin page: title, section tabs and logout.
 const tabs = [
+  { to: "/admin/home", label: "Home Page", icon: House },
   { to: "/admin/dashboard", label: "Blogs", icon: BookOpen },
   { to: "/admin/careers", label: "Careers", icon: Briefcase },
 ];

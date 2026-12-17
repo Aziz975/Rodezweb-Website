@@ -67,7 +67,7 @@ import AppProcessFaqSection from '../components/Services/AppDevelopment/AppProce
 
 const AppDevelopment = () => {
   return (
-    <main className="overflow-x-hidden bg-[#1a1a1a] font-sans text-white">
+    <main data-nav-offset className="-mt-[var(--nav-h)] overflow-x-hidden bg-[#1a1a1a] font-sans text-white">
       <Hero />
       <TrustedBySection />
       <AppBusinessImpact />

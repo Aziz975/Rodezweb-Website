@@ -42,14 +42,15 @@ import TestimonialsSection from "../Home/TestimonialsSection";
 /* ------------------------------------------------------------------ */
 /* Data                                                                */
 /* ------------------------------------------------------------------ */
+const ICON_COLOR = "bg-[#f15a2b]"; // same colour for every icon
 
 const heroStats = [
-  { value: "150+", label: "Websites Launched" },
+  { value: "220+", label: "Websites Launched" },
   { value: "98%", label: "Client Satisfaction" },
   { value: "3x", label: "Avg. Faster Load" },
 ];
 
-const clientLogos = ["Circulogy", "AMCOL", "Konsole", "Pinnacle", "Driftwork"];
+
 
 const services = [
   {
@@ -388,27 +389,12 @@ function Hero() {
   const reduce = useReducedMotion();
 
   return (
-    <section className="relative overflow-hidden bg-[radial-gradient(900px_500px_at_80%_40%,rgba(240,90,45,.22),transparent_70%),radial-gradient(600px_400px_at_10%_0%,rgba(139,92,246,.16),transparent_70%)] pb-20 pt-14 sm:pb-24 sm:pt-20 lg:pb-28 lg:pt-24">
+    <section className="relative overflow-hidden bg-[radial-gradient(900px_500px_at_80%_40%,rgba(240,90,45,.22),transparent_70%),radial-gradient(600px_400px_at_10%_0%,rgba(139,92,246,.16),transparent_70%)] pb-20 pt-[132px] sm:pb-24 sm:pt-[160px] lg:pb-28 lg:pt-[188px]">
       <div
         className={`${containerClass} grid items-center gap-14 lg:grid-cols-[1.05fr_1fr] lg:gap-10`}
       >
         <div>
-          <motion.p
-            initial={{ opacity: 0, x: reduce ? 0 : -20 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: reduce ? 0 : 0.6 }}
-            className="mb-6 text-sm text-[color:var(--wd-soft)]"
-          >
-            <Link to="/" className="hover:text-[#f05a2d]">
-              Home
-            </Link>{" "}
-            /{" "}
-            <Link to="/services" className="hover:text-[#f05a2d]">
-              Services
-            </Link>{" "}
-            / <span className="text-[#f05a2d]">Web Development</span>
-          </motion.p>
-
+          
           <motion.h1
             initial="hidden"
             animate="visible"
@@ -419,7 +405,7 @@ function Hero() {
             className="text-[40px] font-extrabold leading-[1.05] tracking-[-0.03em] sm:text-[56px] lg:text-[68px]"
           >
             <Letters text="Websites That " />
-            <span className="bg-gradient-to-r from-[#ff7a4d] to-[#8b5cf6] bg-clip-text text-transparent">
+            <span className="bg-gradient-to-r from-[#f05a2d] to-[#8b5cf6] bg-clip-text text-transparent">
               <Letters text="Convert" />
             </span>{" "}
             <Letters text="Visitors Into Customers" />
@@ -510,10 +496,10 @@ function Hero() {
               // add each logo path in the empty quotes
               ["Rudra Centre", "/images/Nidal_Logo_TM.avif"],
               ["Zero Label", "/images/ZERO_LABEL_LOGO.avif"],
-              ["Jain Ji", "/images/logo-dark.svg"],
+              ["Jain Ji", "/images/logo_dark.svg"],
               ["La Diamantés", "/images/Ld_New_Logo.avif"],
               ["Rudra Ratan", "/images/rudra-ratan.jpg"],
-              ["Circulogy", "/images/Nidal_Logo_TM.avif"],
+              ["Konsole", "/images/konsole.png"],
               ["KORRAJ", "/images/KOORRAJ.avif"],
             ])
             .map(([name, src], i) => (
@@ -580,18 +566,34 @@ function Services() {
                   ease: EASE,
                 }}
                 whileHover={reduce ? undefined : { y: -8 }}
-                className={`wd-card group relative overflow-hidden rounded-[22px] border border-[color:var(--wd-line)] p-8 ${
+                onMouseMove={(e) => {
+                  const box = e.currentTarget.getBoundingClientRect();
+                  e.currentTarget.style.setProperty("--x", `${e.clientX - box.left}px`);
+                  e.currentTarget.style.setProperty("--y", `${e.clientY - box.top}px`);
+                }}
+                className={`wd-card group relative overflow-hidden rounded-[22px] border border-[color:var(--wd-line)] p-8 transition-[border-color,box-shadow] duration-300 hover:border-[#f15a2b]/70 hover:shadow-[0_20px_50px_-20px_rgba(241,90,43,0.55)] ${
                   s.highlight
                     ? "bg-gradient-to-br from-[#3a2118] to-[color:var(--wd-card)]"
                     : "bg-[color:var(--wd-card)]"
                 }`}
               >
-                <span className="absolute right-7 top-5 text-[54px] font-extrabold leading-none text-[color:var(--wd-text)]/5">
+                {/* glow that follows the cursor */}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 bg-[radial-gradient(280px_circle_at_var(--x,50%)_var(--y,50%),rgba(241,90,43,0.18),transparent_70%)] opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+                />
+                {/* line that draws along the bottom */}
+                <div
+                  aria-hidden="true"
+                  className="absolute bottom-0 left-0 h-1 w-full origin-left scale-x-0 bg-[#f15a2b] transition-transform duration-500 group-hover:scale-x-100 motion-reduce:transition-none"
+                />
+
+                <span className="absolute right-7 top-5 text-[54px] font-extrabold leading-none text-[color:var(--wd-text)]/5 transition duration-300 group-hover:-translate-x-1 group-hover:text-[#f15a2b]/25">
                   {String(i + 1).padStart(2, "0")}
                 </span>
 
                 <div
-                  className={`mb-6 flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br ${s.gradient} text-white transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-6`}
+                  className={`mb-6 flex h-14 w-14 items-center justify-center rounded-2xl ${ICON_COLOR} text-white transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-6`}
                 >
                   <Icon className="h-6 w-6" />
                 </div>
@@ -606,9 +608,7 @@ function Services() {
 
                 <p
                   className={`text-[15px] leading-relaxed ${
-                    s.highlight
-                      ? "text-white/70"
-                      : "text-[color:var(--wd-soft)]"
+                    s.highlight ? "text-white/70" : "text-[color:var(--wd-soft)]"
                   }`}
                 >
                   {s.text}
@@ -618,7 +618,7 @@ function Services() {
                   {s.tags.map((t) => (
                     <span
                       key={t}
-                      className={`rounded-full border px-3 py-1.5 text-[12px] ${
+                      className={`rounded-full border px-3 py-1.5 text-[12px] transition-colors duration-300 group-hover:border-[#f15a2b]/50 ${
                         s.highlight
                           ? "border-white/15 text-white/70"
                           : "border-[color:var(--wd-line)] text-[color:var(--wd-soft)]"
@@ -790,9 +790,10 @@ function TechStack() {
                   ease: EASE,
                 }}
                 whileHover={reduce ? undefined : { y: -6 }}
-                className="wd-card rounded-[18px] border border-[color:var(--wd-line)] bg-[color:var(--wd-card)] px-3 py-6 text-center text-sm font-semibold"
+                style={{ "--tech": t.color }}
+                className="wd-card wd-tech rounded-[18px] border border-[color:var(--wd-line)] bg-[color:var(--wd-card)] px-3 py-6 text-center text-sm font-semibold"
               >
-                <span className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-[14px] bg-black/30">
+                <span className="wd-tech-icon relative mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-[14px] bg-black/30">
                   <Icon className="h-6 w-6" style={{ color: t.color }} />
                 </span>
                 {t.name}
@@ -833,8 +834,32 @@ function ProjectVisual({ kind }) {
   );
 }
 
+// Add useState to your React import: import { useState } from "react";
+// All your other imports and definitions stay as they are.
+
+// Extra projects shown after clicking "View All Projects".
+// Add your screenshot path to `image`, and check the links.
+const moreProjects = [
+  {
+    title: "Konsole Group",
+    meta: "Corporate Website",
+    link: "https://konsolegroup.com",
+    image: "",
+    bg: "from-[#1f2a44] to-[#0f1524]",
+  },
+  {
+    title: "Rodez Flow",
+    meta: "Web Application",
+    link: "#", // replace with the Rodez Flow URL or route
+    image: "",
+    bg: "from-[#3a2118] to-[#1c120e]",
+  },
+];
+
 function Projects() {
   const reduce = useReducedMotion();
+  const [showAll, setShowAll] = useState(false);
+  const visible = showAll ? [...projects, ...moreProjects] : projects;
 
   return (
     <section id="our-work" className="pb-20 pt-4 sm:pb-24 lg:pb-28">
@@ -849,16 +874,21 @@ function Projects() {
             />
           </div>
 
-          <Link
-            to="/projects"
+          <button
+            type="button"
+            onClick={() => setShowAll((v) => !v)}
+            aria-expanded={showAll}
             className="wd-btn inline-flex w-fit items-center gap-2.5 rounded-full border border-[color:var(--wd-text)]/25 px-7 py-3.5 text-[15px] font-bold hover:border-[#f05a2d] hover:text-[#f05a2d]"
           >
-            View All Projects <FiArrowRight />
-          </Link>
+            {showAll ? "Show Less" : "View All Projects"}
+            <FiArrowRight
+              className={`transition-transform duration-300 ${showAll ? "-rotate-90" : ""}`}
+            />
+          </button>
         </div>
 
         <div className="grid gap-6 lg:grid-cols-[1.3fr_1fr]">
-          {projects.map((p, i) => (
+          {visible.map((p, i) => (
             <motion.div
               key={p.title}
               initial={{ opacity: 0, y: reduce ? 0 : 50 }}
@@ -866,7 +896,7 @@ function Projects() {
               viewport={{ once: true, margin: "-60px" }}
               transition={{
                 duration: reduce ? 0 : 0.7,
-                delay: reduce ? 0 : i * 0.15,
+                delay: reduce ? 0 : (i % 2) * 0.15,
                 ease: EASE,
               }}
             >
@@ -884,8 +914,12 @@ function Projects() {
                       loading="lazy"
                       className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
                     />
-                  ) : (
+                  ) : p.kind ? (
                     <ProjectVisual kind={p.kind} />
+                  ) : (
+                    <span className="absolute inset-0 flex items-center justify-center text-3xl font-extrabold text-white/80">
+                      {p.title}
+                    </span>
                   )}
                 </div>
 
@@ -909,6 +943,9 @@ function Projects() {
     </section>
   );
 }
+
+
+
 
 /* ------------------------------------------------------------------ */
 /* FAQ                                                                 */
@@ -1055,7 +1092,7 @@ function CtaBanner() {
 */
 export default function WebDevelopmentt() {
   return (
-    <main className="wd-root w-full overflow-x-clip bg-[color:var(--wd-bg)] font-['Manrope',sans-serif] text-[color:var(--wd-text)]">
+    <main data-nav-offset className="wd-root -mt-[var(--nav-h)] w-full overflow-x-clip bg-[color:var(--wd-bg)] font-['Manrope',sans-serif] text-[color:var(--wd-text)]">
       <style>{`
         .wd-root {
           --wd-bg: #1c1c1c;
@@ -1085,6 +1122,53 @@ export default function WebDevelopmentt() {
           box-shadow: 0 18px 40px rgba(0,0,0,.18);
         }
 
+        /* Tech stack tiles: on hover the icon box lights up in the
+           technology's own colour (--tech) and sends out one ring */
+        .wd-tech-icon {
+          transition: transform .45s cubic-bezier(.34,1.56,.64,1), background-color .3s ease, box-shadow .35s ease;
+        }
+
+        .wd-tech-icon svg {
+          transition: transform .45s cubic-bezier(.34,1.56,.64,1);
+        }
+
+        .wd-tech-icon::after {
+          content: "";
+          position: absolute;
+          inset: 0;
+          border-radius: inherit;
+          border: 2px solid var(--tech);
+          opacity: 0;
+          pointer-events: none;
+        }
+
+        @media (hover: hover) {
+          .wd-tech:hover {
+            border-color: color-mix(in srgb, var(--tech) 55%, transparent);
+          }
+
+          .wd-tech:hover .wd-tech-icon {
+            transform: scale(1.14) rotate(-6deg);
+            background-color: #141414;
+            box-shadow:
+              inset 0 0 0 1px color-mix(in srgb, var(--tech) 60%, transparent),
+              0 10px 28px -4px color-mix(in srgb, var(--tech) 55%, transparent);
+          }
+
+          .wd-tech:hover .wd-tech-icon svg {
+            transform: scale(1.12) rotate(6deg);
+          }
+
+          .wd-tech:hover .wd-tech-icon::after {
+            animation: wdTechRing .8s ease-out;
+          }
+        }
+
+        @keyframes wdTechRing {
+          from { opacity: .8; transform: scale(1); }
+          to { opacity: 0; transform: scale(1.7); }
+        }
+
         .wd-btn {
           transition: transform .25s ease, box-shadow .25s ease, color .25s ease, border-color .25s ease;
         }
@@ -1105,8 +1189,14 @@ export default function WebDevelopmentt() {
             transition: none !important;
           }
 
-          .wd-btn:hover {
+          .wd-btn:hover,
+          .wd-tech:hover .wd-tech-icon,
+          .wd-tech:hover .wd-tech-icon svg {
             transform: none !important;
+          }
+
+          .wd-tech:hover .wd-tech-icon::after {
+            animation: none !important;
           }
         }
       `}</style>

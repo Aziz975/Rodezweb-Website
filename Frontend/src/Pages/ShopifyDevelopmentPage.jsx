@@ -1,20 +1,20 @@
-import React from 'react'
-import Hero from '../components/Services/ShopifyDevelopment/Hero'
-import ShopifyBusinessImpact from '../components/Services/ShopifyDevelopment/ShopifyBusinessImpact'
-import ShopifyGrowthSection from '../components/Services/ShopifyDevelopment/ShopifyGrowthSection'
-import ShopifyProcessFaqSection from '../components/Services/ShopifyDevelopment/ShopifyProcessFaqSection'
-import TrustedBySection from '../components/Services/ShopifyDevelopment/TrustedBySection'
+import ShopifyCTA from "../components/Services/ShopifyDevelopment/ShopifyCTA";
+import ShopifyHero from "../components/Services/ShopifyDevelopment/ShopifyHero";
+import ShopifyProcess from "../components/Services/ShopifyDevelopment/ShopifyProcess";
+import ShopifySolutions from "../components/Services/ShopifyDevelopment/ShopifySolutions";
+import ShopifyStats from "../components/Services/ShopifyDevelopment/ShopifyStats";
+
 
 const ShopifyDevelopment = () => {
   return (
-    <main className="bg-[#1c1c1c] font-sans overflow-x-hidden">
-      <Hero />
-      <ShopifyBusinessImpact />
-      <ShopifyGrowthSection />
-      <ShopifyProcessFaqSection />
-      <TrustedBySection />
-    </main>
-  )
+      <main data-nav-offset className="-mt-[var(--nav-h)] bg-[#141414] light:bg-white font-['Manrope',sans-serif] text-white light:text-[#1c1c1c]">
+        <ShopifyHero />
+        <ShopifyStats />
+        <ShopifySolutions />
+        <ShopifyProcess />
+        <ShopifyCTA />
+      </main>
+    );
 }
 
 export default ShopifyDevelopment

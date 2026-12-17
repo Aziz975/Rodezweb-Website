@@ -113,7 +113,7 @@ const Navbar = () => {
     <header className="relative z-50 w-full px-3 pt-3 font-['Plus_Jakarta_Sans',sans-serif] sm:px-5 sm:pt-4">
       {/* Floating pill bar. "theme-fixed" keeps it dark in both themes */}
       <div className="theme-fixed relative mx-auto w-full max-w-[1400px]">
-        <nav className="flex h-[64px] items-center justify-between gap-4 rounded-full bg-[#0d0d0b] pl-5 pr-2 ring-1 ring-white/10 shadow-[0_10px_30px_rgba(0,0,0,0.25)] sm:pl-7 lg:h-[76px] lg:pl-9">
+        <nav className="flex h-[64px] items-center justify-between gap-4 rounded-full bg-[#0d0b0d] pl-5 pr-2 ring-1 ring-white/10 shadow-[0_10px_30px_rgba(0,0,0,0.25)] sm:pl-7 lg:h-[76px] lg:pl-9">
 
           {/* Logo */}
           <Link to="/" className="flex shrink-0 items-center" onClick={closeAll}>

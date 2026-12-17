@@ -12,6 +12,7 @@ require __DIR__ . '/lib/xlsx.php';
 require __DIR__ . '/routes/auth.php';
 require __DIR__ . '/routes/blogs.php';
 require __DIR__ . '/routes/hero.php';
+require __DIR__ . '/routes/home_content.php';
 require __DIR__ . '/routes/careers.php';
 require __DIR__ . '/routes/install.php';
 
@@ -52,6 +53,11 @@ $routes = [
     ['GET',    '#^/hero$#',                                    'hero_get'],
     ['PUT',    '#^/hero$#',                                    'hero_update'],
     ['POST',   '#^/hero$#',                                    'hero_update'],         // multipart with image
+
+    ['GET',    '#^/home-content$#',                            'home_content_get'],
+    ['PUT',    '#^/home-content/hero$#',                       'home_hero_update'],
+    ['POST',   '#^/home-content/video$#',                      'home_video_upload'],
+    ['DELETE', '#^/home-content/video$#',                      'home_video_reset'],
 
     ['GET',    '#^/careers$#',                                 'careers_list_open'],
     ['GET',    '#^/careers/([^/]+)$#',                         'careers_get_open'],

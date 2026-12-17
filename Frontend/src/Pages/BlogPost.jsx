@@ -93,6 +93,7 @@ const ARTICLE_STYLES = [
   "[&_code]:rounded [&_code]:bg-[#2a2a2a] [&_code]:px-1.5 [&_code]:py-0.5 [&_code]:text-[0.95em] light:[&_code]:bg-[#eeeeee]",
   "[&_pre_code]:bg-transparent [&_pre_code]:p-0",
   "[&_table]:my-8 [&_table]:block [&_table]:w-full [&_table]:overflow-x-auto",
+  "[&_table]:border-collapse [&_th]:border [&_td]:border [&_th]:border-[#3a3a3a] [&_td]:border-[#3a3a3a] light:[&_th]:border-[#dddddd] light:[&_td]:border-[#dddddd] [&_th]:px-4 [&_td]:px-4 [&_th]:py-3 [&_td]:py-3 [&_th]:text-left",
   "[&_iframe]:my-8 [&_iframe]:aspect-video [&_iframe]:w-full [&_iframe]:rounded-2xl",
   "[&_hr]:my-12 [&_hr]:border-[#333] light:[&_hr]:border-[#dddddd]",
 ].join(" ");
