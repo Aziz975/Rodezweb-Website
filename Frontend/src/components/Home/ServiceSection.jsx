@@ -96,7 +96,7 @@ function Detail({ service, reduceMotion }) {
               duration: reduceMotion ? 0 : 0.35,
               delay: reduceMotion ? 0 : index * 0.07,
             }}
-            className="rounded-full bg-white px-5 py-2.5 text-[13px] font-medium text-black [html.light_&]:bg-black [html.light_&]:text-white sm:px-6 sm:py-3 sm:text-[15px]"
+            className="rounded-full bg-white px-5 py-2.5 text-[13px] font-medium text-black [html.light_&]:bg-[#e8552d]/10 [html.light_&]:text-white sm:px-6 sm:py-3 sm:text-[15px]"
           >
             {tag}
           </motion.span>

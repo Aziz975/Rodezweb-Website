@@ -16,8 +16,8 @@
    transparent top border of the same size: the page's own background
    (colour or image) fills that strip, while its content still starts
    below the navbar. Pages that handle this themselves are marked
-   with data-nav-offset (Home hero, Careers, and the App, Web, Digital
-   Marketing, WordPress and Shopify service pages).
+   with data-nav-offset (Home hero, Careers, About, Services and every
+   service page).
    ============================================================ */
 :root { --nav-h: 76px; }
 @media (min-width: 640px)  { :root { --nav-h: 80px; } }
@@ -45,6 +45,36 @@
 .site-main [data-nav-hero] {
   box-sizing: content-box;
   padding-top: var(--nav-h);
+}
+
+/* ============================================================
+   First section of the service pages and About (components/HeroTheme.jsx)
+   ============================================================ */
+.rw-hero-grid {
+  --line: rgba(255, 255, 255, 0.06);
+  background-image:
+    linear-gradient(var(--line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 70px 70px;
+  -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 30%, #000 30%, transparent 100%);
+  mask-image: radial-gradient(ellipse 85% 75% at 50% 30%, #000 30%, transparent 100%);
+}
+html.light .rw-hero-grid { --line: rgba(28, 28, 28, 0.08); }
+
+.rw-grad-text {
+  background: linear-gradient(to right, #ff6b3d, #f15a38);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@keyframes rwUp {
+  from { opacity: 0; transform: translateY(26px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.rw-up { animation: rwUp 0.8s ease-out both; }
+@media (prefers-reduced-motion: reduce) {
+  .rw-up { animation: none; }
 }
 
 /* ============================================================

@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { HeroBackground, HeroBadge, HeroButton } from "../HeroTheme";
 import { Link } from "react-router-dom";
 import {
   motion,
@@ -389,12 +390,14 @@ function Hero() {
   const reduce = useReducedMotion();
 
   return (
-    <section className="relative overflow-hidden bg-[radial-gradient(900px_500px_at_80%_40%,rgba(240,90,45,.22),transparent_70%),radial-gradient(600px_400px_at_10%_0%,rgba(139,92,246,.16),transparent_70%)] pb-20 pt-[132px] sm:pb-24 sm:pt-[160px] lg:pb-28 lg:pt-[188px]">
+    <section className="relative overflow-hidden pb-20 pt-[132px] sm:pb-24 sm:pt-[160px] lg:pb-28 lg:pt-[188px]">
+      <HeroBackground />
+
       <div
-        className={`${containerClass} grid items-center gap-14 lg:grid-cols-[1.05fr_1fr] lg:gap-10`}
+        className={`${containerClass} relative grid items-center gap-14 lg:grid-cols-[1.05fr_1fr] lg:gap-10`}
       >
         <div>
-          
+          <HeroBadge>Web Development</HeroBadge>
           <motion.h1
             initial="hidden"
             animate="visible"
@@ -402,10 +405,10 @@ function Hero() {
               hidden: {},
               visible: { transition: { staggerChildren: reduce ? 0 : 0.022 } },
             }}
-            className="text-[40px] font-extrabold leading-[1.05] tracking-[-0.03em] sm:text-[56px] lg:text-[68px]"
+            className="mt-6 text-[40px] font-extrabold leading-[1.05] tracking-[-0.03em] sm:text-[56px] lg:text-[68px]"
           >
             <Letters text="Websites That " />
-            <span className="bg-gradient-to-r from-[#f05a2d] to-[#8b5cf6] bg-clip-text text-transparent">
+            <span className="rw-grad-text">
               <Letters text="Convert" />
             </span>{" "}
             <Letters text="Visitors Into Customers" />
@@ -428,19 +431,12 @@ function Hero() {
             transition={{ duration: reduce ? 0 : 0.7, delay: reduce ? 0 : 0.65 }}
             className="mt-9 flex flex-wrap gap-4"
           >
-            <Link
-              to="/contact"
-              className="wd-btn inline-flex items-center gap-2.5 rounded-full bg-gradient-to-br from-[#ff7a4d] to-[#f05a2d] px-7 py-3.5 text-[15px] font-bold text-white shadow-[0_10px_30px_rgba(240,90,45,.35)]"
-            >
+            <HeroButton to="/contact">
               Start Your Project <FiArrowRight />
-            </Link>
-
-            <a
-              href="#our-work"
-              className="wd-btn inline-flex items-center gap-2.5 rounded-full border border-[color:var(--wd-text)]/25 px-7 py-3.5 text-[15px] font-bold text-[color:var(--wd-text)] hover:border-[#f05a2d] hover:text-[#f05a2d]"
-            >
+            </HeroButton>
+            <HeroButton ghost to="#our-work">
               <FiPlay /> View Our Work
-            </a>
+            </HeroButton>
           </motion.div>
 
           <motion.div
@@ -496,10 +492,10 @@ function Hero() {
               // add each logo path in the empty quotes
               ["Rudra Centre", "/images/Nidal_Logo_TM.avif"],
               ["Zero Label", "/images/ZERO_LABEL_LOGO.avif"],
-              ["Jain Ji", "/images/logo_dark.svg"],
+              ["Jain Ji", "/images/shrijain.png"],
               ["La Diamantés", "/images/Ld_New_Logo.avif"],
               ["Rudra Ratan", "/images/rudra-ratan.jpg"],
-              ["Konsole", "/images/konsole.png"],
+              ["Konsole", "/images/Konsole.png"],
               ["KORRAJ", "/images/KOORRAJ.avif"],
             ])
             .map(([name, src], i) => (

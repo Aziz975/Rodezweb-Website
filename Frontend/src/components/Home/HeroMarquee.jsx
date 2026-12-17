@@ -3,7 +3,8 @@ import { useHomeContent } from "../../lib/homeContent";
 
 /*
   Home hero: full-screen, centered headline with a pill badge,
-  a highlighted line, an underlined phrase and two buttons.
+  a gradient line, an underlined phrase and two buttons. Same look as the
+  Digital Marketing page hero: grid lines and an orange glow.
 
   It fills the whole first screen, including the area behind the navbar:
   the negative top margin pulls it up under the navbar, and the same
@@ -17,6 +18,26 @@ import { useHomeContent } from "../../lib/homeContent";
   Colours come from the CSS variables below, so bright mode works too.
 */
 
+const grad = "bg-gradient-to-r from-[#ff6b3d] to-[#f15a38]";
+
+// Pill button with a colour that slides up on hover (same as the Digital Marketing page)
+const HeroButton = ({ to, ghost, children }) => (
+  <Link
+    to={to}
+    className={`group relative inline-flex h-[54px] min-w-[220px] items-center justify-center overflow-hidden rounded-full border px-8 text-[16px] font-semibold transition-all duration-300 hover:-translate-y-0.5 sm:h-[60px] sm:text-[17px] ${
+      ghost
+        ? "border-[color:var(--hero-line)] bg-[color:var(--hero-chip)] text-[color:var(--hero-text)] hover:border-[#ff6b3d] hover:text-white"
+        : `border-transparent text-white ${grad} hover:border-black`
+    }`}
+  >
+    <span
+      aria-hidden="true"
+      className={`absolute inset-0 translate-y-full transition-transform duration-300 ease-out group-hover:translate-y-0 ${ghost ? grad : "bg-black"}`}
+    />
+    <span className="relative z-10">{children}</span>
+  </Link>
+);
+
 export default function HeroMarquee() {
   const { hero, ready } = useHomeContent();
 
@@ -24,64 +45,71 @@ export default function HeroMarquee() {
     <section data-nav-offset className="hero-root relative -mt-[76px] flex min-h-svh w-full items-center justify-center overflow-hidden bg-[color:var(--hero-bg)] px-5 pb-16 pt-[116px] text-[color:var(--hero-text)] sm:-mt-[80px] sm:pt-[120px] lg:-mt-[92px] lg:pt-[132px]">
       <style>{`
         .hero-root {
-          --hero-bg: #121212;
+          --hero-bg: #1a1a1a;
           --hero-text: #ffffff;
-          --hero-muted: #b5b5b5;
-          --hero-glow: rgba(232, 85, 45, 0.32);
-          --hero-badge-bg: rgba(232, 85, 45, 0.16);
-          --hero-badge-text: #ffb59f;
-          --hero-mark-bg: rgba(232, 85, 45, 0.22);
-          --hero-ghost-bg: transparent;
-          --hero-ghost-border: rgba(255, 255, 255, 0.25);
-          --hero-solid-bg: #ffffff;
-          --hero-solid-text: #0d0d0b;
+          --hero-muted: rgba(255, 255, 255, 0.65);
+          --hero-line: rgba(255, 255, 255, 0.1);
+          --hero-chip: rgba(255, 255, 255, 0.1);
+          --hero-grid: rgba(255, 255, 255, 0.06);
+          transition: background-color 0.3s ease, color 0.3s ease;
         }
         html.light .hero-root {
-          --hero-bg: #fff8f5;
-          --hero-text: #0d0d0b;
-          --hero-muted: #555555;
-          --hero-glow: rgba(232, 85, 45, 0.22);
-          --hero-badge-bg: rgba(232, 85, 45, 0.14);
-          --hero-badge-text: #b83a14;
-          --hero-mark-bg: rgba(232, 85, 45, 0.18);
-          --hero-ghost-bg: #ffffff;
-          --hero-ghost-border: rgba(13, 13, 11, 0.12);
-          --hero-solid-bg: #0d0d0b;
-          --hero-solid-text: #ffffff;
+          --hero-bg: #ffffff;
+          --hero-text: #1c1c1c;
+          --hero-muted: rgba(28, 28, 28, 0.7);
+          --hero-line: rgba(0, 0, 0, 0.1);
+          --hero-chip: rgba(0, 0, 0, 0.08);
+          --hero-grid: rgba(0, 0, 0, 0.07);
+        }
+        .hero-grid {
+          background-image:
+            linear-gradient(var(--hero-grid) 1px, transparent 1px),
+            linear-gradient(90deg, var(--hero-grid) 1px, transparent 1px);
+          background-size: 70px 70px;
+          -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 30%, #000 30%, transparent 100%);
+          mask-image: radial-gradient(ellipse 85% 75% at 50% 30%, #000 30%, transparent 100%);
+        }
+        @keyframes heroUp {
+          from { opacity: 0; transform: translateY(26px); }
+          to { opacity: 1; transform: translateY(0); }
+        }
+        .hero-ready .hero-up { animation: heroUp 0.8s ease-out both; }
+        @media (prefers-reduced-motion: reduce) {
+          .hero-ready .hero-up { animation: none; }
         }
       `}</style>
 
-      {/* Soft glow at the top */}
+      {/* Grid lines and orange glow */}
+      <div aria-hidden="true" className="hero-grid pointer-events-none absolute inset-0" />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute left-1/2 top-[-18%] h-[520px] w-[min(1100px,120vw)] -translate-x-1/2 rounded-full blur-3xl"
-        style={{ background: "radial-gradient(closest-side, var(--hero-glow), transparent)" }}
+        className="pointer-events-none absolute left-1/2 top-0 h-[520px] w-[900px] -translate-x-1/2 rounded-full bg-[#ff6b3d]/20 blur-[130px]"
       />
 
       {/* Hidden for a moment on a first visit, so the built-in text never flashes before the saved one */}
       <div
-        className={`relative mx-auto flex w-full max-w-[1150px] flex-col items-center text-center transition-opacity duration-300 ${
-          ready ? "opacity-100" : "opacity-0"
+        className={`relative mx-auto flex w-full max-w-[1150px] flex-col items-center text-center ${
+          ready ? "hero-ready" : "opacity-0"
         }`}
       >
         {/* Badge */}
         {hero.badge && (
-          <span className="inline-flex items-center gap-3 rounded-full bg-[color:var(--hero-badge-bg)] px-5 py-2.5 text-[14px] font-semibold text-[color:var(--hero-badge-text)] sm:px-7 sm:py-3 sm:text-[17px]">
-            <span className="h-2 w-2 rounded-full bg-[#e8552d] sm:h-2.5 sm:w-2.5" />
+          <span className="hero-up inline-flex items-center gap-2 rounded-full border border-[#ff6b3d]/40 bg-[#ff6b3d]/10 px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.08em] text-[#ff6b3d] sm:px-5 sm:text-[12px] sm:tracking-[0.2em]">
+            <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#ff6b3d]" />
             {hero.badge}
           </span>
         )}
 
         {/* Headline */}
         <h1
-          className="mt-8 font-extrabold leading-[1.12] tracking-[-0.04em] sm:mt-10"
-          style={{ fontSize: "clamp(2.2rem, 1rem + 4.6vw, 5.2rem)" }}
+          className="hero-up mt-8 font-extrabold leading-[1.12] tracking-[-0.04em] sm:mt-10"
+          style={{ fontSize: "clamp(2.2rem, 1rem + 4.6vw, 5.2rem)", animationDelay: "0.1s" }}
         >
           {hero.line1}
           {hero.highlight && (
             <>
               <br />
-              <span className="mt-1 inline-block rounded-md bg-[color:var(--hero-mark-bg)] px-3 py-0.5 sm:px-4">
+              <span className={`inline-block bg-clip-text px-1 pb-[0.12em] text-transparent ${grad}`}>
                 {hero.highlight}
               </span>
             </>
@@ -89,7 +117,7 @@ export default function HeroMarquee() {
           {(hero.line3 || hero.underline) && <br />}
           {hero.line3}{" "}
           {hero.underline && (
-            <span className="underline decoration-[#e8552d] decoration-[0.09em] underline-offset-[0.12em]">
+            <span className="underline decoration-[#ff6b3d] decoration-[0.09em] underline-offset-[0.12em]">
               {hero.underline}
             </span>
           )}
@@ -97,29 +125,18 @@ export default function HeroMarquee() {
 
         {/* Sub text */}
         {hero.description && (
-          <p className="mt-7 max-w-[680px] text-[15px] font-medium leading-relaxed text-[color:var(--hero-muted)] sm:mt-9 sm:text-[18px]">
+          <p style={{ animationDelay: "0.2s" }} className="hero-up mt-7 max-w-[680px] text-[15px] font-medium leading-relaxed text-[color:var(--hero-muted)] sm:mt-9 sm:text-[18px]">
             {hero.description}
           </p>
         )}
 
         {/* Buttons */}
-        <div className="mt-9 flex flex-col items-center gap-4 sm:mt-11 sm:flex-row sm:gap-6">
-          {hero.button1 && (
-            <Link
-              to="/services"
-              className="inline-flex h-[56px] min-w-[220px] items-center justify-center rounded-full border border-[color:var(--hero-ghost-border)] bg-[color:var(--hero-ghost-bg)] px-9 text-[16px] font-semibold text-[color:var(--hero-text)] transition-colors hover:border-[#e8552d] sm:h-[64px] sm:text-[18px]"
-            >
-              {hero.button1}
-            </Link>
-          )}
-          {hero.button2 && (
-            <Link
-              to="/contact"
-              className="inline-flex h-[56px] min-w-[220px] items-center justify-center rounded-full bg-[color:var(--hero-solid-bg)] px-9 text-[16px] font-semibold text-[color:var(--hero-solid-text)] transition-transform hover:-translate-y-0.5 sm:h-[64px] sm:text-[18px]"
-            >
-              {hero.button2}
-            </Link>
-          )}
+        <div
+          style={{ animationDelay: "0.3s" }}
+          className="hero-up mt-9 flex flex-col items-center gap-4 sm:mt-11 sm:flex-row sm:gap-5"
+        >
+          {hero.button1 && <HeroButton ghost to="/services">{hero.button1}</HeroButton>}
+          {hero.button2 && <HeroButton to="/contact">{hero.button2}</HeroButton>}
         </div>
       </div>
     </section>
