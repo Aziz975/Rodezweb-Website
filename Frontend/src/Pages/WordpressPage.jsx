@@ -1,3 +1,4 @@
+
 import React from 'react'
 import Hero from '../components/Services/WordpressDevelopment/Hero'
 import WordpressBusinessImpact from '../components/Services/WordpressDevelopment/WordpressBusinessImpact'
@@ -7,7 +8,10 @@ import TrustedBySection from '../components/Services/WordpressDevelopment/Truste
 
 const WordpressPage = () => {
   return (
-    <main data-nav-offset className="wp-root -mt-[var(--nav-h)] overflow-x-hidden bg-[color:var(--wp-bg)] font-sans text-[color:var(--wp-text)]">
+    <main
+      data-nav-offset
+      className="wp-root -mt-[var(--nav-h)] overflow-x-hidden bg-[color:var(--wp-bg)] font-sans text-[color:var(--wp-text)]"
+    >
       <style>{`
         .wp-root {
           --wp-bg: #1a1a1a;
@@ -21,6 +25,7 @@ const WordpressPage = () => {
           --wp-mute: rgba(255,255,255,.5);
           transition: background-color .3s ease, color .3s ease;
         }
+
         html.light .wp-root {
           --wp-bg: #ffffff;
           --wp-bg2: #f6f6f6;
