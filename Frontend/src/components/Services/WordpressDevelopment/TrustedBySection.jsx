@@ -387,14 +387,14 @@ export default function TrustedBySection() {
   const loop = [...clients, ...clients];
 
   return (
-    <section className="border-y border-white/5 bg-[#202020] py-10">
+    <section className="border-y border-[color:var(--wp-line)] bg-[color:var(--wp-bg2)] py-10 text-[color:var(--wp-text)]">
       <style>{`
         @keyframes wpMarquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
         .wp-marquee{animation:wpMarquee 28s linear infinite}
         .wp-marquee-wrap:hover .wp-marquee{animation-play-state:paused}
       `}</style>
 
-      <p className="mb-7 text-center text-[11px] font-semibold uppercase tracking-[0.2em] text-white/50">
+      <p className="mb-7 text-center text-[11px] font-semibold uppercase tracking-[0.2em] text-[color:var(--wp-mute)]">
         Trusted by growing businesses across industries
       </p>
 
@@ -409,7 +409,7 @@ export default function TrustedBySection() {
           {loop.map((c, i) => (
             <div
               key={i}
-              className="flex h-16 w-52 shrink-0 items-center justify-center rounded-2xl border border-white/10 bg-white/[0.03] text-lg font-bold text-white/45 transition-all duration-300 hover:border-[#ff6b3d] hover:text-white"
+              className="flex h-16 w-52 shrink-0 items-center justify-center rounded-2xl border border-[color:var(--wp-line)] bg-[color:var(--wp-chip)] text-lg font-bold text-[color:var(--wp-text)] transition-all duration-300 hover:border-[#ff6b3d] hover:text-[#ff6b3d]"
             >
               {c}
             </div>

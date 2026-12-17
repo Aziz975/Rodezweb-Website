@@ -806,7 +806,7 @@ export default function DigitalMarketingProcess() {
         {/* sticky heading */}
         <div className="lg:sticky lg:top-28 lg:self-start">
           <Eyebrow>Our process</Eyebrow>
-          <h2 className="text-3xl font-extrabold leading-tight md:text-5xl">
+          <h2 className="text-3xl font-extrabold leading-tight text-white md:text-5xl">
             A Clear Plan. <span className={O}>Measurable Growth.</span>
           </h2>
           <p className="mt-5 max-w-md text-white/60">
@@ -838,7 +838,7 @@ export default function DigitalMarketingProcess() {
                     {s.n}
                   </span>
                   <div className={`rounded-2xl border p-6 transition-all duration-500 ${on ? "border-[#ff6b3d]/60 bg-[#2a2a2a]" : "border-white/10 bg-[#262626] opacity-60"}`}>
-                    <h3 className={`text-xl font-bold transition-colors duration-500 ${on ? "text-white" : "text-white/70"}`}>{s.t}</h3>
+                    <h3 className="text-xl font-bold text-white transition-colors duration-500">{s.t}</h3>
                     <p className="mt-2 text-sm text-white/60">{s.d}</p>
                     <div className="mt-4 flex flex-wrap gap-2">
                       {s.tags.map((t) => (

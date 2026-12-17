@@ -372,16 +372,16 @@ export default function DigitalMarketingFaq() {
           <p className="mb-3 flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-white/70">
             <i className="h-1.5 w-1.5 rounded-full bg-[#ff6b3d]" />FAQ
           </p>
-          <h2 className="text-3xl font-extrabold leading-tight md:text-5xl">
+          <h2 className="text-3xl font-extrabold leading-tight text-white light:text-[#1c1c1c] md:text-5xl">
             Questions? <span className={O}>We Have Answers.</span>
           </h2>
           <p className="mt-5 max-w-sm text-white/60">Can't find what you are looking for? Talk to our team and we will walk you through it.</p>
 
           <div className="mt-8 rounded-3xl border border-white/10 bg-gradient-to-br from-[#2a2a2a] to-[#202020] p-6">
             <div className={`mb-4 flex h-11 w-11 items-center justify-center rounded-2xl text-lg text-white ${grad}`}>☎</div>
-            <p className="font-bold">Still have questions?</p>
+            <p className="font-bold text-white">Still have questions?</p>
             <p className="mt-1 text-sm text-white/55">Book a free 15-minute call with a marketing expert.</p>
-            <a href="/contact" className={`mt-5 inline-flex rounded-full px-6 py-3 text-sm font-semibold transition hover:-translate-y-0.5 hover:shadow-lg hover:shadow-[#ff6b3d]/40 ${grad}`}>
+            <a href="/contact" className={`mt-5 inline-flex rounded-full px-6 py-3 text-sm font-semibold text-white transition hover:-translate-y-0.5 hover:shadow-lg hover:shadow-[#ff6b3d]/40 ${grad}`}>
               Talk to an Expert →
             </a>
           </div>
@@ -396,10 +396,10 @@ export default function DigitalMarketingFaq() {
                 className={`overflow-hidden rounded-2xl border transition-all duration-300 ${isOpen ? "border-[#ff6b3d]/60 bg-[#2a2a2a]" : "border-white/10 bg-[#242424] hover:border-white/25"}`}
               >
                 <button onClick={() => setOpen(isOpen ? -1 : i)} className="flex w-full items-center gap-4 p-5 text-left">
-                  <span className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-xs font-bold transition-colors duration-300 ${isOpen ? "bg-[#ff6b3d] text-white" : "bg-white/10 text-white/60"}`}>
+                  <span className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-xs font-bold text-white transition-colors duration-300 ${isOpen ? "bg-[#ff6b3d]" : "bg-white/10"}`}>
                     {String(i + 1).padStart(2, "0")}
                   </span>
-                  <span className="flex-1 font-semibold">{q}</span>
+                  <span className="flex-1 font-semibold text-white">{q}</span>
                   <span className={`text-2xl leading-none text-[#ff6b3d] transition-transform duration-300 ${isOpen ? "rotate-45" : ""}`}>+</span>
                 </button>
                 <div className={`grid transition-all duration-300 ease-out ${isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}>

@@ -547,7 +547,7 @@ const O = "text-[#ff6b3d]";
 const grad = "bg-gradient-to-r from-[#ff6b3d] to-[#f15a38]";
 
 const Eyebrow = ({ children, center }) => (
-  <p className={`mb-3 flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-white/70 ${center ? "justify-center" : ""}`}>
+  <p className={`mb-3 flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-[color:var(--wp-mute)] ${center ? "justify-center" : ""}`}>
     <i className="h-1.5 w-1.5 rounded-full bg-[#ff6b3d]" />{children}
   </p>
 );
@@ -621,7 +621,7 @@ const services = [
 ];
 
 function Preview({ id }) {
-  const box = "rounded-md bg-white/10";
+  const box = "rounded-md bg-[color:var(--wp-chip)]";
   if (id === "theme")
     return (
       <div className="space-y-2">
@@ -633,7 +633,7 @@ function Preview({ id }) {
   if (id === "builder")
     return (
       <div className="grid grid-cols-[70px_1fr] gap-3">
-        <div className="space-y-1.5">{["Heading", "Image", "Button"].map((w) => <div key={w} className="rounded-md bg-white/10 px-2 py-1.5 text-[9px] text-white/60">⠿ {w}</div>)}</div>
+        <div className="space-y-1.5">{["Heading", "Image", "Button"].map((w) => <div key={w} className="rounded-md bg-[color:var(--wp-chip)] px-2 py-1.5 text-[9px] text-[color:var(--wp-mute)]">⠿ {w}</div>)}</div>
         <div className="rounded-lg border border-dashed border-pink-400/60 p-2"><div className={`h-6 rounded ${box}`} /><div className="mt-2 flex h-10 items-center justify-center rounded bg-pink-500/20 text-[10px] text-pink-300">Drop widget here</div></div>
       </div>
     );
@@ -641,13 +641,13 @@ function Preview({ id }) {
     return (
       <div className="grid grid-cols-3 gap-2">
         {["₹1,499", "₹2,299", "₹999"].map((p, i) => (
-          <div key={p} className="rounded-lg bg-white/5 p-2"><div className={`h-10 rounded ${["bg-violet-500/60", "bg-fuchsia-500/60", "bg-indigo-500/60"][i]}`} /><p className="mt-1.5 text-[10px] font-bold text-white/80">{p}</p><div className="mt-1 rounded bg-violet-500 py-0.5 text-center text-[8px] font-bold">Add to cart</div></div>
+          <div key={p} className="rounded-lg bg-[color:var(--wp-chip)] p-2"><div className={`h-10 rounded ${["bg-violet-500/60", "bg-fuchsia-500/60", "bg-indigo-500/60"][i]}`} /><p className="mt-1.5 text-[10px] font-bold text-[color:var(--wp-text)]">{p}</p><div className="mt-1 rounded bg-violet-500 py-0.5 text-center text-[8px] font-bold text-white">Add to cart</div></div>
         ))}
       </div>
     );
   if (id === "plugin")
     return (
-      <pre className="overflow-hidden font-mono text-[10.5px] leading-5 text-white/70">
+      <pre className="overflow-hidden font-mono text-[10.5px] leading-5 text-[color:var(--wp-soft)]">
         <span className="text-sky-400">add_action</span>(<span className="text-green-400">'init'</span>, <span className="text-amber-300">'register_cpt'</span>);{"\n"}
         <span className="text-pink-400">function</span> <span className="text-sky-300">register_cpt</span>() {"{"}{"\n"}
         {"  "}<span className="text-sky-400">register_post_type</span>(<span className="text-green-400">'portfolio'</span>);{"\n"}
@@ -658,13 +658,13 @@ function Preview({ id }) {
     return (
       <div className="space-y-2.5">
         {[["LCP", "1.1s", 22], ["CLS", "0.02", 8], ["TBT", "40ms", 14]].map(([l, v, w]) => (
-          <div key={l} className="flex items-center gap-3 text-[10px]"><span className="w-7 text-white/50">{l}</span><div className="h-2 flex-1 overflow-hidden rounded-full bg-white/10"><i className="block h-full rounded-full bg-green-500" style={{ width: `${w + 40}%` }} /></div><span className="w-10 text-right font-bold text-green-400">{v}</span></div>
+          <div key={l} className="flex items-center gap-3 text-[10px]"><span className="w-7 text-[color:var(--wp-mute)]">{l}</span><div className="h-2 flex-1 overflow-hidden rounded-full bg-[color:var(--wp-chip)]"><i className="block h-full rounded-full bg-green-500" style={{ width: `${w + 40}%` }} /></div><span className="w-10 text-right font-bold text-green-400">{v}</span></div>
         ))}
       </div>
     );
   return (
     <ul className="space-y-2 text-[11px]">
-      {["Daily backup completed", "Malware scan: clean", "12 plugins updated", "Uptime 99.9%"].map((x) => <li key={x} className="flex items-center gap-2 text-white/70"><span className="flex h-4 w-4 items-center justify-center rounded-full bg-green-500/20 text-[9px] text-green-400">✓</span>{x}</li>)}
+      {["Daily backup completed", "Malware scan: clean", "12 plugins updated", "Uptime 99.9%"].map((x) => <li key={x} className="flex items-center gap-2 text-[color:var(--wp-soft)]"><span className="flex h-4 w-4 items-center justify-center rounded-full bg-green-500/20 text-[9px] text-green-400">✓</span>{x}</li>)}
     </ul>
   );
 }
@@ -679,15 +679,15 @@ export default function WordpressBusinessImpact() {
 
   return (
     <>
-      <section className="mx-auto max-w-7xl px-6 py-24">
+      <section className="mx-auto max-w-7xl px-6 py-24 text-[color:var(--wp-text)]">
         <style>{`@keyframes wpSwap{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}} .wp-swap{animation:wpSwap .45s ease-out both}`}</style>
 
         <div className="mx-auto mb-14 max-w-3xl text-center">
           <Eyebrow center>What we build</Eyebrow>
-          <h2 className="text-3xl font-extrabold leading-tight md:text-5xl">
+          <h2 className="text-3xl font-extrabold leading-tight text-[color:var(--wp-text)] md:text-5xl">
             Every Kind Of <span className={O}>WordPress Website</span>
           </h2>
-          <p className="mt-4 text-white/60">From a simple business site to a full online store, pick what you need. We handle design, development and everything after launch.</p>
+          <p className="mt-4 text-[color:var(--wp-soft)]">From a simple business site to a full online store, pick what you need. We handle design, development and everything after launch.</p>
         </div>
 
         <div className="grid gap-6 lg:grid-cols-[0.9fr_1.3fr]">
@@ -701,12 +701,12 @@ export default function WordpressBusinessImpact() {
                   key={x.id}
                   onClick={() => setActive(i)}
                   onMouseEnter={() => setActive(i)}
-                  className={`flex w-full items-center gap-4 rounded-2xl border p-4 text-left transition-all duration-300 ${on ? `${tt.act} bg-[#2a2a2a]` : "border-white/10 bg-[#242424] hover:border-white/25"}`}
+                  className={`flex w-full items-center gap-4 rounded-2xl border p-4 text-left transition-all duration-300 ${on ? `${tt.act} bg-[color:var(--wp-card)]` : "border-[color:var(--wp-line)] bg-[color:var(--wp-card)] hover:border-[color:var(--wp-text)]/25"}`}
                 >
                   <span className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br text-white shadow-lg transition-transform duration-300 ${tt.ic} ${on ? "scale-110" : ""}`}>{icons[x.id]}</span>
                   <span className="flex-1">
-                    <span className={`block font-bold transition-colors duration-300 ${on ? tt.text : "text-white"}`}>{x.t}</span>
-                    <span className="mt-0.5 block text-xs text-white/50">{x.short}</span>
+                    <span className={`block font-bold transition-colors duration-300 ${on ? tt.text : "text-[color:var(--wp-text)]"}`}>{x.t}</span>
+                    <span className="mt-0.5 block text-xs text-[color:var(--wp-mute)]">{x.short}</span>
                   </span>
                   <span className={`text-lg transition-all duration-300 ${on ? `${tt.text} translate-x-0 opacity-100` : "-translate-x-2 opacity-0"}`}>→</span>
                 </button>
@@ -715,31 +715,31 @@ export default function WordpressBusinessImpact() {
           </div>
 
           {/* detail panel */}
-          <div key={s.id} className={`wp-swap relative overflow-hidden rounded-3xl border bg-gradient-to-br from-[#2b2b2b] to-[#202020] p-8 ${t.act}`}>
+          <div key={s.id} className={`wp-swap relative overflow-hidden rounded-3xl border bg-gradient-to-br from-[color:var(--wp-card)] to-[color:var(--wp-bg2)] p-8 text-[color:var(--wp-text)] ${t.act}`}>
             <span className="pointer-events-none absolute -right-2 -top-6 select-none text-[9rem] font-extrabold leading-none text-white/[0.04]">0{active + 1}</span>
             <div className="relative">
               <div className="flex items-center gap-4">
                 <span className={`flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br text-white shadow-lg ${t.ic}`}>{icons[s.id]}</span>
-                <h3 className="text-2xl font-extrabold">{s.t}</h3>
+                <h3 className="text-2xl font-extrabold text-[color:var(--wp-text)]">{s.t}</h3>
               </div>
-              <p className="mt-5 max-w-xl text-white/65">{s.d}</p>
+              <p className="mt-5 max-w-xl text-[color:var(--wp-soft)]">{s.d}</p>
 
               <div className="mt-6 grid gap-6 md:grid-cols-2">
                 <ul className="space-y-3">
                   {s.feats.map((f) => (
-                    <li key={f} className="flex items-center gap-3 text-sm text-white/85">
+                    <li key={f} className="flex items-center gap-3 text-sm text-[color:var(--wp-soft)]">
                       <span className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[10px] text-white ${t.dot}`}>✓</span>{f}
                     </li>
                   ))}
                 </ul>
-                <div className="rounded-2xl border border-white/10 bg-[#1a1a1a] p-4"><Preview id={s.id} /></div>
+                <div className="rounded-2xl border border-[color:var(--wp-line)] bg-[color:var(--wp-bg)] p-4"><Preview id={s.id} /></div>
               </div>
 
               <div className="mt-7 flex flex-wrap items-center justify-between gap-4">
                 <div className="flex flex-wrap gap-2">
-                  {s.tags.map((g) => <span key={g} className="rounded-full bg-white/5 px-3 py-1 text-[11px] text-white/60">{g}</span>)}
+                  {s.tags.map((g) => <span key={g} className="rounded-full bg-[color:var(--wp-chip)] px-3 py-1 text-[11px] text-[color:var(--wp-mute)]">{g}</span>)}
                 </div>
-                <a href="/contact" className={`inline-flex rounded-full px-6 py-3 text-sm font-semibold transition hover:-translate-y-0.5 hover:shadow-lg hover:shadow-[#ff6b3d]/40 ${grad}`}>Get a Quote →</a>
+                <a href="/contact" className={`inline-flex rounded-full px-6 py-3 text-sm font-semibold text-white transition hover:-translate-y-0.5 hover:shadow-lg hover:shadow-[#ff6b3d]/40 ${grad}`}>Get a Quote →</a>
               </div>
             </div>
           </div>
@@ -747,7 +747,7 @@ export default function WordpressBusinessImpact() {
       </section>
 
       {/* STATS BAND */}
-      <section ref={ref} className="bg-gradient-to-r from-[#ff7a45] to-[#f15a38] px-6 py-14">
+      <section ref={ref} className="bg-gradient-to-r from-[#ff7a45] to-[#f15a38] px-6 py-14 text-white">
         <div className="mx-auto grid max-w-5xl grid-cols-2 gap-8 md:grid-cols-4 md:divide-x md:divide-white/30">
           {band.map(([n, suf, l]) => (
             <div key={l} className="text-center">

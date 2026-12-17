@@ -712,7 +712,7 @@
 const O = "text-[#ff6b3d]";
 
 const Eyebrow = ({ children, center }) => (
-  <p className={`mb-3 flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-white/70 ${center ? "justify-center" : ""}`}>
+  <p className={`mb-3 flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-[color:var(--ap-soft)] ${center ? "justify-center" : ""}`}>
     <i className="h-1.5 w-1.5 rounded-full bg-[#ff6b3d]" />{children}
   </p>
 );
@@ -831,28 +831,38 @@ export default function AppBusinessImpact() {
     <>
       <section className="mx-auto max-w-7xl px-6 py-24">
         <div className="mb-12 flex flex-col justify-between gap-6 md:flex-row md:items-end">
-          <div><Eyebrow>What we build</Eyebrow><Title a="App Solutions Built" b="Around Your" c="Goals" /></div>
-          <p className="max-w-sm text-sm text-white/60">From a single-purpose app to a complex multi-user platform, we engineer experiences that look sharp and perform even better.</p>
+          <div>
+            <Eyebrow>What we build</Eyebrow>
+            <Title a="App Solutions Built" b="Around Your" c="Goals" />
+          </div>
+          <p className="max-w-sm text-sm text-[color:var(--ap-soft)]">
+            From a single-purpose app to a complex multi-user platform, we engineer experiences that look sharp and perform even better.
+          </p>
         </div>
 
         <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
           {services.map((s) => (
             <div
               key={s.n}
-              className={`group relative cursor-pointer rounded-2xl border border-white/10 bg-[#242424] p-7 transition-all duration-300 ease-out hover:-translate-y-1.5 ${s.card}`}
+              className={`group relative cursor-pointer rounded-2xl border border-[color:var(--ap-line)] bg-[color:var(--ap-card)] p-7 transition-all duration-300 ease-out hover:-translate-y-1.5 ${s.card}`}
             >
-              <span className={`absolute right-6 top-4 text-5xl font-extrabold text-white/5 transition-colors duration-300 ${s.num}`}>{s.n}</span>
+              <span className={`absolute right-6 top-4 text-5xl font-extrabold text-[color:var(--ap-line)] transition-colors duration-300 ${s.num}`}>{s.n}</span>
 
               <div className={`mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br text-white shadow-lg transition-transform duration-300 group-hover:-rotate-3 group-hover:scale-110 ${s.iconBg}`}>
                 {s.icon}
               </div>
 
               <h3 className={`text-lg font-bold transition-colors duration-300 ${s.title}`}>{s.t}</h3>
-              <p className="mt-2 text-sm text-white/60">{s.d}</p>
+              <p className="mt-2 text-sm text-[color:var(--ap-soft)]">{s.d}</p>
 
               <div className="mt-5 flex flex-wrap gap-2">
                 {s.tags.map((t) => (
-                  <span key={t} className={`rounded-full bg-white/5 px-3 py-1 text-[10px] text-white/60 transition-colors duration-300 group-hover:text-white/80 ${s.tag}`}>{t}</span>
+                  <span
+                    key={t}
+                    className={`rounded-full bg-[color:var(--ap-chip)] px-3 py-1 text-[10px] text-[color:var(--ap-soft)] transition-colors duration-300 group-hover:text-[color:var(--ap-text)] ${s.tag}`}
+                  >
+                    {t}
+                  </span>
                 ))}
               </div>
             </div>
@@ -860,9 +870,14 @@ export default function AppBusinessImpact() {
         </div>
       </section>
 
-      <section className="bg-gradient-to-r from-[#ff7a45] to-[#f15a38] px-6 py-14">
+      <section className="bg-gradient-to-r from-[#ff7a45] to-[#f15a38] px-6 py-14 text-white">
         <div className="mx-auto grid max-w-5xl grid-cols-2 gap-8 md:grid-cols-4 md:divide-x md:divide-white/30">
-          {band.map(([n, l]) => <div key={l} className="text-center"><p className="text-4xl font-extrabold md:text-5xl">{n}</p><p className="mt-1 text-xs text-white/90">{l}</p></div>)}
+          {band.map(([n, l]) => (
+            <div key={l} className="text-center">
+              <p className="text-4xl font-extrabold md:text-5xl">{n}</p>
+              <p className="mt-1 text-xs text-white/90">{l}</p>
+            </div>
+          ))}
         </div>
       </section>
     </>
