@@ -414,7 +414,7 @@ const perks = ["Free website & SEO audit", "No lock-in contracts", "Monthly perf
 export default function DigitalMarketingCta() {
   return (
     <section className="mx-auto max-w-7xl px-6 pb-24">
-      <div className="relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-[#ff7a45] via-[#f15a38] to-[#c43d1f] p-10 md:p-16">
+      <div className="relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-[#ff7a45] via-[#f15a38] to-[#c43d1f] p-10 text-white md:p-16">
         {/* decorative rings */}
         <div className="pointer-events-none absolute -right-24 -top-24 h-96 w-96 rounded-full border border-white/20" />
         <div className="pointer-events-none absolute -right-10 -top-10 h-72 w-72 rounded-full border border-white/20" />
@@ -422,10 +422,10 @@ export default function DigitalMarketingCta() {
 
         <div className="relative grid items-center gap-10 lg:grid-cols-[1.4fr_1fr]">
           <div>
-            <p className="mb-4 inline-flex items-center gap-2 rounded-full bg-black/20 px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.2em]">
+            <p className="mb-4 inline-flex items-center gap-2 rounded-full bg-black/20 px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-white">
               <i className="h-1.5 w-1.5 rounded-full bg-white" /> Let's grow together
             </p>
-            <h2 className="text-4xl font-extrabold leading-[1.05] md:text-6xl">
+            <h2 className="text-4xl font-extrabold leading-[1.05] text-white md:text-6xl">
               Ready To Turn Clicks Into Customers?
             </h2>
             <p className="mt-5 max-w-xl text-white/90">
@@ -442,7 +442,7 @@ export default function DigitalMarketingCta() {
               </a>
               <a
                 href="tel:+910000000000"
-                className="inline-flex items-center rounded-full border border-white/60 px-7 py-3.5 text-sm font-semibold transition-all duration-300 hover:-translate-y-0.5 hover:bg-white hover:text-[#f15a38]"
+                className="inline-flex items-center rounded-full border border-white/60 px-7 py-3.5 text-sm font-semibold text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-white hover:text-[#f15a38]"
               >
                 Call Us Now
               </a>
@@ -451,7 +451,7 @@ export default function DigitalMarketingCta() {
 
           <div className="rounded-3xl bg-black/20 p-6 backdrop-blur">
             <p className="mb-4 text-sm font-bold uppercase tracking-widest text-white/80">What you get</p>
-            <ul className="space-y-3">
+            <ul className="space-y-3 text-white">
               {perks.map((p) => (
                 <li key={p} className="flex items-center gap-3 text-sm">
                   <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-white text-xs font-bold text-[#f15a38]">✓</span>

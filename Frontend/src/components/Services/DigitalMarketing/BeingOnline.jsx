@@ -471,14 +471,13 @@
 // }
 
 
-
 import { useEffect, useRef, useState } from "react";
 
 const O = "text-[#ff6b3d]";
 const grad = "bg-gradient-to-r from-[#ff6b3d] to-[#f15a38]";
 
 const Eyebrow = ({ children }) => (
-  <p className="mb-3 flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-white/70">
+  <p className="mb-3 flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-[color:var(--dm-soft)]">
     <i className="h-1.5 w-1.5 rounded-full bg-[#ff6b3d]" />{children}
   </p>
 );
@@ -522,9 +521,9 @@ function Counter({ to, run, prefix = "", suffix = "", decimals = 0, duration = 1
 
 const stats = [
   { to: 240, prefix: "+", suffix: "%", label: "Organic traffic growth", bar: 88, tone: "text-[#ff6b3d]", fill: "bg-[#ff6b3d]" },
-  { to: 3.2, suffix: "x", decimals: 1, label: "More qualified leads", bar: 72, tone: "text-sky-400", fill: "bg-sky-400" },
-  { to: 38, prefix: "-", suffix: "%", label: "Lower cost per lead", bar: 55, tone: "text-green-400", fill: "bg-green-400" },
-  { to: 98, suffix: "%", label: "Client retention", bar: 98, tone: "text-violet-400", fill: "bg-violet-400" },
+  { to: 3.2, suffix: "x", decimals: 1, label: "More qualified leads", bar: 72, tone: "text-sky-500", fill: "bg-sky-400" },
+  { to: 38, prefix: "-", suffix: "%", label: "Lower cost per lead", bar: 55, tone: "text-green-500", fill: "bg-green-400" },
+  { to: 98, suffix: "%", label: "Client retention", bar: 98, tone: "text-violet-500", fill: "bg-violet-400" },
 ];
 
 const points = [
@@ -537,7 +536,7 @@ export default function BeingOnline() {
   const [ref, show] = useInView(0.3);
 
   return (
-    <section ref={ref} className="bg-[#1f1f1f] px-6 py-24">
+    <section ref={ref} className="bg-[color:var(--dm-bg2)] px-6 py-24">
       <div className="mx-auto grid max-w-7xl items-center gap-14 lg:grid-cols-2">
         {/* LEFT */}
         <div>
@@ -545,7 +544,7 @@ export default function BeingOnline() {
           <h2 className="text-3xl font-extrabold leading-tight md:text-5xl">
             Being Online Isn't Enough. <span className={O}>Being Found Is.</span>
           </h2>
-          <p className="mt-5 max-w-lg text-white/65">
+          <p className="mt-5 max-w-lg text-[color:var(--dm-soft)]">
             A website alone doesn't bring customers. Digital marketing puts your business in front of people at the exact moment they are looking for what you offer.
           </p>
 
@@ -553,7 +552,7 @@ export default function BeingOnline() {
             {points.map(([t, d], i) => (
               <div
                 key={t}
-                className={`flex gap-4 rounded-2xl border border-white/10 bg-[#262626] p-4 transition-all duration-700 hover:border-[#ff6b3d] ${
+                className={`flex gap-4 rounded-2xl border border-[color:var(--dm-line)] bg-[color:var(--dm-card)] p-4 transition-all duration-700 hover:border-[#ff6b3d] ${
                   show ? "translate-x-0 opacity-100" : "-translate-x-8 opacity-0"
                 }`}
                 style={{ transitionDelay: show ? `${200 + i * 150}ms` : "0ms" }}
@@ -561,13 +560,13 @@ export default function BeingOnline() {
                 <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-sm font-bold text-white ${grad}`}>{i + 1}</span>
                 <div>
                   <p className="font-bold">{t}</p>
-                  <p className="mt-0.5 text-sm text-white/55">{d}</p>
+                  <p className="mt-0.5 text-sm text-[color:var(--dm-mute)]">{d}</p>
                 </div>
               </div>
             ))}
           </div>
 
-          <a href="/contact" className={`mt-8 inline-flex rounded-full px-7 py-3.5 text-sm font-semibold transition hover:-translate-y-0.5 hover:shadow-lg hover:shadow-[#ff6b3d]/40 ${grad}`}>
+          <a href="/contact" className={`mt-8 inline-flex rounded-full px-7 py-3.5 text-sm font-semibold text-white transition hover:-translate-y-0.5 hover:shadow-lg hover:shadow-[#ff6b3d]/40 ${grad}`}>
             Find Out How You Rank →
           </a>
         </div>
@@ -577,7 +576,7 @@ export default function BeingOnline() {
           {stats.map((s, i) => (
             <div
               key={s.label}
-              className={`rounded-3xl border border-white/10 bg-[#262626] p-6 transition-all duration-700 hover:-translate-y-1.5 hover:border-[#ff6b3d] ${
+              className={`rounded-3xl border border-[color:var(--dm-line)] bg-[color:var(--dm-card)] p-6 transition-all duration-700 hover:-translate-y-1.5 hover:border-[#ff6b3d] ${
                 i % 2 === 1 ? "sm:mt-8" : ""
               } ${show ? "translate-y-0 opacity-100" : "translate-y-10 opacity-0"}`}
               style={{ transitionDelay: show ? `${150 + i * 130}ms` : "0ms" }}
@@ -585,8 +584,8 @@ export default function BeingOnline() {
               <p className={`text-4xl font-extrabold md:text-5xl ${s.tone}`}>
                 <Counter to={s.to} run={show} prefix={s.prefix} suffix={s.suffix} decimals={s.decimals} />
               </p>
-              <p className="mt-2 text-sm text-white/60">{s.label}</p>
-              <div className="mt-5 h-1.5 overflow-hidden rounded-full bg-white/10">
+              <p className="mt-2 text-sm text-[color:var(--dm-soft)]">{s.label}</p>
+              <div className="mt-5 h-1.5 overflow-hidden rounded-full bg-[color:var(--dm-chip)]">
                 <div
                   className={`h-full rounded-full ${s.fill} transition-all duration-[1600ms] ease-out`}
                   style={{ width: show ? `${s.bar}%` : "0%", transitionDelay: show ? `${400 + i * 130}ms` : "0ms" }}
