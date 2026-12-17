@@ -48,7 +48,7 @@ const BRANDS = [
   { name: "Khorraj", src: "/images/KOORRAJ.avif" },
   { name: "Rudra-ratan", src: "/images/rudra-ratan.jpg" },
   { name: "Zero-label", src: "/images/ZERO_LABEL_LOGO.avif" },
-  { name: "Shri-Jain", src: "/images/logo-dark.svg" },
+  { name: "Shri-Jain", src: "/images/shrijain.png" },
   { name: "La-Diamentes", src: "/images/Ld_New_Logo.avif" },
   { name: "La-Diamentes", src: "/images/Ld_New_Logo.avif" },
   { name: "Konsole", src: "/images/Konsole.png" },
@@ -60,7 +60,7 @@ const BRANDS = [
   { name: "Khorraj", src: "/images/KOORRAJ.avif" },
   { name: "Rudra-ratan", src: "/images/rudra-ratan.jpg" },
   { name: "Zero-label", src: "/images/ZERO_LABEL_LOGO.avif" },
-  { name: "Shri-Jain", src: "/images/logo-dark.svg" },
+  { name: "Shri-Jain", src: "/images/shrijain.png" },
 
 
 ];
@@ -127,7 +127,7 @@ export default function BrandShowcase() {
     <section className="bs-root w-full overflow-hidden bg-[color:var(--bs-bg)] pb-20 pt-6 text-[color:var(--bs-text)] lg:pb-28">
       <style>{`
         .bs-root {
-          --bs-bg: #121212;
+          --bs-bg: #1a1a1a;
           --bs-text: #ffffff;
           --bs-chip-border: rgba(255, 255, 255, 0.08);
           --bs-card-bg: #1b1b1d;
@@ -135,7 +135,7 @@ export default function BrandShowcase() {
           --bs-card-shadow: 0 22px 45px rgba(0, 0, 0, 0.5), 0 0 34px rgba(240, 90, 45, 0.16);
         }
         html.light .bs-root {
-          --bs-bg: #fff8f5;
+          --bs-bg: #ffffff;
           --bs-text: #0d0d0b;
           --bs-chip-border: rgba(13, 13, 11, 0.12);
           --bs-card-bg: #ffffff;

@@ -91,7 +91,7 @@ import AppProcessFaqSection from '../components/Services/AppDevelopment/AppProce
 
 const AppDevelopment = () => {
   return (
-    <main className="ap-root overflow-x-hidden bg-[color:var(--ap-bg)] font-sans text-[color:var(--ap-text)]">
+    <main data-nav-offset className="ap-root -mt-[var(--nav-h)] overflow-x-hidden bg-[color:var(--ap-bg)] font-sans text-[color:var(--ap-text)]">
       <style>{`
         .ap-root {
           --ap-bg: #1a1a1a;

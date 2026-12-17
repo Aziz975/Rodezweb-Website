@@ -1,11 +1,7 @@
 
-import { useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import { motion, useReducedMotion } from "motion/react";
-
-// Same hero photo the original site uses
-const HERO_IMAGE =
-  "/work/Digital Marketing Team Collaboration.png";
+import { HeroBackground, HeroBadge, HeroButton } from "../HeroTheme";
 
 const FONT_URL =
   "https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap";
@@ -302,182 +298,39 @@ function Reveal({
   );
 }
 
-// Letter-by-letter heading reveal
-function LetterReveal({ text, className = "" }) {
-  const shouldReduceMotion = useReducedMotion();
-
-  const letters = Array.from(text);
-
-  return (
-    <span className={className} aria-label={text} role="text">
-      <span
-        aria-hidden="true"
-        className="inline-flex flex-wrap justify-center"
-      >
-        {letters.map((letter, index) => (
-          <motion.span
-            key={`${letter}-${index}`}
-            className="inline-block whitespace-pre"
-            initial={
-              shouldReduceMotion
-                ? { opacity: 1, y: 0, rotateX: 0 }
-                : { opacity: 0, y: 45, rotateX: -75 }
-            }
-            whileInView={{ opacity: 1, y: 0, rotateX: 0 }}
-            viewport={{ once: false, amount: 0.6 }}
-            transition={{
-              duration: shouldReduceMotion ? 0 : 0.55,
-              delay: shouldReduceMotion ? 0 : index * 0.035,
-              ease: [0.22, 1, 0.36, 1],
-            }}
-          >
-            {letter === " " ? "\u00A0" : letter}
-          </motion.span>
-        ))}
-      </span>
-    </span>
-  );
-}
-
 export default function AllServices() {
-  const heroRef = useRef(null);
-  const imgRef = useRef(null);
-  const shouldReduceMotion = useReducedMotion();
-
-  // Parallax effect
-  useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      return;
-    }
-
-    let frame = 0;
-
-    const update = () => {
-      frame = 0;
-
-      const hero = heroRef.current;
-      const img = imgRef.current;
-
-      if (!hero || !img) return;
-
-      const rect = hero.getBoundingClientRect();
-
-      if (rect.bottom < 0 || rect.top > window.innerHeight) return;
-
-      const distance =
-        window.innerHeight / 2 - (rect.top + rect.height / 2);
-
-      const max = rect.height * 0.2;
-      const y = Math.max(-max, Math.min(max, distance * 0.3));
-
-      img.style.transform = `translate3d(0, ${y}px, 0)`;
-    };
-
-    const onScroll = () => {
-      if (!frame) frame = requestAnimationFrame(update);
-    };
-
-    update();
-
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
-
-    return () => {
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
-
-      if (frame) cancelAnimationFrame(frame);
-    };
-  }, []);
-
   return (
-    <div className="min-h-screen bg-[#1e1e1e] font-['Plus_Jakarta_Sans',system-ui,sans-serif] text-[#fdfaf9] transition-colors duration-300 light:bg-[#fafafa] light:text-[#222222]">
+    <div data-nav-offset className="-mt-[var(--nav-h)] min-h-screen bg-[#1a1a1a] font-['Plus_Jakarta_Sans',system-ui,sans-serif] text-[#fdfaf9] transition-colors duration-300 light:bg-white light:text-[#222222]">
       <link rel="stylesheet" href={FONT_URL} />
 
       {/* ---------- Hero ---------- */}
-      {/* <section
-        ref={heroRef}
-        data-nav-hero
-        className="relative flex min-h-[461px] items-center justify-center overflow-hidden bg-gradient-to-b from-[#d99a55] via-[#e0831f] to-[#8a4a14] px-6 text-center"
-      >
-        <motion.img
-          ref={imgRef}
-          src={HERO_IMAGE}
-          alt=""
-          initial={
-            shouldReduceMotion
-              ? { opacity: 1, scale: 1 }
-              : { opacity: 0, scale: 1.12 }
-          }
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{
-            duration: shouldReduceMotion ? 0 : 1.3,
-            ease: [0.22, 1, 0.36, 1],
-          }}
-          className="absolute left-0 top-[-20%] h-[140%] w-full max-w-none object-cover will-change-transform"
-        />
+      <section className="relative overflow-hidden px-6 pb-24 pt-36 text-center lg:pb-28 lg:pt-44">
+        <HeroBackground glow="left-1/2" />
 
-        <div className="absolute inset-0 bg-black/35" />
-
-        <div className="relative z-10 py-16 text-white">
-          <Reveal y={25} duration={0.8}>
-            <p className="rw-eyebrow mb-5 flex items-center justify-center gap-2">
-              <span className="rw-dot" aria-hidden="true" />
-              Services
-            </p>
-          </Reveal>
-
-          <h1 className="rw-heading">
-            <LetterReveal text="Services That Help Your" />
-            <br />
-            <LetterReveal text="Business Grow Online" />
+        <div className="relative mx-auto max-w-5xl">
+          <HeroBadge>Services</HeroBadge>
+          <h1
+            className="rw-up mt-7 text-balance text-[40px] font-extrabold leading-[1.05] sm:text-5xl md:text-7xl"
+            style={{ animationDelay: ".1s" }}
+          >
+            Services That Help Your{" "}
+            <span className="rw-grad-text">Business Grow Online</span>
           </h1>
+          <p
+            className="rw-up mx-auto mt-6 max-w-2xl text-lg text-white/65 light:text-[#555555]"
+            style={{ animationDelay: ".2s" }}
+          >
+            Websites, apps and digital marketing that turn visitors into customers and help your business grow online.
+          </p>
+          <div className="rw-up mt-9 flex flex-wrap justify-center gap-3" style={{ animationDelay: ".3s" }}>
+            <HeroButton to="/contact">Start Your Project →</HeroButton>
+            <HeroButton ghost to="#all-services">Explore Services ↓</HeroButton>
+          </div>
         </div>
-      </section> */}
-
-        <section
-  ref={heroRef}
-  data-nav-hero
-  className="relative flex min-h-[360px] items-center justify-center overflow-hidden bg-gradient-to-b from-[#d99a55] via-[#e0831f] to-[#8a4a14] px-4 text-center sm:min-h-[420px] sm:px-6 lg:min-h-[461px]"
->
-  <motion.img
-    ref={imgRef}
-    src={HERO_IMAGE}
-    alt=""
-    initial={
-      shouldReduceMotion
-        ? { opacity: 1, scale: 1 }
-        : { opacity: 0, scale: 1.12 }
-    }
-    animate={{ opacity: 1, scale: 1 }}
-    transition={{
-      duration: shouldReduceMotion ? 0 : 1.3,
-      ease: [0.22, 1, 0.36, 1],
-    }}
-    className="absolute left-0 top-[-20%] h-[140%] w-full max-w-none object-cover object-center will-change-transform"
-  />
-
-  <div className="absolute inset-0 bg-black/35" />
-
-  <div className="relative z-10 w-full max-w-5xl py-12 text-white sm:py-14 lg:py-16">
-    <Reveal y={25} duration={0.8}>
-      <p className="rw-eyebrow mb-4 flex items-center justify-center gap-2 sm:mb-5">
-        <span className="rw-dot" aria-hidden="true" />
-        Services
-      </p>
-    </Reveal>
-
-    <h1 className="rw-heading text-balance">
-      <LetterReveal text="Services That Help Your" />
-      <br className="hidden sm:block" />
-      <span className="sm:hidden"> </span>
-      <LetterReveal text="Business Grow Online" />
-    </h1>
-  </div>
-</section>
+      </section>
 
       {/* ---------- Services grid ---------- */}
-      <section className="as-grid relative overflow-hidden bg-[color:var(--as-bg)] px-6 py-16 transition-colors duration-300 lg:px-[8%] lg:py-[100px]">
+      <section id="all-services" className="as-grid scroll-mt-4 relative overflow-hidden bg-[color:var(--as-bg)] px-6 py-16 transition-colors duration-300 lg:px-[8%] lg:py-[100px]">
         <style>{CARD_CSS}</style>
 
         {/* Section intro */}

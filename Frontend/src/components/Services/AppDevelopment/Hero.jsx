@@ -510,6 +510,8 @@
 
 
 
+import { HeroBackground, HeroBadge } from "../../HeroTheme";
+
 const grad = "bg-gradient-to-r from-[#ff6b3d] to-[#f15a38]";
 
 const Btn = ({ children, ghost, href = "/contact" }) => (
@@ -540,11 +542,15 @@ const stats = [
 
 export default function Hero() {
   return (
-<section className="relative bg-gradient-to-br from-[#8b5cf6]/15 via-[color:var(--ap-bg)] to-[color:var(--ap-bg)] px-6 pb-24 pt-32">      <div className="mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-2">
+    <section className="relative overflow-hidden bg-[color:var(--ap-bg)] px-6 pb-24 pt-32">
+      <HeroBackground />
+
+      <div className="relative mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-2">
 
         {/* LEFT CONTENT */}
         <div>
-          <h1 className="text-5xl font-extrabold leading-[1.05] md:text-6xl">
+          <HeroBadge>App Development</HeroBadge>
+          <h1 style={{ animationDelay: ".1s" }} className="rw-up mt-6 text-5xl font-extrabold leading-[1.05] md:text-6xl">
             Mobile Apps That{" "}
             <span className="bg-gradient-to-r from-[#ff6b3d] to-[#f15a38] bg-clip-text text-transparent">
               Turn Users
@@ -552,20 +558,20 @@ export default function Hero() {
             Into Loyal Customers
           </h1>
 
-          <p className="mt-6 max-w-lg text-[color:var(--ap-soft)]">
+          <p style={{ animationDelay: ".2s" }} className="rw-up mt-6 max-w-lg text-[color:var(--ap-soft)]">
             We design and build fast, secure and beautifully crafted Android
             and iOS apps using React Native, Node.js and modern cloud tooling,
             made to grow your brand and your revenue.
           </p>
 
-          <div className="mt-8 flex flex-wrap gap-3">
+          <div style={{ animationDelay: ".3s" }} className="rw-up mt-8 flex flex-wrap gap-3">
             <Btn>Start Your Project →</Btn>
             <Btn ghost href="/projects">
               ▶ View Our Work
             </Btn>
           </div>
 
-          <div className="mt-12 flex flex-wrap gap-10">
+          <div style={{ animationDelay: ".4s" }} className="rw-up mt-12 flex flex-wrap gap-10">
             {stats.map(([n, l]) => (
               <div key={l}>
                 <p className="text-2xl font-extrabold">{n}</p>
@@ -576,7 +582,7 @@ export default function Hero() {
         </div>
 
         {/* RIGHT IMAGE PLACEHOLDER */}
-        <div className="relative flex min-h-[350px] items-center justify-center lg:min-h-[520px]">
+        <div style={{ animationDelay: ".3s" }} className="rw-up relative flex min-h-[350px] items-center justify-center lg:min-h-[520px]">
           <img
             src="/images/app-hero.png"
             alt="Mobile App Development Showcase"

@@ -1,4 +1,5 @@
 import { Fragment, useState } from "react";
+import { HeroBackground, HeroBadge } from "../HeroTheme";
 import { motion, useReducedMotion } from "motion/react";
 
 const reasons = [
@@ -97,7 +98,7 @@ const responsiveCss = `
 }
 
 @media (max-width: 767px) {
-  .au-hero { padding-top: 4rem !important; padding-bottom: 2.5rem !important; }
+  .au-hero { padding-top: 8rem !important; padding-bottom: 2.5rem !important; }
   .au-br { display: none; }
   .au-label { font-size: 1.1rem !important; }
   .au-body { font-size: 1rem !important; line-height: 1.7 !important; }
@@ -390,49 +391,27 @@ export default function AboutUs() {
     };
 
   return (
-    <div className="min-h-screen overflow-x-hidden bg-[#1e1e1e] font-['Plus_Jakarta_Sans',system-ui,sans-serif] text-[#fdfaf9] transition-colors duration-300 light:bg-[#fafafa] light:text-[#1c1c1c]">
+    <div data-nav-offset className="-mt-[var(--nav-h)] min-h-screen overflow-x-hidden bg-[#1e1e1e] font-['Plus_Jakarta_Sans',system-ui,sans-serif] text-[#fdfaf9] transition-colors duration-300 light:bg-[#fafafa] light:text-[#1c1c1c]">
 
       <style>{responsiveCss}</style>
 
       {/* HERO */}
 
-      <section className="au-hero relative overflow-hidden px-5 pb-16 pt-24 text-center">
+      <section className="au-hero relative overflow-hidden bg-[#1a1a1a] px-5 pb-16 pt-36 text-center light:bg-white lg:pb-20 lg:pt-44">
 
-        <motion.div
-          aria-hidden="true"
-          className="pointer-events-none absolute left-1/2 top-0 h-[400px] w-[400px] -translate-x-1/2 rounded-full bg-[#ef5d39]/10 blur-[100px]"
-          animate={
-            shouldReduceMotion
-              ? {}
-              : {
-                scale: [1, 1.25, 1],
-                opacity: [0.3, 0.7, 0.3],
-              }
-          }
-          transition={{
-            duration: 8,
-            repeat: Infinity,
-            ease: "easeInOut",
-          }}
-        />
+        <HeroBackground glow="left-1/2" />
 
         <div className="relative z-10 mx-auto max-w-[1500px]">
 
           {/* H1: the one and only page title */}
-          {/* <LetterReveal
-            as="h1"
-            text="We Are a Digital Marketing Agency For Visually Compelling Stories."
-            reducedMotion={shouldReduceMotion}
-            className={`mx-auto max-w-[1200px] ${type.h1}`}
-          /> */}
-
-          <LetterReveal
-            as="h1"
-            text="We Are a Digital Marketing Agency For Visually Compelling Stories."
-            highlight="Digital Marketing Agency"
-            reducedMotion={shouldReduceMotion}
-            className={`mx-auto max-w-[1200px] ${type.h1}`}
-          />
+          <HeroBadge>About Us</HeroBadge>
+          <h1
+            className="rw-up mx-auto mt-7 max-w-[1100px] text-balance text-4xl font-extrabold leading-[1.08] sm:text-5xl lg:text-7xl"
+            style={{ animationDelay: ".1s" }}
+          >
+            We Are a <span className="rw-grad-text">Digital Marketing Agency</span>{" "}
+            For Visually Compelling Stories.
+          </h1>
 
           {/* <Reveal
             delay={0.35}
