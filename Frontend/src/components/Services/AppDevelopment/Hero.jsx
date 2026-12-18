@@ -520,15 +520,24 @@ const Btn = ({ children, ghost, href = "/contact" }) => (
     className={`group relative inline-flex items-center overflow-hidden rounded-full border px-6 py-3 text-sm font-semibold transition-all duration-300 hover:-translate-y-0.5 ${
       ghost
         ? "border-[color:var(--ap-line)] bg-[color:var(--ap-chip)] text-[color:var(--ap-text)] hover:border-[#ff6b3d] hover:text-white"
-        : `border-transparent text-white ${grad} hover:border-black`
+        : `border-transparent text-white ${grad} hover:border-[color:var(--ap-line)]`
     }`}
   >
+    {/* fill jo hover par neeche se upar aata hai */}
     <span
       className={`absolute inset-0 translate-y-full transition-transform duration-300 ease-out group-hover:translate-y-0 ${
-        ghost ? grad : "bg-black"
+        ghost ? grad : "bg-[color:var(--ap-bg)]"
       }`}
-    />
-    <span className="relative z-10 flex items-center gap-2">
+    >
+      {/* chip ka rang upar se, taaki bilkul View Our Work jaisa dikhe */}
+      {!ghost && <span className="absolute inset-0 bg-[color:var(--ap-chip)]" />}
+    </span>
+
+    <span
+      className={`relative z-10 flex items-center gap-2 transition-colors duration-300 ${
+        ghost ? "" : "group-hover:text-[color:var(--ap-text)]"
+      }`}
+    >
       {children}
     </span>
   </a>
@@ -566,7 +575,7 @@ export default function Hero() {
 
           <div style={{ animationDelay: ".3s" }} className="rw-up mt-8 flex flex-wrap gap-3">
             <Btn>Start Your Project →</Btn>
-            <Btn ghost href="/projects">
+            <Btn ghost href="#our-work">
               ▶ View Our Work
             </Btn>
           </div>

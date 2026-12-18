@@ -263,7 +263,7 @@ export default function TrustedBySection() {
 
             <Reveal delay={0.4}>
               <a
-                href="#contact"
+                href="/contact"
                 className="mt-8 inline-block rounded-full bg-[#f15a3a] px-8 py-3.5 text-base font-medium text-white transition-all duration-300 hover:bg-[#ff704d] hover:shadow-[0_0_25px_rgba(241,90,58,0.25)]"
               >
                 Book A Growth Consultation
