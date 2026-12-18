@@ -263,6 +263,20 @@ export const homeContentApi = {
 };
 
 /* =========================================
+   CONTACT FORM API
+========================================= */
+
+export const contactApi = {
+  // Public website
+  send: (message) => request("/contact", { method: "POST", body: message }),
+
+  // Admin dashboard
+  adminList: (params = {}) => request(`/admin/messages${qs(params)}`),
+  setStatus: (id, status) => request(`/admin/messages/${id}`, { method: "PATCH", body: { status } }),
+  remove: (id) => request(`/admin/messages/${id}`, { method: "DELETE" }),
+};
+
+/* =========================================
    CAREERS API
 ========================================= */
 

@@ -18,6 +18,7 @@ import heroRoutes from './routes/hero.js';
 import homeContentRoutes from './routes/homeContentRoutes.js';
 import careerRoutes from './routes/careerRoutes.js';
 import adminCareerRoutes from './routes/adminCareerRoutes.js';
+import { contactRoutes, adminMessageRoutes } from './routes/contactRoutes.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
@@ -87,6 +88,8 @@ app.use('/api/hero', heroRoutes);
 app.use('/api/home-content', homeContentRoutes);
 app.use('/api/careers', careerRoutes);
 app.use('/api/admin/careers', adminCareerRoutes);
+app.use('/api/contact', contactRoutes);
+app.use('/api/admin/messages', adminMessageRoutes);
 
 // 404 and error handlers MUST REMAIN LAST
 app.use(notFound);

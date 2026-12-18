@@ -19,6 +19,7 @@ import BlogPost from "./Pages/BlogPost";
 import Careers from "./Pages/Careers";
 import AdminCareers from "./Pages/AdminCareers";
 import AdminHome from "./Pages/AdminHome";
+import AdminMessages from "./Pages/AdminMessages";
 import RouteSeo from "./components/Seo/RouteSeo";
 import ScrollToTop from "./components/ScrollToTop/ScrollToTop";
 import WebDevelopmentt from "./components/Services/WebDevelopmentt";
@@ -54,6 +55,7 @@ const AppLayout = () => {
         <Route path="/admin/dashboard" element={<AdminBlog />} />
         <Route path="/admin/home" element={<AdminHome />} />
         <Route path="/admin/careers" element={<AdminCareers />} />
+        <Route path="/admin/messages" element={<AdminMessages />} />
 
         {/* Services */}
         <Route path="/services" element={<AllServices />} />

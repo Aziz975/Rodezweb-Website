@@ -96,7 +96,7 @@ function Detail({ service, reduceMotion }) {
               duration: reduceMotion ? 0 : 0.35,
               delay: reduceMotion ? 0 : index * 0.07,
             }}
-            className="rounded-full bg-white px-5 py-2.5 text-[13px] font-medium text-black [html.light_&]:bg-[#e8552d]/10 [html.light_&]:text-white sm:px-6 sm:py-3 sm:text-[15px]"
+            className="rounded-full bg-white px-5 py-2.5 text-[13px] font-medium text-black [html.light_&]:bg-[#e8552d] [html.light_&]:text-white sm:px-6 sm:py-3 sm:text-[15px]"
           >
             {tag}
           </motion.span>
@@ -189,12 +189,7 @@ export default function ServicesSection() {
   }, []);
 
   return (
-    <section
-      ref={sectionRef}
-      className={`sv-root relative w-full text-[color:var(--sv-text)] ${
-        pinned ? "h-[600vh]" : ""
-      }`}
-    >
+    <section className="sv-root relative w-full text-[color:var(--sv-text)]">
       <style>{`
         .sv-root {
           --sv-bg: #050608;
@@ -243,6 +238,31 @@ export default function ServicesSection() {
         }
       `}</style>
 
+      {/* Heading: scrolls away before the list below is pinned */}
+      <div className="mx-auto w-full max-w-[1300px] px-5 pb-12 pt-16 sm:px-6 lg:pb-10 lg:pt-24">
+        <p className="rw-eyebrow flex items-center gap-2">
+          <span className="rw-dot" aria-hidden="true" />
+          Our Services
+        </p>
+
+        <div className="mt-4 grid gap-6 lg:grid-cols-[1.15fr_1fr] lg:gap-10">
+          <h2 className="rw-heading">
+            Digital Solutions <br className="hidden sm:block" />
+            That Drive <br className="hidden sm:block" />
+            Business Growth
+          </h2>
+
+          <p className="rw-lead max-w-[500px] text-white lg:mt-9 lg:self-center [html.light_&]:text-[#555555]">
+            From building high-performing websites to executing data-driven
+            marketing campaigns, we help businesses establish a stronger
+            online presence, attract more customers, and achieve measurable
+            growth.
+          </p>
+        </div>
+      </div>
+
+      {/* Scroll track: its height sets how long the list stays pinned */}
+      <div ref={sectionRef} className={`relative ${pinned ? "h-[600vh]" : ""}`}>
       {/* Sticky screen */}
       <div
   className={`relative isolate w-full overflow-hidden ${
@@ -411,6 +431,7 @@ export default function ServicesSection() {
         </div>
 
         
+      </div>
       </div>
     </section>
   );

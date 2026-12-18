@@ -1,5 +1,5 @@
 import { NavLink, useNavigate } from "react-router-dom";
-import { LogOut, BookOpen, Briefcase, House } from "lucide-react";
+import { LogOut, BookOpen, Briefcase, House, Mail } from "lucide-react";
 import { authApi } from "../../lib/api";
 
 // Shared header for every admin page: title, section tabs and logout.
@@ -7,6 +7,7 @@ const tabs = [
   { to: "/admin/home", label: "Home Page", icon: House },
   { to: "/admin/dashboard", label: "Blogs", icon: BookOpen },
   { to: "/admin/careers", label: "Careers", icon: Briefcase },
+  { to: "/admin/messages", label: "Messages", icon: Mail },
 ];
 
 export default function AdminHeader({ title = "Admin Dashboard" }) {
@@ -32,7 +33,7 @@ export default function AdminHeader({ title = "Admin Dashboard" }) {
         </div>
 
         <div className="flex flex-wrap items-center gap-3">
-          <nav aria-label="Admin sections" className="flex rounded-xl border border-white/10 bg-[#0b0f10] p-1">
+          <nav aria-label="Admin sections" className="flex flex-wrap rounded-xl border border-white/10 bg-[#0b0f10] p-1">
             {tabs.map(({ to, label, icon: Icon }) => (
               <NavLink
                 key={to}

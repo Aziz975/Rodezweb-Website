@@ -60,6 +60,15 @@ const env = {
   sessionHours: Number(process.env.SESSION_HOURS) || 24,
   cookieName: process.env.COOKIE_NAME || 'circulogy_admin_token',
   cookieSameSite: sameSite,
+  // Contact form emails (utils/mailer.js)
+  contactEmail: process.env.CONTACT_EMAIL || 'info@rodezweb.com',
+  smtp: {
+    host: process.env.SMTP_HOST || '',
+    port: Number(process.env.SMTP_PORT) || 465,
+    user: process.env.SMTP_USER || '',
+    password: process.env.SMTP_PASSWORD || '',
+    from: process.env.SMTP_FROM || process.env.SMTP_USER || 'info@rodezweb.com',
+  },
 };
 
 export default env;

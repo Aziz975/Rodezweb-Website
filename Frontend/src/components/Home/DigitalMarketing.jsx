@@ -89,7 +89,7 @@ export default function DigitalMarketing() {
   const [active, setActive] = useState(0);
 
   return (
-    <div className="dm-root min-h-screen w-full overflow-x-hidden bg-[color:var(--dm-bg)] pb-5 text-[color:var(--dm-text)] ">
+    <div className="dm-root min-h-screen w-full overflow-x-hidden bg-[color:var(--dm-bg)] pb-16 lg:pb-24 text-[color:var(--dm-text)] ">
 
       <style>{`
         .dm-root {
@@ -428,32 +428,6 @@ export default function DigitalMarketing() {
               </motion.div>
             );
           })}
-        </div>
-      </section>
-
-      {/* ===================== OUR SERVICES ===================== */}
-
-      <section className="mx-auto mt-10 w-full max-w-[1300px] px-5 sm:px-6 lg:mt-20">
-
-        <div>
-          <Label>Our Services</Label>
-        </div>
-
-        <div className="mt-4 grid gap-6 lg:grid-cols-[1.15fr_1fr] lg:gap-10">
-
-          <h2 className="rw-heading">
-            Digital Solutions <br className="hidden sm:block" />
-            That Drive <br className="hidden sm:block" />
-            Business Growth
-          </h2>
-
-          <p className="rw-lead max-w-[500px] [html.light_&]:text-[#555555] text-[white] lg:mt-9 lg:self-center">
-            From building high-performing websites to executing data-driven
-            marketing campaigns, we help businesses establish a stronger
-            online presence, attract more customers, and achieve measurable
-            growth.
-          </p>
-
         </div>
       </section>
 

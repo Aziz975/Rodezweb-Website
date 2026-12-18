@@ -37,7 +37,7 @@ const faqs = [
 const logos = [
   { src: "images/Furrvita_Logo.avif", alt: "Client 1" },
   { src: "images/Ld_New_Logo.avif", alt: "Client 2" },
-  { src: "images/logo-dark.svg", alt: "Client 3" },
+  { src: "images/shrijain.png", alt: "Client 3" },
   { src: "images/ZERO_LABEL_LOGO.avif", alt: "Client 4" },
   { src: "images/Nidal_Logo_TM.avif", alt: "Client 5" },
   { src: "images/rudra-ratan.jpg", alt: "Client 6" },
