@@ -215,16 +215,28 @@ const Title = ({ a, b, c }) => (
 
 const projects = [
   {
-    title: "Fitness Booking App",
+    title: "Ekalakaar App",
     category: "Mobile App · React Native · Node.js",
     image: "/work/ekalakaar.png",
     url: "https://www.ekalakaar.com/",
   },
   {
-    title: "Circulogy Platform",
+    title: "Brainee App",
     category: "Web App · Sustainability",
-    image: "/work/web-app.jpg",
-    url: "",
+    image: "/work/brainee-app.png",
+    url: "https://trybrainee.app/",
+  },
+   {
+    title: "MyShopzzy",
+    category: "Web App · Sustainability",
+    image: "/work/myshopzzy.png",
+    url: "https://www.myshopzzy.com/",
+  },
+   {
+    title: "MyShopzzy",
+    category: "Web App · Sustainability",
+    image: "/work/Ooulet.png",
+    url: "https://ooulet.com/",
   },
 ];
 
@@ -326,11 +338,11 @@ export default function PhoneShowCase() {
                 rel={project.url ? "noopener noreferrer" : undefined}
                 className="group block w-[85%] shrink-0 snap-start overflow-hidden rounded-2xl border border-[color:var(--ap-line)] bg-[color:var(--ap-card)] sm:w-[70%] md:w-[calc(50%-12px)]"
               >
-                <div className="relative h-64 overflow-hidden bg-[#d94a1f] sm:h-72">
+                <div className="relative h-64 bg-[#d94a1f] sm:h-72">
                   <img
                     src={project.image}
                     alt={project.title}
-                    className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                    className="h-full w-full transition-transform duration-700 group-hover:scale-105"
                   />
                   <span className="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-transparent" />
                 </div>
