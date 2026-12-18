@@ -699,9 +699,65 @@ function StatsBand() {
 
 function Process() {
   const reduce = useReducedMotion();
+  const sectionRef = useRef(null);
+  const timerRef = useRef(null);
+  const phaseRef = useRef("idle");
+  const [active, setActive] = useState(-1);
+
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el) return;
+
+    const stop = () => {
+      clearInterval(timerRef.current);
+      timerRef.current = null;
+    };
+
+    const start = () => {
+      if (reduce || phaseRef.current !== "idle") return;
+      phaseRef.current = "running";
+      let i = 0;
+      setActive(0);
+      timerRef.current = setInterval(() => {
+        i += 1;
+        setActive(i);
+        if (i >= steps.length - 1) {
+          stop();
+          phaseRef.current = "done";
+        }
+      }, 1100);
+    };
+
+    const reset = () => {
+      stop();
+      phaseRef.current = "idle";
+      setActive(-1);
+    };
+
+    if (reduce) {
+      setActive(steps.length - 1);
+      return undefined;
+    }
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.intersectionRatio >= 0.3) start();
+        else if (entry.intersectionRatio === 0) reset();
+      },
+      { threshold: [0, 0.3] }
+    );
+
+    observer.observe(el);
+    return () => {
+      observer.disconnect();
+      stop();
+    };
+  }, [reduce]);
+
+  const progress = (Math.max(active, 0) / (steps.length - 1)) * 80;
 
   return (
-    <section className="bg-[color:var(--wd-bg2)] py-20 sm:py-24 lg:py-28">
+    <section ref={sectionRef} className="bg-[color:var(--wd-bg2)] py-20 sm:py-24 lg:py-28">
       <div className={containerClass}>
         <div className="mb-16 text-center">
           <Eyebrow center>Our Process</Eyebrow>
@@ -722,36 +778,32 @@ function Process() {
             }}
             aria-hidden="true"
           />
+          <div
+            className="absolute left-[8%] top-[34px] hidden h-0.5 bg-[#f05a2d] transition-all duration-1000 ease-in-out md:block"
+            style={{ width: `${progress * 1.05}%` }}
+            aria-hidden="true"
+          />
 
           {steps.map((s, i) => (
-            <motion.div
-              key={s.title}
-              initial={{ opacity: 0, y: reduce ? 0 : 40 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-60px" }}
-              transition={{
-                duration: reduce ? 0 : 0.6,
-                delay: reduce ? 0 : i * 0.14,
-                ease: EASE,
-              }}
-              className="group relative text-center"
-            >
+            <div key={s.title} className="group relative text-center">
               <div
-                className={`relative mx-auto mb-6 flex h-[68px] w-[68px] items-center justify-center rounded-full border-2 border-[#f05a2d] text-xl font-extrabold transition-all duration-300 group-hover:scale-110 group-hover:bg-[#f05a2d] group-hover:text-white ${
-                  i === 2
-                    ? "bg-[#f05a2d] text-white"
-                    : "bg-[color:var(--wd-bg)] text-[#f05a2d]"
+                  className={`relative mx-auto mb-6 flex h-[68px] w-[68px] items-center justify-center rounded-full border-2 border-[#f05a2d] text-xl font-extrabold transition-all duration-500 ease-out ${
+                    i === active
+                      ? "scale-110 bg-[#f05a2d] text-white shadow-[0_0_28px_rgba(255,107,61,0.65)]"
+                      : i < active
+                        ? "bg-[#ffd9cc] text-[#f05a2d]"
+                        : "bg-[color:var(--wd-bg)] text-[#f05a2d]"
                 }`}
               >
                 {String(i + 1).padStart(2, "0")}
               </div>
 
-              <h4 className="mb-2.5 text-[19px] font-bold">{s.title}</h4>
+                <h4 className={`mb-2.5 text-[19px] font-bold transition-colors duration-500 ${i === active ? "text-[#f05a2d]" : ""}`}>{s.title}</h4>
 
-              <p className="px-2 text-sm leading-relaxed text-[color:var(--wd-soft)]">
+                <p className={`px-2 text-sm leading-relaxed transition-colors duration-500 ${i === active ? "text-[color:var(--wd-text)]" : "text-[color:var(--wd-soft)]"}`}>
                 {s.text}
               </p>
-            </motion.div>
+            </div>
           ))}
         </div>
       </div>

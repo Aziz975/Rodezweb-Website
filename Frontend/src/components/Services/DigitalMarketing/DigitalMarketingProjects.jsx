@@ -1,0 +1,108 @@
+import { useRef } from "react";
+import { FiArrowLeft, FiArrowRight, FiArrowUpRight } from "react-icons/fi";
+
+const projects = [
+  {
+    title: "Brand Growth Campaign",
+    category: "Digital Marketing · Social Media",
+    image: "/images/kanchan.png",
+    url: "https://kanchangroup.org/",
+  },
+  {
+    title: "Ecommerce Marketing",
+    category: "Performance Marketing · SEO",
+    image: "/images/tiranga-water.png",
+    url: "https://tirangawater.com/",
+  },
+];
+
+export default function DigitalMarketingProjects() {
+  const trackRef = useRef(null);
+
+  const scrollProjects = (direction) => {
+    const track = trackRef.current;
+    if (!track) return;
+
+    const card = track.firstElementChild;
+    const gap = parseFloat(window.getComputedStyle(track).columnGap) || 24;
+    const distance = (card?.getBoundingClientRect().width || track.clientWidth) + gap;
+
+    track.scrollBy({
+      left: direction * distance,
+      behavior: "smooth",
+    });
+  };
+
+  return (
+    <section id="digital-work" className="scroll-mt-24 bg-[color:var(--dm-bg)] px-6 py-20 lg:px-10 lg:py-24">
+      <div className="mx-auto max-w-7xl">
+        <div className="mb-10 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <p className="mb-3 flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-[color:var(--dm-soft)]">
+              <i className="h-1.5 w-1.5 rounded-full bg-[#ff6b3d]" />
+              Selected work
+            </p>
+            <h2 className="text-3xl font-extrabold leading-tight md:text-5xl">
+              Projects We're <span className="text-[#ff6b3d]">Proud Of</span>
+            </h2>
+          </div>
+        </div>
+
+        <div className="flex items-center gap-3 sm:gap-5">
+          <button
+            type="button"
+            onClick={() => scrollProjects(-1)}
+            aria-label="Previous project"
+            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[color:var(--dm-line)] text-[color:var(--dm-text)] transition hover:border-[#ff6b3d] hover:text-[#ff6b3d]"
+          >
+            <FiArrowLeft />
+          </button>
+
+          <div
+            ref={trackRef}
+            className="flex min-w-0 flex-1 snap-x snap-mandatory gap-6 overflow-x-auto scroll-smooth py-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          >
+            {projects.map((project) => (
+              <a
+                key={project.title}
+                href={project.url || undefined}
+                target={project.url ? "_blank" : undefined}
+                rel={project.url ? "noopener noreferrer" : undefined}
+                className="group block w-[85%] shrink-0 snap-start overflow-hidden rounded-2xl border border-[color:var(--dm-line)] bg-[color:var(--dm-card)] sm:w-[70%] md:w-[calc(50%-12px)]"
+              >
+                <div className="relative h-64 overflow-hidden bg-[#d94a1f] sm:h-72">
+                  <img
+                    src={project.image}
+                    alt={project.title}
+                    className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                  />
+                  <span className="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-transparent" />
+                </div>
+                <div className="flex items-center justify-between p-5">
+                  <div>
+                    <h3 className="font-bold transition-colors duration-300 group-hover:text-[#ff6b3d]">
+                      {project.title}
+                    </h3>
+                    <p className="mt-1 text-xs text-[color:var(--dm-mute)]">{project.category}</p>
+                  </div>
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gradient-to-r from-[#ff6b3d] to-[#f15a38] text-white">
+                    <FiArrowUpRight />
+                  </span>
+                </div>
+              </a>
+            ))}
+          </div>
+
+          <button
+            type="button"
+            onClick={() => scrollProjects(1)}
+            aria-label="Next project"
+            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[color:var(--dm-line)] text-[color:var(--dm-text)] transition hover:border-[#ff6b3d] hover:text-[#ff6b3d]"
+          >
+            <FiArrowRight />
+          </button>
+        </div>
+      </div>
+    </section>
+  );
+}
