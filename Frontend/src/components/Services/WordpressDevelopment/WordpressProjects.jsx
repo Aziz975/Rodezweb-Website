@@ -17,20 +17,20 @@ const projects = [
   {
     title: "Custom WordPress Website",
     category: "Elementor · Responsive Design",
-    image: "/work/wp-custom.png",
-    url: "https://example.com/wordpress",
+    image: "/work/brinkbeauty.png",
+    url: "https://brinkbeauty.in/",
   },
   {
     title: "Landing Page",
     category: "WordPress · Lead Generation",
-    image: "/work/wp-landing.png",
-    url: "https://example.com/landing-page",
+    image: "/work/balance-soma.png",
+    url: "https://balancesoma.com/",
   },
   {
     title: "Website Redesign",
     category: "WordPress · Performance",
-    image: "/work/wp-redesign.png",
-    url: "https://example.com/wordpress-redesign",
+    image: "/work/salon-mastermind.png",
+    url: "https://salonmasterminds.in/",
   },
 ];
 

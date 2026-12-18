@@ -198,6 +198,7 @@
 
 
 import { useRef, useState } from "react";
+import { FiArrowLeft, FiArrowRight, FiArrowUpRight } from "react-icons/fi";
 
 const O = "text-[#ff6b3d]";
 const grad = "bg-gradient-to-r from-[#ff6b3d] to-[#f15a38]";
@@ -213,8 +214,18 @@ const Title = ({ a, b, c }) => (
 );
 
 const projects = [
-  { t: "Fitness Booking App", s: "Mobile App · React Native · Node.js", g: "from-orange-700 to-orange-500", phone: false },
-  { t: "Circulogy Platform", s: "Web App · Sustainability", g: "from-indigo-900 to-violet-500", phone: true },
+  {
+    title: "Fitness Booking App",
+    category: "Mobile App · React Native · Node.js",
+    image: "/work/ekalakaar.png",
+    url: "https://www.ekalakaar.com/",
+  },
+  {
+    title: "Circulogy Platform",
+    category: "Web App · Sustainability",
+    image: "/work/web-app.jpg",
+    url: "",
+  },
 ];
 
 /* ---------- ADD YOUR VIDEOS HERE ---------- */
@@ -269,28 +280,81 @@ function VideoCard({ src, poster }) {
 }
 
 export default function PhoneShowCase() {
+  const projectTrackRef = useRef(null);
+
+  const scrollProjects = (direction) => {
+    const track = projectTrackRef.current;
+    if (!track) return;
+
+    const card = track.firstElementChild;
+    const gap = parseFloat(window.getComputedStyle(track).columnGap) || 24;
+    const distance = (card?.getBoundingClientRect().width || track.clientWidth) + gap;
+
+    track.scrollBy({
+      left: direction * distance,
+      behavior: "smooth",
+    });
+  };
+
   return (
     <>
       {/* PROJECTS */}
       <section id="our-work" className="mx-auto max-w-7xl scroll-mt-24 px-6 pb-24">
-        <div className="mb-10 flex items-end justify-between">
+        <div className="mb-10 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
           <div><Eyebrow>Selected work</Eyebrow><Title a="Projects We're" b="Proud Of" c="" /></div>
-          <a href="/projects" className="rounded-full border border-[color:var(--ap-line)] px-5 py-2 text-xs font-semibold transition hover:border-[#ff6b3d] hover:text-[#ff6b3d]">View All Projects →</a>
         </div>
-        <div className="grid gap-6 md:grid-cols-2">
-          {projects.map((p) => (
-            <div key={p.t} className="overflow-hidden rounded-2xl border border-[color:var(--ap-line)] bg-[color:var(--ap-card)]">
-              <div className={`flex h-64 items-end justify-center bg-gradient-to-br ${p.g} pt-10`}>
-                {p.phone
-                  ? <div className="h-full w-32 rounded-t-3xl border-4 border-b-0 border-black bg-white p-3"><div className={`h-16 rounded-xl ${grad}`} /></div>
-                  : <div className="w-[70%] rounded-t-xl bg-white p-3"><div className="h-14 rounded bg-[#111]" /><div className="mt-2 grid grid-cols-3 gap-2">{[...Array(3)].map((_, i) => <div key={i} className="h-8 rounded bg-zinc-200" />)}</div></div>}
-              </div>
-              <div className="flex items-center justify-between p-5">
-                <div><p className="font-bold">{p.t}</p><p className="text-xs text-[color:var(--ap-mute)]">{p.s}</p></div>
-                <span className={`flex h-9 w-9 items-center justify-center rounded-full text-white ${grad}`}>↗</span>
-              </div>
-            </div>
-          ))}
+
+        <div className="flex items-center gap-3 sm:gap-5">
+          <button
+            type="button"
+            onClick={() => scrollProjects(-1)}
+            aria-label="Previous project"
+            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[color:var(--ap-line)] text-[color:var(--ap-text)] transition hover:border-[#ff6b3d] hover:text-[#ff6b3d]"
+          >
+            <FiArrowLeft />
+          </button>
+
+          <div
+            ref={projectTrackRef}
+            className="flex min-w-0 flex-1 snap-x snap-mandatory gap-6 overflow-x-auto scroll-smooth py-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          >
+            {projects.map((project) => (
+              <a
+                key={project.title}
+                href={project.url || undefined}
+                target={project.url ? "_blank" : undefined}
+                rel={project.url ? "noopener noreferrer" : undefined}
+                className="group block w-[85%] shrink-0 snap-start overflow-hidden rounded-2xl border border-[color:var(--ap-line)] bg-[color:var(--ap-card)] sm:w-[70%] md:w-[calc(50%-12px)]"
+              >
+                <div className="relative h-64 overflow-hidden bg-[#d94a1f] sm:h-72">
+                  <img
+                    src={project.image}
+                    alt={project.title}
+                    className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                  />
+                  <span className="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-transparent" />
+                </div>
+                <div className="flex items-center justify-between p-5">
+                  <div>
+                    <p className="font-bold transition-colors duration-300 group-hover:text-[#ff6b3d]">{project.title}</p>
+                    <p className="mt-1 text-xs text-[color:var(--ap-mute)]">{project.category}</p>
+                  </div>
+                  <span className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-white ${grad}`}>
+                    <FiArrowUpRight />
+                  </span>
+                </div>
+              </a>
+            ))}
+          </div>
+
+          <button
+            type="button"
+            onClick={() => scrollProjects(1)}
+            aria-label="Next project"
+            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[color:var(--ap-line)] text-[color:var(--ap-text)] transition hover:border-[#ff6b3d] hover:text-[#ff6b3d]"
+          >
+            <FiArrowRight />
+          </button>
         </div>
       </section>
 
