@@ -294,18 +294,7 @@ export default function PhoneShowCase() {
         </div>
       </section>
 
-      {/* TESTIMONIALS: 4 videos, 2 per row, no text */}
-      <section className="bg-[color:var(--ap-bg2)] px-6 py-24">
-        <div className="mx-auto max-w-5xl text-center">
-          <Eyebrow center>Client testimonials</Eyebrow>
-          <Title a="Trusted by Companies" b="Building Their Future" c="" />
-          <div className="mt-12 grid gap-6 md:grid-cols-2">
-            {videos.map((v, i) => (
-              <VideoCard key={i} src={v.src} poster={v.poster} />
-            ))}
-          </div>
-        </div>
-      </section>
+
     </>
   );
 }

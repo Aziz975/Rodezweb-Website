@@ -381,7 +381,10 @@
 
 
 
-const clients = ["Circulogy", "AMCOL", "Konsole", "Pinnacle", "Driftwork", "Sterling", "Banyan Paradise", "Eye-care"];
+import { BRAND_LOGOS } from "../../../lib/brandLogos";
+
+// Same brands as the home page
+const clients = BRAND_LOGOS;
 
 export default function TrustedBySection() {
   const loop = [...clients, ...clients];
@@ -409,9 +412,15 @@ export default function TrustedBySection() {
           {loop.map((c, i) => (
             <div
               key={i}
-              className="flex h-16 w-52 shrink-0 items-center justify-center rounded-2xl border border-[color:var(--wp-line)] bg-[color:var(--wp-chip)] text-lg font-bold text-[color:var(--wp-text)] transition-all duration-300 hover:border-[#ff6b3d] hover:text-[#ff6b3d]"
+              aria-hidden={i >= clients.length}
+              className="flex h-16 w-52 shrink-0 items-center justify-center rounded-2xl border border-[color:var(--wp-line)] bg-white px-5 transition-all duration-300 hover:border-[#ff6b3d]"
             >
-              {c}
+              <img
+                src={c.src}
+                alt={i >= clients.length ? "" : c.name}
+                loading="lazy"
+                className="max-h-11 max-w-full object-contain"
+              />
             </div>
           ))}
         </div>

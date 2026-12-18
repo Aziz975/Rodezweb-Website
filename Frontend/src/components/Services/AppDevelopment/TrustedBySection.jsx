@@ -152,6 +152,7 @@
 import { useEffect, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { motion, useInView, useReducedMotion } from "motion/react";
+import { BRAND_LOGOS } from "../../../lib/brandLogos";
 
 /* Fade + slide up when the element scrolls into view */
 function Reveal({ children, delay = 0, className = "", y = 35 }) {
@@ -181,16 +182,8 @@ function Reveal({ children, delay = 0, className = "", y = 35 }) {
 }
 
 /* Logo sources */
-const clients = [
-  { name: "Government of Telangana", src: "/images/img1.png" },
-  { name: "K.J. Institute of Engineering & Technology, Savli", src: "/images/img2.png" },
-  { name: "Eye-care Hospital", src: "/images/img3.png" },
-  { name: "Sterling Cancer Hospitals", src: "/images/img4.png" },
-  { name: "Banyan Paradise The Resort", src: "/images/img5.png" },
-  { name: "Swapna Srushti Water Park", src: "/images/img6.png" },
-  { name: "Client 7", src: "/images/cap-India.png" },
-  { name: "Client 8", src: "/images/img2.png" },
-];
+// Same brands as the home page
+const clients = BRAND_LOGOS;
 
 export default function TrustedBySection() {
   const trackRef = useRef(null);

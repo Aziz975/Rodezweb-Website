@@ -691,23 +691,23 @@ const serviceLinks = [
 const landingPages = [
   {
     label: "Website Development",
-    href: "/landing-pages/website-development",
+    href: "/services/web-development",
   },
   {
     label: "Website Design",
-    href: "/landing-pages/website-design",
+    href: "/services/web-development",
   },
   {
     label: "SEO Services",
-    href: "/landing-pages/seo-services",
+    href: "/services/digital-marketing",
   },
   {
     label: "E-commerce Development",
-    href: "/landing-pages/ecommerce-development",
+    href: "/services/shopify-development",
   },
   {
     label: "Digital Marketing",
-    href: "/landing-pages/digital-marketing",
+    href: "/services/digital-marketing",
   },
 ];
 
@@ -1070,7 +1070,7 @@ export default function Footer() {
 
                   <ul className="mt-4 flex flex-col gap-3 text-sm text-slate-400 sm:text-[15px]">
                     {landingPages.map((item) => (
-                      <li key={item.href}>
+                      <li key={item.label}>
                         <a
                           href={item.href}
                           className="transition duration-300 hover:text-[#f05a2d]"

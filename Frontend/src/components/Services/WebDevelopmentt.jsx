@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { HeroBackground, HeroBadge, HeroButton } from "../HeroTheme";
+import { BRAND_LOGOS } from "../../lib/brandLogos";
 import { Link } from "react-router-dom";
 import {
   motion,
@@ -33,7 +34,7 @@ import {
   SiReact,
   SiTailwindcss,
 } from "react-icons/si";
-import TestimonialsSection from "../Home/TestimonialsSection";
+
 
 /*
   Your existing testimonials carousel is reused here.
@@ -488,24 +489,15 @@ function Hero() {
         <ul className="flex w-max animate-[logo-scroll_40s_linear_infinite] hover:[animation-play-state:paused]">
           {/* list is repeated 4 times so the loop has no gap on wide screens */}
           {[1, 2, 3, 4]
-            .flatMap(() => [
-              // add each logo path in the empty quotes
-              ["Rudra Centre", "/images/Nidal_Logo_TM.avif"],
-              ["Zero Label", "/images/ZERO_LABEL_LOGO.avif"],
-              ["Jain Ji", "/images/shrijain.png"],
-              ["La Diamantés", "/images/Ld_New_Logo.avif"],
-              ["Rudra Ratan", "/images/rudra-ratan.jpg"],
-              ["Konsole", "/images/Konsole.png"],
-              ["KORRAJ", "/images/KOORRAJ.avif"],
-            ])
-            .map(([name, src], i) => (
+            .flatMap(() => BRAND_LOGOS) // same brands as the home page
+            .map(({ name, src }, i) => (
               <li
                 key={i}
-                aria-hidden={i >= 7}
+                aria-hidden={i >= BRAND_LOGOS.length}
                 className="mr-3 flex h-16 w-40 shrink-0 items-center justify-center rounded-2xl border border-[#eee3dc] bg-white px-5 sm:mr-5 sm:h-20 sm:w-52"
               >
                 {src ? (
-                  <img src={src} alt={name} className="max-h-12 max-w-full object-contain sm:max-h-14" />
+                  <img src={src} alt={i >= BRAND_LOGOS.length ? "" : name} className="max-h-12 max-w-full object-contain sm:max-h-14" />
                 ) : (
                   <span className="text-base font-bold text-neutral-800">{name}</span>
                 )}
@@ -667,11 +659,73 @@ function StatsBand() {
 /* Process                                                             */
 /* ------------------------------------------------------------------ */
 
+// ms between each roadmap step lighting up (same as the App Development page)
+const STEP_DELAY = 1100;
+
 function Process() {
   const reduce = useReducedMotion();
+  const sectionRef = useRef(null);
+  const timerRef = useRef(null);
+  const phaseRef = useRef("idle"); // idle | running | done
+  const [active, setActive] = useState(-1);
+
+  // Steps light up one after another when the section scrolls into view,
+  // and start over once it has left the screen completely
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el) return;
+
+    const stop = () => {
+      clearInterval(timerRef.current);
+      timerRef.current = null;
+    };
+
+    const start = () => {
+      if (phaseRef.current !== "idle") return;
+      if (reduce) {
+        phaseRef.current = "done";
+        setActive(steps.length - 1);
+        return;
+      }
+      phaseRef.current = "running";
+      let i = 0;
+      setActive(0);
+      timerRef.current = setInterval(() => {
+        i += 1;
+        setActive(i);
+        if (i >= steps.length - 1) {
+          stop();
+          phaseRef.current = "done";
+        }
+      }, STEP_DELAY);
+    };
+
+    const reset = () => {
+      stop();
+      phaseRef.current = "idle";
+      setActive(-1);
+    };
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.intersectionRatio >= 0.3) start();
+        else if (entry.intersectionRatio === 0) reset();
+      },
+      { threshold: [0, 0.3] }
+    );
+
+    observer.observe(el);
+    return () => {
+      observer.disconnect();
+      stop();
+    };
+  }, [reduce]);
+
+  // Orange line from the first circle to the active one (centres sit at 10% and 90%)
+  const progress = (Math.max(active, 0) / (steps.length - 1)) * 80;
 
   return (
-    <section className="bg-[color:var(--wd-bg2)] py-20 sm:py-24 lg:py-28">
+    <section ref={sectionRef} className="bg-[color:var(--wd-bg2)] py-20 sm:py-24 lg:py-28">
       <div className={containerClass}>
         <div className="mb-16 text-center">
           <Eyebrow center>Our Process</Eyebrow>
@@ -685,15 +739,24 @@ function Process() {
         <div className="relative grid gap-10 sm:grid-cols-2 md:grid-cols-5 md:gap-4">
           {/* dashed connector */}
           <div
-            className="absolute left-[8%] right-[8%] top-[34px] hidden h-0.5 opacity-50 md:block"
+            className="absolute left-[10%] right-[10%] top-[33px] hidden h-0.5 opacity-50 md:block"
             style={{
               background:
                 "repeating-linear-gradient(90deg,#f05a2d 0 8px,transparent 8px 16px)",
             }}
             aria-hidden="true"
           />
+          {/* progress line that fills as the steps light up */}
+          <div
+            className="absolute left-[10%] top-[33px] hidden h-0.5 bg-[#f05a2d] transition-all duration-1000 ease-in-out md:block"
+            style={{ width: `${progress}%` }}
+            aria-hidden="true"
+          />
 
-          {steps.map((s, i) => (
+          {steps.map((s, i) => {
+            const isActive = i === active;
+            const isDone = i < active;
+            return (
             <motion.div
               key={s.title}
               initial={{ opacity: 0, y: reduce ? 0 : 40 }}
@@ -707,22 +770,27 @@ function Process() {
               className="group relative text-center"
             >
               <div
-                className={`relative mx-auto mb-6 flex h-[68px] w-[68px] items-center justify-center rounded-full border-2 border-[#f05a2d] text-xl font-extrabold transition-all duration-300 group-hover:scale-110 group-hover:bg-[#f05a2d] group-hover:text-white ${
-                  i === 2
-                    ? "bg-[#f05a2d] text-white"
+                className={`relative z-10 mx-auto mb-6 flex h-[68px] w-[68px] items-center justify-center rounded-full border-2 border-[#f05a2d] text-xl font-extrabold transition-all duration-500 ease-out group-hover:scale-110 group-hover:bg-[#f05a2d] group-hover:text-white ${
+                  isActive
+                    ? "scale-110 bg-[#f05a2d] text-white shadow-[0_0_28px_rgba(240,90,45,0.65)]"
+                    : isDone
+                    ? "bg-[#ffd9cc] text-[#f05a2d]"
                     : "bg-[color:var(--wd-bg)] text-[#f05a2d]"
                 }`}
               >
                 {String(i + 1).padStart(2, "0")}
               </div>
 
-              <h4 className="mb-2.5 text-[19px] font-bold">{s.title}</h4>
+              <h4 className={`mb-2.5 text-[19px] font-bold transition-colors duration-500 ${isActive ? "text-[#f05a2d]" : ""}`}>
+                {s.title}
+              </h4>
 
-              <p className="px-2 text-sm leading-relaxed text-[color:var(--wd-soft)]">
+              <p className={`px-2 text-sm leading-relaxed transition-colors duration-500 ${isActive ? "text-[color:var(--wd-text)]" : "text-[color:var(--wd-soft)]"}`}>
                 {s.text}
               </p>
             </motion.div>
-          ))}
+            );
+          })}
         </div>
       </div>
     </section>
@@ -1204,7 +1272,6 @@ export default function WebDevelopmentt() {
       <Process />
       <TechStack />
       <Projects />
-      <TestimonialsSection />
       <Faqs />
       <CtaBanner />
     </main>

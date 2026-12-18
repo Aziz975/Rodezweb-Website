@@ -243,22 +243,18 @@
 
 
 import { useEffect, useRef, useState } from "react";
+import { Link } from "react-router-dom";
+import { motion, useReducedMotion } from "framer-motion";
+import { FiArrowRight, FiCheck } from "react-icons/fi";
+import { FaAws } from "react-icons/fa";
+import { SiDocker, SiExpress, SiFirebase, SiFlutter, SiMysql, SiNodedotjs, SiReact } from "react-icons/si";
 
 const O = "text-[#ff6b3d]";
-const grad = "bg-gradient-to-r from-[#ff6b3d] to-[#f15a38]";
 
 const Eyebrow = ({ children, center }) => (
   <p className={`mb-3 flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-[color:var(--ap-soft)] ${center ? "justify-center" : ""}`}>
     <i className="h-1.5 w-1.5 rounded-full bg-[#ff6b3d]" />{children}
   </p>
-);
-
-const Title = ({ a, b, c }) => (
-  <h2 className="text-3xl font-extrabold leading-tight md:text-5xl">{a} <span className={O}>{b}</span> {c}</h2>
-);
-
-const Btn = ({ children, href = "/contact" }) => (
-  <a href={href} className={`inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold text-white transition hover:-translate-y-0.5 hover:brightness-110 hover:shadow-lg hover:shadow-[#ff6b3d]/40 ${grad}`}>{children}</a>
 );
 
 const steps = [
@@ -269,50 +265,9 @@ const steps = [
   ["05", "Launch", "Publish on the stores, monitor and keep improving."],
 ];
 
-const stack = [["Re", "React Native", "text-sky-400"], ["No", "Node.js", "text-green-400"], ["Ex", "Express", "text-zinc-500"], ["My", "MySQL", "text-blue-400"], ["Fl", "Flutter", "text-cyan-400"], ["Fb", "Firebase", "text-yellow-400"], ["Aw", "AWS", "text-orange-400"], ["Do", "Docker", "text-blue-400"]];
 const checks = ["Smooth on Android and iOS", "Fast, offline-friendly and lightweight", "Secure login and data protection", "Push notifications and analytics ready"];
 
 const STEP_DELAY = 1100; // ms between each roadmap step
-
-/* ---------- REUSABLE SCROLL HOOK ---------- */
-function useInView(threshold = 0.25) {
-  const ref = useRef(null);
-  const [inView, setInView] = useState(false);
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.intersectionRatio >= threshold) setInView(true);
-        else if (entry.intersectionRatio === 0) setInView(false);
-      },
-      { threshold: [0, threshold] }
-    );
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, [threshold]);
-
-  return [ref, inView];
-}
-
-/* Wraps any element with a reveal animation. */
-function Reveal({ show, delay = 0, from = "up", className = "", children }) {
-  const hidden = {
-    up: "opacity-0 translate-y-8",
-    left: "opacity-0 -translate-x-10",
-    scale: "opacity-0 scale-75 translate-y-6",
-  }[from];
-
-  return (
-    <div
-      className={`transition-all duration-700 ease-out ${show ? "translate-x-0 translate-y-0 scale-100 opacity-100" : hidden} ${className}`}
-      style={{ transitionDelay: show ? `${delay}ms` : "0ms" }}
-    >
-      {children}
-    </div>
-  );
-}
 
 /* ---------- ROADMAP WITH SCROLL ANIMATION ---------- */
 function Roadmap() {
@@ -406,54 +361,146 @@ function Roadmap() {
   );
 }
 
-/* ---------- TECH STACK WITH SCROLL ANIMATION ---------- */
+/* ---------- TECH STACK (same styling as the Web Development page) ---------- */
+const techStack = [
+  { name: "React Native", icon: SiReact, color: "#61dafb" },
+  { name: "Node.js", icon: SiNodedotjs, color: "#7ec96f" },
+  { name: "Express", icon: SiExpress, color: "#ffffff" },
+  { name: "MySQL", icon: SiMysql, color: "#5fb3e8" },
+  { name: "Flutter", icon: SiFlutter, color: "#54c5f8" },
+  { name: "Firebase", icon: SiFirebase, color: "#ffca28" },
+  { name: "AWS", icon: FaAws, color: "#ff9900" },
+  { name: "Docker", icon: SiDocker, color: "#38a3f5" },
+];
+
+const TECH_EASE = [0.22, 1, 0.36, 1];
+
 function TechStack() {
-  const [ref, show] = useInView(0.25);
+  const reduce = useReducedMotion();
 
   return (
-    <section ref={ref} className="mx-auto grid max-w-7xl items-center gap-12 px-6 py-24 lg:grid-cols-2">
-      {/* LEFT */}
-      <div>
-        <Reveal show={show} from="left">
-          <Eyebrow>Technology</Eyebrow>
-          <Title a="Modern Stack," b="Reliable" c="Results" />
-        </Reveal>
+    <section className="ap-techwrap py-20 font-['Manrope',sans-serif] sm:py-24 lg:py-28">
+      <style>{`
+        .ap-tech {
+          transition: box-shadow .35s ease, border-color .35s ease, background-color .3s ease;
+        }
+        .ap-tech:hover {
+          box-shadow: 0 18px 40px rgba(0,0,0,.18);
+        }
+        .ap-tech-icon {
+          transition: transform .45s cubic-bezier(.34,1.56,.64,1), background-color .3s ease, box-shadow .35s ease;
+        }
+        .ap-tech-icon svg {
+          transition: transform .45s cubic-bezier(.34,1.56,.64,1);
+        }
+        .ap-tech-icon::after {
+          content: "";
+          position: absolute;
+          inset: 0;
+          border-radius: inherit;
+          border: 2px solid var(--tech);
+          opacity: 0;
+          pointer-events: none;
+        }
+        @media (hover: hover) {
+          .ap-tech:hover {
+            border-color: color-mix(in srgb, var(--tech) 55%, transparent);
+          }
+          .ap-tech:hover .ap-tech-icon {
+            transform: scale(1.14) rotate(-6deg);
+            background-color: #141414;
+            box-shadow:
+              inset 0 0 0 1px color-mix(in srgb, var(--tech) 60%, transparent),
+              0 10px 28px -4px color-mix(in srgb, var(--tech) 55%, transparent);
+          }
+          .ap-tech:hover .ap-tech-icon svg {
+            transform: scale(1.12) rotate(6deg);
+          }
+          .ap-tech:hover .ap-tech-icon::after {
+            animation: apTechRing .8s ease-out;
+          }
+        }
+        @keyframes apTechRing {
+          from { opacity: .8; transform: scale(1); }
+          to { opacity: 0; transform: scale(1.7); }
+        }
+        .ap-tech-btn {
+          transition: transform .25s ease, box-shadow .25s ease;
+        }
+        .ap-tech-btn:hover {
+          transform: translateY(-3px);
+        }
+        .ap-tech-btn:focus-visible {
+          outline: 2px solid #f05a2d;
+          outline-offset: 3px;
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .ap-tech, .ap-tech-btn { transition: none !important; }
+          .ap-tech-btn:hover,
+          .ap-tech:hover .ap-tech-icon,
+          .ap-tech:hover .ap-tech-icon svg { transform: none !important; }
+          .ap-tech:hover .ap-tech-icon::after { animation: none !important; }
+        }
+      `}</style>
 
-        <ul className="mt-8 space-y-3">
-          {checks.map((c, i) => (
-            <li key={c}>
-              <Reveal show={show} from="left" delay={250 + i * 140}>
-                <div className="flex items-center gap-3 text-sm text-[color:var(--ap-soft)]">
-                  <span
-                    className={`flex h-5 w-5 items-center justify-center rounded-full text-[10px] transition-all duration-500 ${
-                      show ? "bg-[#ff6b3d] text-white" : "bg-[color:var(--ap-chip)] text-[#ff6b3d]"
-                    }`}
-                    style={{ transitionDelay: show ? `${700 + i * 140}ms` : "0ms" }}
-                  >
-                    ✓
-                  </span>
-                  {c}
-                </div>
-              </Reveal>
-            </li>
-          ))}
-        </ul>
+      <div className="mx-auto grid w-full max-w-[1240px] items-center gap-14 px-5 sm:px-6 lg:grid-cols-[1fr_1.15fr] lg:gap-16">
+        <div>
+          <div className="flex items-center gap-2.5 text-[12px] font-semibold uppercase tracking-[0.14em] text-[color:var(--ap-soft)]">
+            <span className="h-2 w-2 rounded-full bg-[#f05a2d]" aria-hidden="true" />
+            Technology
+          </div>
+          <h2 className="mt-4 text-[32px] font-extrabold leading-[1.12] tracking-tight sm:text-[40px] lg:text-[46px]">
+            Modern Stack, <span className="text-[#f05a2d]">Reliable Results</span>
+          </h2>
 
-        <Reveal show={show} from="up" delay={950} className="mt-8">
-          <Btn>Get a Free Consultation →</Btn>
-        </Reveal>
-      </div>
+          <ul className="mt-8 grid gap-4">
+            {checks.map((c, i) => (
+              <motion.li
+                key={c}
+                initial={{ opacity: 0, y: reduce ? 0 : 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-80px" }}
+                transition={{ duration: reduce ? 0 : 0.7, delay: reduce ? 0 : i * 0.08, ease: TECH_EASE }}
+                className="flex items-center gap-3.5 text-base text-[color:var(--ap-soft)]"
+              >
+                <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#f05a2d]/20 text-[#f05a2d]">
+                  <FiCheck className="h-3.5 w-3.5" />
+                </span>
+                {c}
+              </motion.li>
+            ))}
+          </ul>
 
-      {/* RIGHT */}
-      <div className="grid grid-cols-4 gap-3">
-        {stack.map(([a, n, c], i) => (
-          <Reveal key={n} show={show} from="scale" delay={200 + i * 100}>
-            <div className="group flex aspect-[4/3] cursor-pointer flex-col items-center justify-center rounded-xl border border-[color:var(--ap-line)] bg-[color:var(--ap-card)] transition-all duration-300 hover:-translate-y-1.5 hover:border-[#ff6b3d] hover:shadow-[0_15px_30px_-12px_rgba(255,107,61,0.45)]">
-              <span className={`mb-2 flex h-8 w-8 items-center justify-center rounded-lg bg-[color:var(--ap-chip)] text-xs font-bold transition-transform duration-300 group-hover:scale-110 ${c}`}>{a}</span>
-              <span className="text-[11px] text-[color:var(--ap-soft)]">{n}</span>
-            </div>
-          </Reveal>
-        ))}
+          <Link
+            to="/contact"
+            className="ap-tech-btn mt-9 inline-flex items-center gap-2.5 rounded-full bg-gradient-to-br from-[#ff7a4d] to-[#f05a2d] px-7 py-3.5 text-[15px] font-bold text-white shadow-[0_10px_30px_rgba(240,90,45,.35)]"
+          >
+            Get a Free Consultation <FiArrowRight />
+          </Link>
+        </div>
+
+        <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
+          {techStack.map((t, i) => {
+            const Icon = t.icon;
+            return (
+              <motion.div
+                key={t.name}
+                initial={{ opacity: 0, scale: reduce ? 1 : 0.85 }}
+                whileInView={{ opacity: 1, scale: 1 }}
+                viewport={{ once: true, margin: "-40px" }}
+                transition={{ duration: reduce ? 0 : 0.5, delay: reduce ? 0 : i * 0.06, ease: TECH_EASE }}
+                whileHover={reduce ? undefined : { y: -6 }}
+                style={{ "--tech": t.color }}
+                className="ap-tech rounded-[18px] border border-[color:var(--ap-line)] bg-[color:var(--ap-card)] px-3 py-6 text-center text-sm font-semibold"
+              >
+                <span className="ap-tech-icon relative mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-[14px] bg-black/30">
+                  <Icon className="h-6 w-6" style={{ color: t.color }} />
+                </span>
+                {t.name}
+              </motion.div>
+            );
+          })}
+        </div>
       </div>
     </section>
   );

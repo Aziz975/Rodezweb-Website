@@ -1,6 +1,13 @@
-import { Fragment, useState } from "react";
+import { useRef } from "react";
 import { HeroBackground, HeroBadge } from "../HeroTheme";
-import { motion, useReducedMotion } from "motion/react";
+import {
+  motion,
+  useReducedMotion,
+  useScroll,
+  useSpring,
+} from "motion/react";
+
+/* ----------------------------- CONTENT ----------------------------- */
 
 const reasons = [
   {
@@ -44,367 +51,53 @@ const steps = [
   },
 ];
 
+/* ----------------------------- HELPERS ----------------------------- */
+
 const ease = [0.22, 1, 0.36, 1];
 
-// Heading type scale (fluid, one place to tune).
-// h1 = page title (only one per page), h2 = sections, h3 = cards.
-// Uses the site-wide classes from index.css so About matches every other page.
-const type = {
-  h1: "rw-heading",
-  h2Lead: "rw-heading",
-  h2: "rw-heading",
-  h2Sub: "rw-subheading",
-  h3: "rw-card-title",
-};
-
-// Responsive CSS - original styling retained
-const responsiveCss = `
-@media (min-width: 1024px) and (max-width: 1279px) {
-  .au-step { padding: 1.5rem !important; border-radius: 22px !important; }
-  .au-step-year { font-size: 2rem !important; margin-bottom: 1rem !important; }
-  .au-step-title { margin-bottom: 0.9rem !important; }
-  .au-step-text { font-size: 0.92rem !important; line-height: 1.65 !important; }
-  .au-cta-btn { margin-right: 0 !important; }
-}
-
-@media (max-width: 1023px) {
-  .au-hero-img { display: block !important; }
-  .au-step { padding: 2rem !important; }
-  .au-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; column-gap: 32px !important; }
-  .au-span-all { grid-column: 1 / -1 !important; }
-  .au-cta-box { display: block !important; }
-}
-
-@media (max-width: 1023px) {
-  .au-glow1 { width: 320px !important; height: 320px !important; left: auto !important; right: -90px !important; top: -80px !important; }
-  .au-glow2 { width: 260px !important; height: 260px !important; left: -70px !important; bottom: -70px !important; }
-  .au-ring1 { width: 620px !important; height: 620px !important; top: auto !important; bottom: -340px !important; }
-  .au-ring2 { width: 500px !important; height: 500px !important; top: auto !important; bottom: -280px !important; }
-  .au-sphere { width: 300px !important; height: 300px !important; top: auto !important; bottom: -170px !important; }
-}
-
-@media (max-width: 767px) {
-  .au-glow1 { width: 240px !important; height: 240px !important; right: -80px !important; top: -60px !important; }
-  .au-glow2 { width: 200px !important; height: 200px !important; }
-  .au-ring1 { width: 480px !important; height: 480px !important; bottom: -270px !important; }
-  .au-ring2 { width: 390px !important; height: 390px !important; bottom: -220px !important; }
-  .au-sphere { width: 230px !important; height: 230px !important; bottom: -130px !important; }
-}
-
-@media (max-width: 480px) {
-  .au-ring1 { width: 400px !important; height: 400px !important; bottom: -230px !important; }
-  .au-ring2 { width: 320px !important; height: 320px !important; bottom: -180px !important; }
-  .au-sphere { width: 190px !important; height: 190px !important; bottom: -105px !important; }
-}
-
-@media (max-width: 767px) {
-  .au-hero { padding-top: 8rem !important; padding-bottom: 2.5rem !important; }
-  .au-br { display: none; }
-  .au-label { font-size: 1.1rem !important; }
-  .au-body { font-size: 1rem !important; line-height: 1.7 !important; }
-  .au-grid { grid-template-columns: minmax(0, 1fr) !important; row-gap: 32px !important; }
-  .au-reason-no { font-size: 1rem !important; margin-bottom: 1rem !important; }
-  .au-reason-title { margin-bottom: 0.75rem !important; }
-  .au-section { padding-top: 2rem !important; }
-  .au-timeline-wrap { padding-top: 2rem !important; padding-bottom: 2rem !important; }
-  .au-step { padding: 1.5rem !important; border-radius: 22px !important; }
-  .au-step-year { font-size: 2.2rem !important; margin-bottom: 1rem !important; }
-  .au-step-title { margin-bottom: 0.75rem !important; }
-  .au-step-text { font-size: 1rem !important; line-height: 1.7 !important; }
-  .au-cta-box { padding: 1.5rem !important; border-radius: 22px !important; }
-  .au-cta-btn { font-size: 1.15rem !important; padding: 0.9rem 1.8rem !important; margin-top: 1.5rem !important; }
-  .au-wa { right: 1rem !important; bottom: 1rem !important; }
-}
-
-@media (max-width: 480px) {
-  .au-section { padding-left: 1rem !important; padding-right: 1rem !important; }
-  .au-hero { padding-left: 1rem !important; padding-right: 1rem !important; }
-  .au-step-year { font-size: 2rem !important; }
-  .au-cta-box { padding: 1.25rem !important; }
-  .au-cta-btn { display: block !important; width: 100%; white-space: normal !important; text-align: center; font-size: 1.05rem !important; }
-}
-
-@media (max-width: 360px) {
-  .au-body, .au-step-text { font-size: 0.95rem !important; }
-  .au-cta-btn { padding: 0.8rem 1rem !important; }
-}
-
-`;
-
-// Reusable scroll reveal
-function Reveal({
-  children,
-  className = "",
-  delay = 0,
-  direction = "up",
-  reducedMotion = false,
-}) {
-  const directions = {
-    up: { x: 0, y: 45 },
-    left: { x: 50, y: 0 },
-    right: { x: -50, y: 0 },
-  };
-
+// One shared fade-up, played once. Used sparingly so the timeline stays the star.
+function Reveal({ children, className = "", delay = 0, reduced }) {
   return (
     <motion.div
       className={className}
-      initial={{
-        opacity: 0,
-        ...(reducedMotion ? { x: 0, y: 0 } : directions[direction]),
-      }}
-      whileInView={{
-        opacity: 1,
-        x: 0,
-        y: 0,
-      }}
-      viewport={{
-        once: false,
-        amount: 0.15,
-        margin: "0px 0px -60px 0px",
-      }}
-      transition={{
-        duration: reducedMotion ? 0 : 0.8,
-        ease,
-        delay: reducedMotion ? 0 : delay,
-      }}
+      initial={{ opacity: 0, y: reduced ? 0 : 28 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.2 }}
+      transition={{ duration: reduced ? 0 : 0.7, ease, delay: reduced ? 0 : delay }}
     >
       {children}
     </motion.div>
   );
 }
 
-// Letter-by-letter heading animation
-// - Real text lives in an sr-only span (clean text for screen readers + crawlers)
-// - The animated letters are aria-hidden
-// - The space between words is a real text node OUTSIDE the inline-block word
-//   wrapper, so it no longer collapses ("WeADigitalMarketing..." bug)
-// function LetterReveal({
-//   text,
-//   className = "",
-//   delay = 0,
-//   reducedMotion = false,
-//   as = "h2",
-// }) {
-//   const Tag = motion[as] || motion.h2;
-//   const words = text.split(" ");
+const rule = "border-[#4a4a4a] light:border-[#dedede]";
+const muted = "text-[#d9d9d9] light:text-[#555555]";
 
-//   return (
-//     <Tag
-//       className={className}
-//       initial="hidden"
-//       whileInView="visible"
-//       viewport={{
-//         once: false,
-//         amount: 0.3,
-//         margin: "0px 0px -50px 0px",
-//       }}
-//       variants={{
-//         hidden: {},
-//         visible: {
-//           transition: {
-//             staggerChildren: reducedMotion ? 0 : 0.035,
-//             delayChildren: reducedMotion ? 0 : delay,
-//           },
-//         },
-//       }}
-//     >
-//       <span className="sr-only">{text}</span>
-
-//       <span aria-hidden="true">
-//         {words.map((word, wordIndex) => (
-//           <Fragment key={`${word}-${wordIndex}`}>
-//             <span className="inline-block whitespace-nowrap">
-//               {Array.from(word).map((letter, index) => (
-//                 <motion.span
-//                   key={`${letter}-${index}`}
-//                   className="inline-block"
-//                   variants={{
-//                     hidden: {
-//                       opacity: reducedMotion ? 1 : 0,
-//                       y: reducedMotion ? 0 : 28,
-//                       rotateX: reducedMotion ? 0 : -45,
-//                     },
-//                     visible: {
-//                       opacity: 1,
-//                       y: 0,
-//                       rotateX: 0,
-//                       transition: {
-//                         duration: reducedMotion ? 0 : 0.55,
-//                         ease,
-//                       },
-//                     },
-//                   }}
-//                 >
-//                   {letter}
-//                 </motion.span>
-//               ))}
-//             </span>
-//             {wordIndex !== words.length - 1 && " "}
-//           </Fragment>
-//         ))}
-//       </span>
-//     </Tag>
-//   );
-// }
-
-function LetterReveal({
-  text,
-  highlight = "",
-  highlightClassName = "text-[#EF5D39]",
-  className = "",
-  delay = 0,
-  reducedMotion = false,
-  as = "h2",
-}) {
-  const Tag = motion[as] || motion.h2;
-  const words = text.split(" ");
-
-  // Find which words belong to the highlighted phrase
-  const highlightWords = highlight ? highlight.split(" ") : [];
-  const start = highlight
-    ? words.findIndex((_, i) =>
-      highlightWords.every((hw, j) => words[i + j] === hw)
-    )
-    : -1;
-  const isHighlighted = (i) =>
-    start !== -1 && i >= start && i < start + highlightWords.length;
-
-  return (
-    <Tag
-      className={className}
-      initial="hidden"
-      whileInView="visible"
-      viewport={{
-        once: false,
-        amount: 0.3,
-        margin: "0px 0px -50px 0px",
-      }}
-      variants={{
-        hidden: {},
-        visible: {
-          transition: {
-            staggerChildren: reducedMotion ? 0 : 0.035,
-            delayChildren: reducedMotion ? 0 : delay,
-          },
-        },
-      }}
-    >
-      <span className="sr-only">{text}</span>
-
-      <span aria-hidden="true">
-        {words.map((word, wordIndex) => (
-          <Fragment key={`${word}-${wordIndex}`}>
-            <span
-              className={`inline-block whitespace-nowrap ${isHighlighted(wordIndex) ? highlightClassName : ""
-                }`}
-            >
-              {Array.from(word).map((letter, index) => (
-                <motion.span
-                  key={`${letter}-${index}`}
-                  className="inline-block"
-                  variants={{
-                    hidden: {
-                      opacity: reducedMotion ? 1 : 0,
-                      y: reducedMotion ? 0 : 28,
-                      rotateX: reducedMotion ? 0 : -45,
-                    },
-                    visible: {
-                      opacity: 1,
-                      y: 0,
-                      rotateX: 0,
-                      transition: {
-                        duration: reducedMotion ? 0 : 0.55,
-                        ease,
-                      },
-                    },
-                  }}
-                >
-                  {letter}
-                </motion.span>
-              ))}
-            </span>
-            {wordIndex !== words.length - 1 && " "}
-          </Fragment>
-        ))}
-      </span>
-    </Tag>
-  );
-}
-
-// Translucent "bridge" linking two neighbouring timeline cards (desktop only).
-// Each half copies the colour of the card next to it, so it follows the open/closed state.
-const tone = (on) => (on ? "bg-white/90" : "bg-white/55");
-
-const maskStyle = (centre) => {
-  const m = `radial-gradient(circle at ${centre}, transparent 7.5px, #000 8px)`;
-  return { WebkitMaskImage: m, maskImage: m };
-};
-
-function Connector({ index, leftActive, rightActive, reducedMotion }) {
-  const base = "absolute transition-colors duration-700 motion-reduce:transition-none";
-
-  return (
-    <motion.div
-      aria-hidden="true"
-      className="relative hidden w-5 shrink-0 lg:block"
-      initial={{ opacity: reducedMotion ? 1 : 0 }}
-      whileInView={{ opacity: 1 }}
-      viewport={{ once: true, amount: 0.2 }}
-      transition={{ duration: 0.5, delay: reducedMotion ? 0 : 0.7 + index * 0.1 }}
-    >
-      {/* bridge (left half takes left card colour, right half the right card's) */}
-      <div className={`${base} ${tone(leftActive)} left-[-0.5px] top-[76px] h-[14px] w-[10.5px]`} />
-      <div className={`${base} ${tone(rightActive)} right-[-0.5px] top-[76px] h-[14px] w-[10.5px]`} />
-
-      {/* rounded fillets above the bridge */}
-      <div
-        className={`${base} ${tone(leftActive)} left-[-0.5px] top-[68px] h-[8px] w-[8.5px]`}
-        style={maskStyle("100% 0")}
-      />
-      <div
-        className={`${base} ${tone(rightActive)} right-[-0.5px] top-[68px] h-[8px] w-[8.5px]`}
-        style={maskStyle("0 0")}
-      />
-
-      {/* rounded fillets below the bridge */}
-      <div
-        className={`${base} ${tone(leftActive)} left-[-0.5px] top-[90px] h-[8px] w-[8.5px]`}
-        style={maskStyle("100% 100%")}
-      />
-      <div
-        className={`${base} ${tone(rightActive)} right-[-0.5px] top-[90px] h-[8px] w-[8.5px]`}
-        style={maskStyle("0 100%")}
-      />
-    </motion.div>
-  );
-}
+/* ------------------------------- PAGE ------------------------------- */
 
 export default function AboutUs() {
-  const shouldReduceMotion = useReducedMotion();
-  const [active, setActive] = useState(0);
+  const reduced = useReducedMotion();
 
-  const transition = shouldReduceMotion
-    ? { duration: 0 }
-    : {
-      duration: 0.8,
-      ease,
-    };
+  // Timeline line fills as the visitor scrolls through the journey.
+  const timelineRef = useRef(null);
+  const { scrollYProgress } = useScroll({
+    target: timelineRef,
+    offset: ["start 65%", "end 70%"],
+  });
+  const fill = useSpring(scrollYProgress, { stiffness: 120, damping: 30, mass: 0.4 });
 
   return (
-    <div data-nav-offset className="-mt-[var(--nav-h)] min-h-screen overflow-x-hidden bg-[#1e1e1e] font-['Plus_Jakarta_Sans',system-ui,sans-serif] text-[#fdfaf9] transition-colors duration-300 light:bg-[#fafafa] light:text-[#1c1c1c]">
-
-      <style>{responsiveCss}</style>
-
-      {/* HERO */}
-
-      <section className="au-hero relative overflow-hidden bg-[#1a1a1a] px-5 pb-16 pt-36 text-center light:bg-white lg:pb-20 lg:pt-44">
-
+    <div
+      data-nav-offset
+      className="-mt-[var(--nav-h)] min-h-screen overflow-x-hidden bg-[#1e1e1e] font-['Plus_Jakarta_Sans',system-ui,sans-serif] text-[#fdfaf9] transition-colors duration-300 light:bg-[#fafafa] light:text-[#1c1c1c]"
+    >
+      {/* ============================ HERO ============================ */}
+      <section className="relative overflow-hidden bg-[#1a1a1a] px-5 pb-14 pt-36 light:bg-white lg:pb-20 lg:pt-44">
         <HeroBackground glow="left-1/2" />
 
-        <div className="relative z-10 mx-auto max-w-[1500px]">
-
-          {/* H1: the one and only page title */}
+        <div className="relative z-10 mx-auto max-w-[1300px] text-center">
           <HeroBadge>About Us</HeroBadge>
+
           <h1
             className="rw-up mx-auto mt-7 max-w-[1100px] text-balance text-4xl font-extrabold leading-[1.08] sm:text-5xl lg:text-7xl"
             style={{ animationDelay: ".1s" }}
@@ -413,410 +106,181 @@ export default function AboutUs() {
             For Visually Compelling Stories.
           </h1>
 
-          {/* <Reveal
-            delay={0.35}
-            reducedMotion={shouldReduceMotion}
+          <p
+            className={`rw-up mx-auto mt-6 max-w-[56ch] text-lg leading-relaxed lg:mt-8 ${muted}`}
+            style={{ animationDelay: ".25s" }}
           >
-            <p className="mx-auto mt-6 max-w-[60ch] text-lg font-light leading-relaxed text-[#d9d9d9] lg:mt-8 light:text-[#555555]">
-              Creative thinking. Strategic execution. Digital growth.
-            </p>
-          </Reveal> */}
-
+            Founded in 2016 by Aman Singh, we design, build, and market digital
+            experiences that help businesses grow.
+          </p>
         </div>
-
       </section>
 
-      {/* HERO IMAGE */}
-
-      <section className="au-hero-img hidden overflow-hidden md:block">
-
-        <motion.img
-          src="/images/digital-marketing.png"
-          alt="Digital marketing agency team and services"
-          width="1562"
-          height="713"
-          fetchPriority="high"
-          initial={
-            shouldReduceMotion
-              ? false
-              : { opacity: 0, scale: 1.12, y: 35 }
-          }
-          animate={{
-            opacity: 1,
-            scale: 1,
-            y: 0,
-          }}
-          transition={{
-            ...transition,
-            duration: 1.2,
-            delay: 0.4,
-          }}
-          className="block h-auto w-full"
-        />
-
+      {/* ========================== HERO IMAGE ========================== */}
+      <section className="px-5 lg:px-[4%]">
+        <motion.div
+          className="mx-auto max-w-[1620px] overflow-hidden rounded-[28px]"
+          initial={reduced ? false : { opacity: 0, scale: 1.06 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: reduced ? 0 : 1.1, ease, delay: 0.3 }}
+        >
+          <img
+            src="/images/digital-marketing.png"
+            alt="Digital marketing agency team and services"
+            width="1562"
+            height="713"
+            fetchPriority="high"
+            className="block h-[260px] w-full object-cover sm:h-[380px] lg:h-auto"
+          />
+        </motion.div>
       </section>
 
-      {/* WELCOME + REASONS */}
-
-      <section className="au-section px-6 pb-16 pt-10 lg:px-[7%]">
-
-        <div className="au-grid mx-auto grid max-w-[1620px] gap-x-[50px] gap-y-10 border-t border-[#4a4a4a] pt-6 light:border-[#dedede] lg:grid-cols-3 lg:gap-y-[80px]">
-
-          <Reveal
-            className="au-span-all"
-            reducedMotion={shouldReduceMotion}
-          >
-            <h2 className={`self-start ${type.h2Sub}`}>
-              Welcome to rodezweb
-            </h2>
+      {/* ============================ INTRO ============================ */}
+      <section className="px-6 pb-20 pt-20 lg:px-[7%] lg:pt-28">
+        <div className={`mx-auto grid max-w-[1620px] gap-8 border-t pt-8 lg:grid-cols-[1fr_2fr] lg:gap-[50px] ${rule}`}>
+          <Reveal reduced={reduced}>
+            <h2 className="rw-subheading">Welcome to rodezweb</h2>
           </Reveal>
 
-          <div className="au-span-all lg:col-span-2">
+          <div>
+            <Reveal reduced={reduced}>
+              <h2 className="rw-heading mb-8 max-w-[18ch] lg:mb-10">
+                We don’t just build websites. We build growth engines.
+              </h2>
+            </Reveal>
 
-            <LetterReveal
-              as="h2"
-              text="We Don’t Just Build Websites. We Build Growth Engines."
-              reducedMotion={shouldReduceMotion}
-              className={`mb-8 lg:mb-10 ${type.h2Lead}`}
-            />
-
-            <Reveal
-              delay={0.12}
-              reducedMotion={shouldReduceMotion}
-            >
-              <p className="rw-lead au-body max-w-[1080px] text-[#d9d9d9] light:text-[#555555]">
+            <Reveal delay={0.1} reduced={reduced}>
+              <p className={`rw-lead max-w-[62ch] ${muted}`}>
                 At Rodezweb, we’re passionate about the digital landscape and
-                dedicated to helping businesses thrive in the online realm.
-                With a team of seasoned experts and a commitment to innovation,
-                we offer a comprehensive suite of digital marketing services
+                dedicated to helping businesses thrive in the online realm. With
+                a team of seasoned experts and a commitment to innovation, we
+                offer a comprehensive suite of digital marketing services
                 tailored to elevate your brand and maximize your online
                 presence.
               </p>
             </Reveal>
-
           </div>
+        </div>
+      </section>
 
-          {/* <Reveal
-            className="au-span-all"
-            direction="left"
-            reducedMotion={shouldReduceMotion}
-          >
-            <h2 className={`self-start ${type.h2Sub}`}>
-              Why Choose Us?
-            </h2>
-          </Reveal> */}
-
-          {/* REASON CARDS */}
-          {/* 
-          {reasons.map((r, i) => (
-
-            <motion.article
-              key={r.title}
-              initial={{
-                opacity: 0,
-                y: shouldReduceMotion ? 0 : 65,
-              }}
-              whileInView={{
-                opacity: 1,
-                y: 0,
-              }}
-              viewport={{
-                once: false,
-                amount: 0.2,
-                margin: "0px 0px -50px 0px",
-              }}
-              transition={{
-                ...transition,
-                delay: shouldReduceMotion ? 0 : i * 0.13,
-              }}
-              whileHover={
-                shouldReduceMotion
-                  ? {}
-                  : { y: -7 }
-              }
-              className="border-t border-[#4a4a4a] pt-8 light:border-[#dedede]"
-            >
-
-              <p className="au-reason-no mb-6 text-[1.15rem] font-light leading-normal">
-                Reason <br /> (No. {String(i + 1).padStart(2, "0")})
-              </p>
-
-              <h3 className={`au-reason-title mb-4 ${type.h3}`}>
-                {r.title}
-              </h3>
-
-              <p className="rw-text au-body text-[#d9d9d9] light:text-[#555555]">
-                {r.text}
-              </p>
-
-            </motion.article>
-
-          ))} */}
-
-
-          {/* WHY CHOOSE US: heading (left column) */}
-          <Reveal
-            className="au-span-all"
-            direction="left"
-            reducedMotion={shouldReduceMotion}
-          >
-            <h2 className={`self-start ${type.h2Sub}`}>
-              Why You Choose Us?
-            </h2>
+      {/* ========================= WHY CHOOSE US ========================= */}
+      <section className="px-6 pb-20 lg:px-[7%] lg:pb-28">
+        <div className={`mx-auto grid max-w-[1620px] gap-8 border-t pt-8 lg:grid-cols-[1fr_2fr] lg:gap-[50px] ${rule}`}>
+          <Reveal reduced={reduced}>
+            <h2 className="rw-subheading">Why choose us</h2>
           </Reveal>
 
-          {/* REASON CARDS: right side, 2 x 2 */}
-          <div className="au-span-all grid grid-cols-1 gap-x-[50px] gap-y-10 sm:grid-cols-2 lg:col-span-2 lg:gap-y-[80px]">
+          {/* Not a sequence, so no numbering: plain rows that light up on hover/focus */}
+          <ul>
             {reasons.map((r, i) => (
-              <motion.article
+              <motion.li
                 key={r.title}
-                initial={{
-                  opacity: 0,
-                  y: shouldReduceMotion ? 0 : 65,
-                }}
-                whileInView={{
-                  opacity: 1,
-                  y: 0,
-                }}
-                viewport={{
-                  once: false,
-                  amount: 0.2,
-                  margin: "0px 0px -50px 0px",
-                }}
-                transition={{
-                  ...transition,
-                  delay: shouldReduceMotion ? 0 : i * 0.13,
-                }}
-                whileHover={shouldReduceMotion ? {} : { y: -7 }}
-                className="border-t border-[#4a4a4a] pt-8 light:border-[#dedede]"
+                initial={{ opacity: 0, y: reduced ? 0 : 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.3 }}
+                transition={{ duration: reduced ? 0 : 0.6, ease, delay: reduced ? 0 : i * 0.06 }}
+                className={`group grid gap-3 border-b py-8 first:pt-0 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] md:gap-10 ${rule}`}
               >
-                <p className="au-reason-no mb-6 text-[1.15rem] font-light leading-normal">
-                  Reason <br /> (No. {String(i + 1).padStart(2, "0")})
-                </p>
-
-                <h3 className={`au-reason-title mb-4 ${type.h3}`}>
+                <h3 className="rw-card-title transition-colors duration-300 group-hover:text-[#ef5d39]">
                   {r.title}
                 </h3>
-
-                <p className="rw-text au-body text-[#d9d9d9] light:text-[#555555]">
-                  {r.text}
-                </p>
-              </motion.article>
+                <p className={`rw-text max-w-[56ch] ${muted}`}>{r.text}</p>
+              </motion.li>
             ))}
-          </div>
-
+          </ul>
         </div>
-
       </section>
 
-      {/* JOURNEY TIMELINE */}
+      {/* ============================ JOURNEY ============================ */}
+      <section className="px-6 pb-24 lg:px-[7%] lg:pb-32">
+        <div className={`mx-auto max-w-[1620px] border-t pt-8 ${rule}`}>
+          <Reveal reduced={reduced}>
+            <h2 className="rw-subheading">Our journey</h2>
+          </Reveal>
 
-      <section className="au-section px-6 pb-24 pt-10 lg:px-[7%]">
-
-        <div className="mx-auto max-w-[1620px] border-t border-[#4a4a4a] pt-6 light:border-[#dedede]">
-
-          <Reveal reducedMotion={shouldReduceMotion}>
-            <h2 className={`self-start ${type.h2Sub}`}>
-              Our Journey
+          <Reveal delay={0.08} reduced={reduced}>
+            <h2 className="rw-heading mt-8 max-w-[20ch] lg:mt-10">
+              From one vision to a growing digital agency
             </h2>
           </Reveal>
 
-          <LetterReveal
-            as="h2"
-            text="From One Vision to a Growing Digital Agency"
-            reducedMotion={shouldReduceMotion}
-            delay={0.1}
-            className={`mt-8 lg:mt-10 ${type.h2}`}
-          />
+          <ol ref={timelineRef} className="relative mt-14 lg:mt-20">
+            {/* track + scroll-filled line */}
+            <span
+              aria-hidden="true"
+              className="absolute bottom-0 left-[7px] top-0 w-px bg-[#4a4a4a] light:bg-[#dedede] lg:left-[275px]"
+            />
+            <motion.span
+              aria-hidden="true"
+              style={{ scaleY: reduced ? 1 : fill }}
+              className="absolute bottom-0 left-[7px] top-0 w-px origin-top bg-[#ef5d39] lg:left-[275px]"
+            />
 
+            {steps.map((s) => (
+              <li
+                key={s.year}
+                className="relative grid gap-x-12 pb-14 last:pb-0 lg:grid-cols-[220px_1fr] lg:pb-20"
+              >
+                {/* node */}
+                <motion.span
+                  aria-hidden="true"
+                  initial={{ backgroundColor: "rgba(239,93,57,0)" }}
+                  whileInView={{ backgroundColor: "rgba(239,93,57,1)" }}
+                  viewport={{ once: true, amount: 1, margin: "0px 0px -35% 0px" }}
+                  transition={{ duration: reduced ? 0 : 0.4 }}
+                  className="absolute left-0 top-3 z-10 h-[15px] w-[15px] rounded-full border-2 border-[#ef5d39] bg-[#1e1e1e] light:bg-[#fafafa] lg:left-[268px] lg:top-5"
+                />
+
+                <p className="mb-3 pl-10 text-4xl font-extrabold leading-none lg:sticky lg:top-28 lg:mb-0 lg:self-start lg:pl-0 lg:text-5xl">
+                  {s.year}
+                </p>
+
+                <Reveal className="pl-10 lg:pl-12" reduced={reduced}>
+                  <h3 className="rw-card-title mb-4">{s.title}</h3>
+                  <p className={`rw-text max-w-[62ch] ${muted}`}>{s.text}</p>
+                </Reveal>
+              </li>
+            ))}
+          </ol>
         </div>
-
-        <div className="au-timeline-wrap relative mx-auto mt-10 max-w-[1620px] overflow-hidden bg-[radial-gradient(ellipse_at_75%_45%,rgba(130,85,40,0.55),transparent_62%)] py-16 lg:px-[4%] lg:py-24">
-
-          <div className="au-timeline-gap relative z-10 flex flex-col gap-4 lg:h-[480px] lg:flex-row lg:gap-0">
-
-            {steps.map((s, i) => {
-              const isActive = active === i;
-
-              return (
-                <Fragment key={s.year}>
-                  <motion.article
-                    tabIndex={0}
-                    data-active={isActive}
-                    onMouseEnter={() => setActive(i)}
-                    onFocus={() => setActive(i)}
-                    onClick={() => setActive(i)}
-                    initial={{
-                      opacity: 0,
-                      y: shouldReduceMotion ? 0 : 60,
-                    }}
-                    whileInView={{
-                      opacity: 1,
-                      y: 0,
-                    }}
-                    viewport={{
-                      once: true,
-                      amount: 0.2,
-                    }}
-                    transition={{
-                      ...transition,
-                      delay: shouldReduceMotion ? 0 : i * 0.12,
-                    }}
-                    className={`au-step relative cursor-pointer overflow-hidden rounded-[28px] p-8 text-[#151515] shadow-lg shadow-black/10 backdrop-blur-sm outline-none transition-[flex-grow,background-color] duration-700 ease-out focus-visible:ring-2 focus-visible:ring-[#ef5d39] motion-reduce:transition-none lg:min-w-0 lg:basis-0 lg:p-8 xl:p-10 ${isActive
-                      ? "bg-white/90 lg:grow-[2.2] xl:grow-[3.4]"
-                      : "bg-white/55 hover:bg-white/65 lg:grow-[1]"
-                      }`}
-                  >
-
-                    {/* Year is a label, the title is the heading */}
-                    <p className="au-step-year relative mb-5 text-[2.6rem] font-bold leading-none">
-                      {s.year}
-                    </p>
-
-                    <h3 className={`au-step-title relative mb-4 break-words ${type.h3}`}>
-                      {s.title}
-                    </h3>
-
-                    {/* On desktop only the active card shows its text; on mobile all cards stay open */}
-                    <p
-                      className={`rw-text au-step-text relative text-[#4a4a4a] transition-opacity duration-500 lg:min-w-[300px] ${isActive
-                        ? "lg:opacity-100 lg:delay-300"
-                        : "lg:pointer-events-none lg:opacity-0"
-                        }`}
-                    >
-                      {s.text}
-                    </p>
-
-                  </motion.article>
-
-                  {i < steps.length - 1 && (
-                    <Connector
-                      index={i}
-                      leftActive={isActive}
-                      rightActive={active === i + 1}
-                      reducedMotion={shouldReduceMotion}
-                    />
-                  )}
-                </Fragment>
-              );
-            })}
-
-          </div>
-
-        </div>
-
       </section>
 
-      {/* CTA SECTION */}
-
-      <section className="au-section px-6 pb-28 pt-10 lg:px-[7%]">
-
-        <div className="mx-auto max-w-[1620px] border-t border-[#4a4a4a] pt-6">
-
-          <Reveal reducedMotion={shouldReduceMotion}>
-            <p className="au-label !black text-[1.4rem] font-light">
-              Send A Request
-            </p>
-          </Reveal>
-
-          <div className="au-cta-box relative mt-6 overflow-hidden rounded-[28px] bg-[#272727] p-8 lg:-mx-4 lg:flex lg:min-h-[380px] lg:items-center lg:justify-between lg:px-[35px]">
-
-            {/* Background image */}
+      {/* ============================== CTA ============================== */}
+      <section className="px-6 pb-24 lg:px-[7%] lg:pb-32">
+        <div className="relative mx-auto max-w-[1620px] overflow-hidden rounded-[28px] bg-[#272727]">
+          <div aria-hidden="true" className="absolute inset-0">
             <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-0 overflow-hidden"
-            >
-              <div
-                className="absolute inset-0 bg-cover bg-center bg-no-repeat"
-                style={{
-                  backgroundImage: "url('/images/about-background.png')",
-                }}
-              />
+              className="absolute inset-0 bg-cover bg-center bg-no-repeat"
+              style={{ backgroundImage: "url('/images/about-background.png')" }}
+            />
+            <div className="absolute inset-0 bg-black/75" />
+          </div>
 
-              {/* Dark overlay in both themes */}
-              <div className="absolute inset-0 bg-black/75" />
-            </div>
-
-            {/* CTA Content */}
-            <motion.div
-              className="relative z-10 max-w-[1060px]"
-              initial={{
-                opacity: 0,
-                x: shouldReduceMotion ? 0 : -50,
-              }}
-              whileInView={{
-                opacity: 1,
-                x: 0,
-              }}
-              viewport={{
-                once: false,
-                amount: 0.2,
-              }}
-              transition={transition}
-            >
-
-              <LetterReveal
-                as="h2"
-                text="Ready to be part of our next chapter?"
-                reducedMotion={shouldReduceMotion}
-                className={`mb-6 !text-white ${type.h2}`}
-              />
-
-              <p className="rw-lead au-body !text-white">
+          <div className="relative z-10 grid gap-10 p-8 sm:p-12 lg:grid-cols-[1fr_auto] lg:items-end lg:p-16">
+            <Reveal reduced={reduced}>
+              <h2 className="rw-heading mb-6 max-w-[18ch] !text-white">
+                Ready to be part of our next chapter?
+              </h2>
+              <p className="rw-lead max-w-[60ch] !text-white/85">
                 Over the years, Rodez Web Technologies has grown through
                 innovation, dedication, and the trust of businesses that chose
                 us as their digital partner. While we’ve come a long way since
                 our founding in 2016, we believe the most exciting
                 opportunities still lie ahead.
               </p>
+            </Reveal>
 
-            </motion.div>
-
-            {/* CTA Button */}
             <motion.a
               href="/contact"
-              initial={{
-                opacity: 0,
-                x: shouldReduceMotion ? 0 : 45,
-                scale: shouldReduceMotion ? 1 : 0.9,
-              }}
-              whileInView={{
-                opacity: 1,
-                x: 0,
-                scale: 1,
-              }}
-              viewport={{
-                once: false,
-                amount: 0.2,
-              }}
-              transition={{
-                ...transition,
-                delay: 0.15,
-              }}
-              whileHover={
-                shouldReduceMotion
-                  ? {}
-                  : {
-                    scale: 1.07,
-                    y: -5,
-                  }
-              }
-              whileTap={
-                shouldReduceMotion
-                  ? {}
-                  : { scale: 0.96 }
-              }
-              className="au-cta-btn relative z-10 mt-8 inline-block whitespace-nowrap rounded-full bg-[#ef5d39] px-9 py-4 text-[1.4rem] !text-white no-underline transition-colors hover:bg-[#d94e2c] lg:mr-[127px] lg:mt-0"
+              whileHover={reduced ? {} : { y: -3 }}
+              whileTap={reduced ? {} : { scale: 0.97 }}
+              className="inline-flex w-full items-center justify-center rounded-full bg-[#ef5d39] px-9 py-4 text-lg font-semibold !text-white no-underline outline-none transition-colors hover:bg-[#d94e2c] focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-black sm:w-auto"
             >
-              Start Your Project →
+              Start your project
             </motion.a>
-
           </div>
-
         </div>
-
       </section>
-
     </div>
   );
 }
