@@ -1,5 +1,5 @@
 import { useRef } from "react";
-import { FiArrowUpRight } from "react-icons/fi";
+import { FiArrowUpRight, FiPlay } from "react-icons/fi";
 import { FaAmazon, FaGoogle, FaShopify } from "react-icons/fa";
 import { motion, useMotionValue, useReducedMotion, useSpring, useTransform } from "framer-motion";
 import { HeroBackground, HeroBadge, HeroButton } from "../../HeroTheme";
@@ -51,6 +51,9 @@ export default function ShopifyHero() {
           <div style={{ animationDelay: ".3s" }} className="rw-up mt-9 flex flex-wrap items-center gap-5">
             <HeroButton to="/contact">
               Book A Discovery Call <FiArrowUpRight />
+            </HeroButton>
+            <HeroButton to="#shopify-work" ghost>
+              <FiPlay /> View Our Work
             </HeroButton>
             <div className="flex gap-3 text-3xl">
               {platforms.map(({ icon: Icon, name, className }, i) => (

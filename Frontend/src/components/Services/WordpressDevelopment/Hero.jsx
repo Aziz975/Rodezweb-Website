@@ -673,7 +673,7 @@ export default function Hero() {
           </p>
           <div className="wp-up mt-8 flex flex-wrap gap-3" style={{ animationDelay: ".3s" }}>
             <Btn>Start Your Website →</Btn>
-            <Btn ghost href="/projects">▶ View Our Work</Btn>
+            <Btn ghost href="#wordpress-work">▶ View Our Work</Btn>
           </div>
           <div className="wp-up mt-12 flex flex-wrap gap-x-10 gap-y-4" style={{ animationDelay: ".4s" }}>
             {stats.map(([n, l]) => (
