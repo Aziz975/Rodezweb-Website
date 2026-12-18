@@ -1,4 +1,4 @@
-const solutionsImage = ""; // add your phone mockup image path
+const solutionsImage = "/images/shopifyimage.png"; // add your phone mockup image path
 
 const solutions = [
   ["Custom Store Design", "Custom designed storefronts for your brand and audience."],

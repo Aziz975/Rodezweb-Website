@@ -358,7 +358,7 @@ export default function ProcessSection() {
             </div>
 
             {/* Process cards */}
-            <div className="relative z-10 grid flex-1 grid-cols-2 content-end gap-3 p-4 sm:p-6 lg:grid-cols-4 lg:content-center lg:items-stretch lg:gap-5 lg:px-8 lg:py-0">
+           <div className="relative z-10 grid flex-1 grid-cols-2 content-end gap-3 p-4 sm:p-6 lg:grid-cols-4 lg:content-center lg:items-stretch lg:gap-5 lg:px-8 lg:py-0 [&>*]:min-h-[480px]">
               {steps.map((step, i) => {
                 const isVisible = i < count;
                 const isActive = i === activeIndex;

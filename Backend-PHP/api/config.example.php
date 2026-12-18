@@ -31,6 +31,12 @@ return [
     // e.g. ['https://www.rodezweb.com']. Same-domain requests are always allowed.
     'allowed_origins' => [],
 
+    // Contact form: who receives the messages, and the address they are sent from.
+    // mail_from must be a real mailbox on this domain (cPanel -> Email Accounts),
+    // otherwise the emails are likely to be blocked or land in spam.
+    'contact_email' => 'info@rodezweb.com',
+    'mail_from' => 'info@rodezweb.com',
+
     'timezone' => 'Asia/Kolkata',
 
     // Where public images live. Default: public_html/uploads (next to the api folder).

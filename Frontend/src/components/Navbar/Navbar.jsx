@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import SearchModal from "./SearchModal";
 
 const links = [
@@ -60,9 +60,18 @@ const SearchIcon = () => (
   </svg>
 );
 
+const mobileUnderline = "border-b-2 border-[#e8552d] pb-1";
+
 const Navbar = () => {
   const [open, setOpen] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
+
+  // The link of the page being viewed is orange and underlined.
+  // Sub-pages count too: /blog/my-post marks Blog, /services/... marks Services.
+  const { pathname } = useLocation();
+  const path = pathname.replace(/\/+$/, "") || "/";
+  const isActive = (href) =>
+    path === href || (href !== "/" && path.startsWith(`${href}/`));
 
   // dark = true  -> dark mode (default)
   // dark = false -> bright mode
@@ -139,12 +148,22 @@ const Navbar = () => {
               >
                 <Link
                   to={link.href}
-                  className="flex items-center gap-1 whitespace-nowrap text-[15px] font-medium text-white transition-colors hover:text-[#e8552d] xl:text-[16px]"
+                  aria-current={isActive(link.href) ? "page" : undefined}
+                  className={`relative flex items-center gap-1 whitespace-nowrap py-1.5 text-[15px] font-medium transition-colors hover:text-[#e8552d] xl:text-[16px] ${
+                    isActive(link.href) ? "text-[#e8552d]" : "text-white"
+                  }`}
                 >
                   {link.label}
                   {link.dropdown && (
                     <span className="text-[20px] leading-none">+</span>
                   )}
+                  {/* Underline: grows from the left on the current page */}
+                  <span
+                    aria-hidden="true"
+                    className={`absolute inset-x-0 bottom-0 h-[2px] origin-left rounded-full bg-[#e8552d] transition-transform duration-300 ease-out motion-reduce:transition-none ${
+                      isActive(link.href) ? "scale-x-100" : "scale-x-0"
+                    }`}
+                  />
                 </Link>
 
                 {/* Services Dropdown (pt bridges the gap so hover isn't lost) */}
@@ -155,7 +174,9 @@ const Navbar = () => {
                         <li key={service.label}>
                           <Link
                             to={service.href}
-                            className="block px-5 py-3 text-sm text-white transition-colors hover:bg-white/5 hover:text-[#e8552d]"
+                            className={`block px-5 py-3 text-sm transition-colors hover:bg-white/5 hover:text-[#e8552d] ${
+                              path === service.href ? "text-[#e8552d]" : "text-white"
+                            }`}
                             onClick={() => setServicesOpen(false)}
                           >
                             {service.label}
@@ -245,10 +266,12 @@ const Navbar = () => {
                     <button
                       type="button"
                       onClick={() => setServicesOpen((value) => !value)}
-                      className="flex w-full items-center justify-between py-3 text-left text-lg text-white"
+                      className={`flex w-full items-center justify-between py-3 text-left text-lg ${
+                        isActive(link.href) ? "text-[#e8552d]" : "text-white"
+                      }`}
                       aria-expanded={servicesOpen}
                     >
-                      {link.label}
+                      <span className={isActive(link.href) ? mobileUnderline : undefined}>{link.label}</span>
                       <span className="text-2xl leading-none">
                         {servicesOpen ? "−" : "+"}
                       </span>
@@ -260,7 +283,9 @@ const Navbar = () => {
                           <li key={service.label}>
                             <Link
                               to={service.href}
-                              className="block py-2 text-sm text-[#d4d4d4] transition-colors hover:text-[#e8552d]"
+                              className={`block py-2 text-sm transition-colors hover:text-[#e8552d] ${
+                                path === service.href ? "text-[#e8552d]" : "text-[#d4d4d4]"
+                              }`}
                               onClick={closeAll}
                             >
                               {service.label}
@@ -273,10 +298,13 @@ const Navbar = () => {
                 ) : (
                   <Link
                     to={link.href}
-                    className="block py-3 text-lg text-white transition-colors hover:text-[#e8552d]"
+                    aria-current={isActive(link.href) ? "page" : undefined}
+                    className={`block py-3 text-lg transition-colors hover:text-[#e8552d] ${
+                      isActive(link.href) ? "text-[#e8552d]" : "text-white"
+                    }`}
                     onClick={closeAll}
                   >
-                    {link.label}
+                    <span className={isActive(link.href) ? mobileUnderline : undefined}>{link.label}</span>
                   </Link>
                 )}
               </li>

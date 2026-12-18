@@ -14,6 +14,7 @@ require __DIR__ . '/routes/blogs.php';
 require __DIR__ . '/routes/hero.php';
 require __DIR__ . '/routes/home_content.php';
 require __DIR__ . '/routes/careers.php';
+require __DIR__ . '/routes/contact.php';
 require __DIR__ . '/routes/install.php';
 
 ini_set('display_errors', is_prod() ? '0' : '1');
@@ -72,6 +73,11 @@ $routes = [
     ['GET',    '#^/admin/careers/applications/(\d+)/resume$#', 'admin_application_resume'],
     ['PATCH',  '#^/admin/careers/applications/(\d+)$#',        'admin_application_status'],
     ['DELETE', '#^/admin/careers/applications/(\d+)$#',        'admin_application_delete'],
+
+    ['POST',   '#^/contact$#',                                 'contact_send'],
+    ['GET',    '#^/admin/messages$#',                          'admin_messages_list'],
+    ['PATCH',  '#^/admin/messages/(\d+)$#',                    'admin_message_status'],
+    ['DELETE', '#^/admin/messages/(\d+)$#',                    'admin_message_delete'],
 ];
 
 try {

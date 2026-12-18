@@ -62,6 +62,8 @@ In `public_html/api/`, copy `config.example.php` to `config.php` and edit it:
 To make a `jwt_secret`, run this on your PC:
 `node -e "console.log(require('crypto').randomBytes(48).toString('hex'))"`
 
+**Contact form emails:** messages go to `contact_email` and are sent from `mail_from` (both `info@rodezweb.com` unless you change them). That mailbox must exist in cPanel → **Email Accounts**, or the emails may be blocked or land in spam. Every message is also saved under **Messages** in the admin panel.
+
 ## 5. PHP settings (cPanel)
 
 - **MultiPHP Manager**: choose **PHP 8.1 or newer** for the domain (7.4 is the minimum).
