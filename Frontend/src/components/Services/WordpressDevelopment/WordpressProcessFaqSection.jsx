@@ -708,7 +708,7 @@ export default function WordpressProcessFaqSection() {
       {/* PROCESS */}
       <section className="bg-[color:var(--wp-bg2)] px-6 py-24 text-[color:var(--wp-text)]">
         <div className="mx-auto max-w-7xl">
-          <div className="mx-auto mb-14 max-w-3xl text-center">
+          <div data-reveal className="mx-auto mb-14 max-w-3xl text-center">
             <Eyebrow center>How we work</Eyebrow>
             <h2 className="text-3xl font-extrabold leading-tight text-[color:var(--wp-text)] md:text-5xl">
               From Idea To <span className={O}>Live Website</span> In 5 Steps
@@ -728,7 +728,9 @@ export default function WordpressProcessFaqSection() {
                 return (
                   <div
                     key={n}
-                    className={`relative rounded-2xl border p-6 transition-all duration-500 ${on ? "-translate-y-1.5 border-[#ff6b3d]/60 bg-[color:var(--wp-card)] shadow-[0_20px_40px_-20px_rgba(255,107,61,0.45)]" : "border-[color:var(--wp-line)] bg-[color:var(--wp-card)] opacity-60"}`}
+                    data-reveal
+                    style={{ "--reveal-delay": `${0 + i * 0.1}s` }}
+                    className={`fx-spot relative rounded-2xl border p-6 transition-all duration-500 hover:border-[#ff6b3d] ${on ? "-translate-y-1.5 border-[#ff6b3d]/60 bg-[color:var(--wp-card)] shadow-[0_20px_40px_-20px_rgba(255,107,61,0.45)]" : "border-[color:var(--wp-line)] bg-[color:var(--wp-card)] opacity-60"}`}
                   >
                     <span className={`flex h-11 w-11 items-center justify-center rounded-full text-sm font-bold transition-all duration-500 ${on ? "bg-[#ff6b3d] text-white shadow-[0_0_22px_rgba(255,107,61,0.6)]" : "bg-[color:var(--wp-chip)] text-[color:var(--wp-mute)]"}`}>{n}</span>
                     <h3 className="mt-5 text-lg font-bold text-[color:var(--wp-text)]">{t}</h3>
@@ -743,7 +745,7 @@ export default function WordpressProcessFaqSection() {
 
       {/* FAQ */}
       <section className="mx-auto max-w-4xl px-6 py-24">
-        <div className="mb-12 text-center">
+        <div data-reveal className="mb-12 text-center">
           <Eyebrow center>FAQs</Eyebrow>
           <h2 className="text-3xl font-extrabold leading-tight text-[color:var(--wp-text)] md:text-5xl">Questions About <span className={O}>WordPress?</span></h2>
           <p className="mt-4 text-[color:var(--wp-soft)]">Quick answers to what clients ask us most.</p>
@@ -753,7 +755,7 @@ export default function WordpressProcessFaqSection() {
           {faqs.map(([q, a], i) => {
             const isOpen = open === i;
             return (
-              <div key={q} className={`overflow-hidden rounded-2xl border transition-all duration-300 ${isOpen ? "border-[#ff6b3d]/60 bg-[color:var(--wp-card)]" : "border-[color:var(--wp-line)] bg-[color:var(--wp-card)] hover:border-[color:var(--wp-text)]/25"}`}>
+              <div key={q} data-reveal style={{ "--reveal-delay": `${0 + i * 0.08}s` }} className={`overflow-hidden rounded-2xl border transition-all duration-300 hover:-translate-y-0.5 ${isOpen ? "border-[#ff6b3d]/60 bg-[color:var(--wp-card)]" : "border-[color:var(--wp-line)] bg-[color:var(--wp-card)] hover:border-[color:var(--wp-text)]/25"}`}>
                 <button onClick={() => setOpen(isOpen ? -1 : i)} className="flex w-full items-center gap-4 p-5 text-left">
                   <span className="flex-1 font-semibold text-[color:var(--wp-text)]">{q}</span>
                   <span className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-lg leading-none transition-all duration-300 ${isOpen ? `${grad} rotate-45 text-white` : "bg-[color:var(--wp-chip)] text-[#ff6b3d]"}`}>+</span>
@@ -769,9 +771,9 @@ export default function WordpressProcessFaqSection() {
 
       {/* CTA */}
       <section className="mx-auto max-w-7xl px-6 pb-24">
-        <div className="relative overflow-hidden rounded-[2rem] border border-[#ff6b3d]/30 bg-gradient-to-br from-[color:var(--wp-card)] via-[color:var(--wp-bg2)] to-[color:var(--wp-bg)] p-10 text-[color:var(--wp-text)] md:p-16">
+        <div data-reveal="zoom" className="relative overflow-hidden rounded-[2rem] border border-[#ff6b3d]/30 bg-gradient-to-br from-[color:var(--wp-card)] via-[color:var(--wp-bg2)] to-[color:var(--wp-bg)] p-10 text-[color:var(--wp-text)] md:p-16">
           <div className="pointer-events-none absolute inset-0" style={gridStyle} />
-          <div className="pointer-events-none absolute -right-20 -top-20 h-80 w-80 rounded-full bg-[#ff6b3d]/30 blur-[100px]" />
+          <div className="fx-drift pointer-events-none absolute -right-20 -top-20 h-80 w-80 rounded-full bg-[#ff6b3d]/30 blur-[100px]" />
 
           <div className="relative grid items-center gap-10 lg:grid-cols-[1.4fr_1fr]">
             <div>
@@ -789,11 +791,11 @@ export default function WordpressProcessFaqSection() {
               </div>
             </div>
 
-            <div className="rounded-3xl border border-[color:var(--wp-line)] bg-[color:var(--wp-chip)] p-6 backdrop-blur">
+            <div className="fx-lift rounded-3xl border border-[color:var(--wp-line)] bg-[color:var(--wp-chip)] p-6 backdrop-blur">
               <p className="mb-4 text-xs font-bold uppercase tracking-widest text-[color:var(--wp-mute)]">What you get</p>
               <ul className="space-y-3">
-                {perks.map((x) => (
-                  <li key={x} className="flex items-center gap-3 text-sm">
+                {perks.map((x, i) => (
+                  <li key={x} data-reveal="right" style={{ "--reveal-delay": `${0.3 + i * 0.1}s` }} className="flex items-center gap-3 text-sm transition-transform duration-300 hover:translate-x-1.5">
                     <span className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-xs font-bold text-white ${grad}`}>✓</span>{x}
                   </li>
                 ))}

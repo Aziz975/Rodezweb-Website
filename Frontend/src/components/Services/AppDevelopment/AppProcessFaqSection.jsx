@@ -509,7 +509,7 @@ const Eyebrow = ({ children }) => (
 );
 
 const Btn = ({ children, href = "/contact" }) => (
-  <a href={href} className={`inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold text-white transition hover:brightness-110 ${grad}`}>{children}</a>
+  <a href={href} className={`fx-btn fx-shine inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold text-white hover:brightness-110 ${grad}`}>{children}</a>
 );
 
 const faqs = [
@@ -527,7 +527,7 @@ export default function AppProcessFaqSection() {
     <>
       {/* FAQ */}
       <section className="mx-auto grid max-w-7xl gap-12 px-6 py-24 lg:grid-cols-2">
-        <div>
+        <div data-reveal="left">
           <Eyebrow>FAQ</Eyebrow>
           <h2 className="text-3xl font-extrabold leading-tight md:text-5xl">Frequently Asked <span className={O}>Questions!</span></h2>
           <p className="mb-6 mt-4 max-w-sm text-sm text-[color:var(--ap-soft)]">Still have questions? Our team is happy to help you plan the right solution.</p>
@@ -535,12 +535,12 @@ export default function AppProcessFaqSection() {
         </div>
         <div className="divide-y divide-[color:var(--ap-line)]">
           {faqs.map(([q, a], i) => (
-            <div key={q} className="py-5">
-              <button onClick={() => setOpen(open === i ? -1 : i)} className="flex w-full items-center justify-between gap-4 text-left text-sm font-semibold">
+            <div key={q} data-reveal style={{ "--reveal-delay": `${0 + i * 0.08}s` }} className="py-5">
+              <button onClick={() => setOpen(open === i ? -1 : i)} className="flex w-full items-center justify-between gap-4 text-left text-sm font-semibold transition-colors hover:text-[#ff6b3d]">
                 {q}
                 <span className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-xs ${open === i ? `${grad} text-white` : "text-[#ff6b3d]"}`}>{open === i ? "−" : "+"}</span>
               </button>
-              {open === i && <p className="mt-3 max-w-md text-xs leading-relaxed text-[color:var(--ap-soft)]">{a}</p>}
+              {open === i && <p className="rw-up mt-3 max-w-md text-xs leading-relaxed text-[color:var(--ap-soft)]">{a}</p>}
             </div>
           ))}
         </div>
@@ -548,7 +548,7 @@ export default function AppProcessFaqSection() {
 
       {/* CTA (hamesha dark, isliye andar sab white) */}
       <section className="mx-auto max-w-7xl px-6 pb-24">
-        <div className="flex flex-col items-start justify-between gap-8 rounded-3xl border border-white/10 bg-gradient-to-r from-[#2a1a1a] via-[#241a2a] to-[#2d1a4a] p-10 text-white md:flex-row md:items-center md:p-14">
+        <div data-reveal="zoom" className="fx-spot flex flex-col items-start justify-between gap-8 rounded-3xl border border-white/10 bg-gradient-to-r from-[#2a1a1a] via-[#241a2a] to-[#2d1a4a] p-10 text-white md:flex-row md:items-center md:p-14">
           <div>
             <p className="mb-3 flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-white/70">
               <i className="h-1.5 w-1.5 rounded-full bg-[#ff6b3d]" />Let's work together

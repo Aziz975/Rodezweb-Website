@@ -414,11 +414,11 @@ const perks = ["Free website & SEO audit", "No lock-in contracts", "Monthly perf
 export default function DigitalMarketingCta() {
   return (
     <section className="mx-auto max-w-7xl px-6 pb-24">
-      <div className="relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-[#ff7a45] via-[#f15a38] to-[#c43d1f] p-10 text-white md:p-16">
+      <div data-reveal="zoom" className="fx-shine relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-[#ff7a45] via-[#f15a38] to-[#c43d1f] p-10 text-white md:p-16">
         {/* decorative rings */}
-        <div className="pointer-events-none absolute -right-24 -top-24 h-96 w-96 rounded-full border border-white/20" />
+        <div className="fx-float pointer-events-none absolute -right-24 -top-24 h-96 w-96 rounded-full border border-white/20" />
         <div className="pointer-events-none absolute -right-10 -top-10 h-72 w-72 rounded-full border border-white/20" />
-        <div className="pointer-events-none absolute -bottom-32 left-1/3 h-80 w-80 rounded-full bg-white/10 blur-3xl" />
+        <div className="fx-drift pointer-events-none absolute -bottom-32 left-1/3 h-80 w-80 rounded-full bg-white/10 blur-3xl" />
 
         <div className="relative grid items-center gap-10 lg:grid-cols-[1.4fr_1fr]">
           <div>
@@ -452,8 +452,8 @@ export default function DigitalMarketingCta() {
           <div className="rounded-3xl bg-black/20 p-6 backdrop-blur">
             <p className="mb-4 text-sm font-bold uppercase tracking-widest text-white/80">What you get</p>
             <ul className="space-y-3 text-white">
-              {perks.map((p) => (
-                <li key={p} className="flex items-center gap-3 text-sm">
+              {perks.map((p, i) => (
+                <li key={p} data-reveal="right" style={{ "--reveal-delay": `${0.3 + i * 0.1}s` }} className="flex items-center gap-3 text-sm transition-transform duration-300 hover:translate-x-1.5">
                   <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-white text-xs font-bold text-[#f15a38]">✓</span>
                   {p}
                 </li>

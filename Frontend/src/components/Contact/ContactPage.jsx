@@ -80,11 +80,11 @@ export default function ContactPage() {
       <div className="mx-auto max-w-6xl">
         <section className="grid gap-10 lg:grid-cols-[1fr_1.1fr]">
           <div className="flex flex-col">
-            <p className="text-sm font-bold uppercase tracking-[0.25em] text-[#f05a2d]">Contact Us</p>
-            <h1 className="mt-4 text-4xl font-extrabold leading-tight md:text-6xl">
+            <p data-reveal className="text-sm font-bold uppercase tracking-[0.25em] text-[#f05a2d]">Contact Us</p>
+            <h1 data-reveal style={{ "--reveal-delay": ".1s" }} className="mt-4 text-4xl font-extrabold leading-tight md:text-6xl">
               Got A Project Or A <span className="text-[#f05a2d]">Partnership</span> In Mind?
             </h1>
-            <p className="mt-6 max-w-md leading-relaxed text-white/65 light:text-[#555555]">
+            <p data-reveal style={{ "--reveal-delay": ".2s" }} className="mt-6 max-w-md leading-relaxed text-white/65 light:text-[#555555]">
               Have a question or project in mind? We’d love to hear from you. Reach out through your
               preferred channel, and our team will get back to you as soon as possible.
             </p>
@@ -92,8 +92,8 @@ export default function ContactPage() {
               {[
                 ["Call us", "+91 81498 45323", "tel:+918149845323"],
                 ["Email us", "info@rodezweb.com", "mailto:info@rodezweb.com"],
-              ].map(([label, value, href]) => (
-                <a key={label} href={href} className="group rounded-3xl border border-white/10 bg-white/5 p-5 light:border-black/10 light:bg-[#f6f6f6] transition hover:-translate-y-1 hover:border-[#f05a2d]">
+              ].map(([label, value, href], i) => (
+                <a key={label} href={href} data-reveal style={{ "--reveal-delay": `${0.3 + i * 0.12}s` }} className="fx-lift fx-spot group rounded-3xl border border-white/10 bg-white/5 p-5 light:border-black/10 light:bg-[#f6f6f6] hover:border-[#f05a2d]">
                   <span className="flex items-center justify-between text-sm text-white/50 light:text-[#666666]">
                     {label}
                     <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#f05a2d] text-white transition group-hover:rotate-45">↗</span>
@@ -104,7 +104,7 @@ export default function ContactPage() {
             </div>
           </div>
 
-          <form onSubmit={send} className="relative rounded-[2rem] border border-white/10 bg-gradient-to-br from-[#3a2118] via-[#242424] to-[#242424] light:border-black/10 light:from-[#ffe9e1] light:via-[#f8f8f8] light:to-[#f8f8f8] p-6 md:p-9">
+          <form onSubmit={send} data-reveal="right" style={{ "--reveal-delay": ".15s" }} className="fx-spot relative rounded-[2rem] border border-white/10 bg-gradient-to-br from-[#3a2118] via-[#242424] to-[#242424] light:border-black/10 light:from-[#ffe9e1] light:via-[#f8f8f8] light:to-[#f8f8f8] p-6 md:p-9">
             <p className="mb-3 font-bold">What can we help you with?</p>
             <div className="mb-6 flex flex-wrap gap-2">
               {["Website", "Mobile App", "Digital Marketing", "E-Commerce"].map((item) => (
@@ -113,7 +113,7 @@ export default function ContactPage() {
                   type="button"
                   aria-pressed={service === item}
                   onClick={() => setService(item)}
-                  className={`rounded-full border px-4 py-2 text-sm transition ${
+                  className={`rounded-full border px-4 py-2 text-sm transition hover:-translate-y-0.5 ${
                     service === item ? "border-[#f05a2d] bg-[#f05a2d] text-white" : "border-white/15 text-white/70 hover:border-[#f05a2d] light:border-black/20 light:text-[#444444]"
                   }`}
                 >
@@ -154,7 +154,7 @@ export default function ContactPage() {
 
             <button
               disabled={sending}
-              className="mt-6 w-full rounded-full bg-[#f05a2d] py-4 font-bold text-white transition hover:bg-[#d94a1f] disabled:cursor-not-allowed disabled:opacity-60"
+              className="fx-btn fx-shine mt-6 w-full rounded-full bg-[#f05a2d] py-4 font-bold text-white hover:bg-[#d94a1f] disabled:cursor-not-allowed disabled:opacity-60"
             >
               {sending ? "Sending…" : "Send Message →"}
             </button>
@@ -162,10 +162,10 @@ export default function ContactPage() {
         </section>
 
         <section className="mt-24">
-          <h2 className="text-3xl font-extrabold md:text-4xl">
+          <h2 data-reveal className="text-3xl font-extrabold md:text-4xl">
             Our <span className="text-[#f05a2d]">Offices</span>
           </h2>
-          <div className="relative isolate mt-8 overflow-hidden rounded-[2rem] border border-white/10 light:border-black/10">
+          <div data-reveal="zoom" className="relative isolate mt-8 overflow-hidden rounded-[2rem] border border-white/10 light:border-black/10">
             <div ref={mapEl} className="h-[30rem] w-full [&_.leaflet-tile]:brightness-[.65] [&_.leaflet-tile]:grayscale [html.light_&_.leaflet-tile]:brightness-100" />
           </div>
           <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
@@ -175,7 +175,9 @@ export default function ContactPage() {
                 type="button"
                 onClick={() => setActive(i)}
                 aria-pressed={i === active}
-                className={`rounded-3xl border p-5 text-left transition hover:-translate-y-1 ${
+                data-reveal
+                style={{ "--reveal-delay": `${0 + i * 0.08}s` }}
+                className={`fx-spot rounded-3xl border p-5 text-left transition hover:-translate-y-1 ${
                   i === active
                     ? "border-[#f05a2d] bg-[#f05a2d] text-white"
                     : "border-white/10 bg-white/5 hover:border-[#f05a2d] light:border-black/10 light:bg-[#f6f6f6]"

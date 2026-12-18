@@ -358,7 +358,7 @@ export default function FaqSection() {
                           transition: { duration: 0.2 },
                         }
                   }
-                  className={`overflow-hidden rounded-[10px] text-[color:var(--faq-card-text)] transition-colors duration-300 ${
+                  className={`overflow-hidden rounded-[10px] text-[color:var(--faq-card-text)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_14px_30px_-16px_rgba(240,90,45,0.55)] ${
                     open
                       ? "bg-[color:var(--faq-card-open)]"
                       : "bg-[color:var(--faq-card-closed)]"

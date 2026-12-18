@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { HeroBackground, HeroBadge, HeroButton } from "../HeroTheme";
 import { BRAND_LOGOS } from "../../lib/brandLogos";
 import { Link } from "react-router-dom";
@@ -9,6 +9,7 @@ import {
   useReducedMotion,
 } from "framer-motion";
 import {
+  FiArrowLeft,
   FiArrowRight,
   FiArrowUpRight,
   FiCheck,
@@ -16,6 +17,7 @@ import {
   FiEdit3,
   FiLayout,
   FiMinus,
+  FiPause,
   FiPlay,
   FiPlus,
   FiRefreshCw,
@@ -35,12 +37,6 @@ import {
   SiTailwindcss,
 } from "react-icons/si";
 
-
-/*
-  Your existing testimonials carousel is reused here.
-  Adjust the path if your folder structure is different.
-*/
-
 /* ------------------------------------------------------------------ */
 /* Data                                                                */
 /* ------------------------------------------------------------------ */
@@ -51,8 +47,6 @@ const heroStats = [
   { value: "98%", label: "Client Satisfaction" },
   { value: "3x", label: "Avg. Faster Load" },
 ];
-
-
 
 const services = [
   {
@@ -133,6 +127,47 @@ const checks = [
   "Dark and light theme support",
 ];
 
+/*
+  Projects shown in the carousel (order: newProjects, projects, moreProjects).
+  - "external: true" opens the live site in a new tab; otherwise `link` is a router path.
+  - `image` can be a path such as "/images/amcol-project.png".
+  - The old "Circulogy Platform" card was removed because "Circulogy" below replaces it,
+    so the same project is not shown twice. Konsole Group is also listed only once.
+*/
+
+// Live screenshot of each site's hero section (top of the homepage), so the cards show
+// real images with no files to add. For production, save your own screenshots in
+// /public/images/projects/ and use e.g. image: "/images/projects/circulogy.jpg" instead.
+const shot = (url) =>
+  `https://s.wordpress.com/mshots/v1/${encodeURIComponent(url)}?w=1400&h=900`;
+
+const newProjects = [
+  {
+    title: "Circulogy",
+    meta: "Urban Mining · Website",
+    link: "https://circulogy.com/",
+    external: true,
+    image: shot("https://circulogy.com/"),
+    bg: "from-emerald-700 to-emerald-950",
+  },
+  {
+    title: "Bhramantoo",
+    meta: "Travel & Tours · Website",
+    link: "https://bhramantoo.com/",
+    external: true,
+    image: shot("https://bhramantoo.com/"),
+    bg: "from-amber-600 to-orange-900",
+  },
+  {
+    title: "Konsole Group",
+    meta: "Corporate · Website",
+    link: "https://www.konsolegroup.com/",
+    external: true,
+    image: shot("https://www.konsolegroup.com/"),
+    bg: "from-slate-600 to-slate-900",
+  },
+];
+
 const projects = [
   {
     title: "AMCOL Hardware Store",
@@ -142,13 +177,15 @@ const projects = [
     bg: "from-[#3a1f15] to-[#f05a2d]",
     link: "/projects/amcol",
   },
+];
+
+const moreProjects = [
   {
-    title: "Circulogy Platform",
-    meta: "Web App · Sustainability",
-    kind: "phone",
-    image: null, // e.g. "/images/circulogy-project.png"
-    bg: "from-[#1f1a3f] to-[#8b5cf6]",
-    link: "/projects/circulogy",
+    title: "Rodez Flow",
+    meta: "Web Application",
+    link: "#", // replace with the Rodez Flow URL or route
+    image: "",
+    bg: "from-[#3a2118] to-[#1c120e]",
   },
 ];
 
@@ -342,7 +379,6 @@ function FloatChip({ className, icon: Icon, bg, children, delay = 0 }) {
 function HeroVisual() {
   return (
     <div className="relative mx-auto h-[360px] w-full max-w-[580px] sm:h-[480px] lg:h-[520px]">
-
       {/* Main Image */}
       <div className="absolute inset-0 overflow-hidden rounded-[28px]">
         <img
@@ -382,7 +418,6 @@ function HeroVisual() {
       >
         +240% Leads
       </FloatChip>
-
     </div>
   );
 }
@@ -475,7 +510,7 @@ function Hero() {
 /* Logo strip                                                          */
 /* ------------------------------------------------------------------ */
 
- function LogoStrip() {
+function LogoStrip() {
   return (
     <section className="w-full overflow-hidden bg-[#fff8f3] py-4">
       <style>{`
@@ -497,7 +532,11 @@ function Hero() {
                 className="mr-3 flex h-16 w-40 shrink-0 items-center justify-center rounded-2xl border border-[#eee3dc] bg-white px-5 sm:mr-5 sm:h-20 sm:w-52"
               >
                 {src ? (
-                  <img src={src} alt={i >= BRAND_LOGOS.length ? "" : name} className="max-h-12 max-w-full object-contain sm:max-h-14" />
+                  <img
+                    src={src}
+                    alt={i >= BRAND_LOGOS.length ? "" : name}
+                    className="max-h-12 max-w-full object-contain sm:max-h-14"
+                  />
                 ) : (
                   <span className="text-base font-bold text-neutral-800">{name}</span>
                 )}
@@ -508,7 +547,6 @@ function Hero() {
     </section>
   );
 }
-
 
 /* ------------------------------------------------------------------ */
 /* What we build                                                       */
@@ -659,73 +697,11 @@ function StatsBand() {
 /* Process                                                             */
 /* ------------------------------------------------------------------ */
 
-// ms between each roadmap step lighting up (same as the App Development page)
-const STEP_DELAY = 1100;
-
 function Process() {
   const reduce = useReducedMotion();
-  const sectionRef = useRef(null);
-  const timerRef = useRef(null);
-  const phaseRef = useRef("idle"); // idle | running | done
-  const [active, setActive] = useState(-1);
-
-  // Steps light up one after another when the section scrolls into view,
-  // and start over once it has left the screen completely
-  useEffect(() => {
-    const el = sectionRef.current;
-    if (!el) return;
-
-    const stop = () => {
-      clearInterval(timerRef.current);
-      timerRef.current = null;
-    };
-
-    const start = () => {
-      if (phaseRef.current !== "idle") return;
-      if (reduce) {
-        phaseRef.current = "done";
-        setActive(steps.length - 1);
-        return;
-      }
-      phaseRef.current = "running";
-      let i = 0;
-      setActive(0);
-      timerRef.current = setInterval(() => {
-        i += 1;
-        setActive(i);
-        if (i >= steps.length - 1) {
-          stop();
-          phaseRef.current = "done";
-        }
-      }, STEP_DELAY);
-    };
-
-    const reset = () => {
-      stop();
-      phaseRef.current = "idle";
-      setActive(-1);
-    };
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.intersectionRatio >= 0.3) start();
-        else if (entry.intersectionRatio === 0) reset();
-      },
-      { threshold: [0, 0.3] }
-    );
-
-    observer.observe(el);
-    return () => {
-      observer.disconnect();
-      stop();
-    };
-  }, [reduce]);
-
-  // Orange line from the first circle to the active one (centres sit at 10% and 90%)
-  const progress = (Math.max(active, 0) / (steps.length - 1)) * 80;
 
   return (
-    <section ref={sectionRef} className="bg-[color:var(--wd-bg2)] py-20 sm:py-24 lg:py-28">
+    <section className="bg-[color:var(--wd-bg2)] py-20 sm:py-24 lg:py-28">
       <div className={containerClass}>
         <div className="mb-16 text-center">
           <Eyebrow center>Our Process</Eyebrow>
@@ -739,24 +715,15 @@ function Process() {
         <div className="relative grid gap-10 sm:grid-cols-2 md:grid-cols-5 md:gap-4">
           {/* dashed connector */}
           <div
-            className="absolute left-[10%] right-[10%] top-[33px] hidden h-0.5 opacity-50 md:block"
+            className="absolute left-[8%] right-[8%] top-[34px] hidden h-0.5 opacity-50 md:block"
             style={{
               background:
                 "repeating-linear-gradient(90deg,#f05a2d 0 8px,transparent 8px 16px)",
             }}
             aria-hidden="true"
           />
-          {/* progress line that fills as the steps light up */}
-          <div
-            className="absolute left-[10%] top-[33px] hidden h-0.5 bg-[#f05a2d] transition-all duration-1000 ease-in-out md:block"
-            style={{ width: `${progress}%` }}
-            aria-hidden="true"
-          />
 
-          {steps.map((s, i) => {
-            const isActive = i === active;
-            const isDone = i < active;
-            return (
+          {steps.map((s, i) => (
             <motion.div
               key={s.title}
               initial={{ opacity: 0, y: reduce ? 0 : 40 }}
@@ -770,27 +737,22 @@ function Process() {
               className="group relative text-center"
             >
               <div
-                className={`relative z-10 mx-auto mb-6 flex h-[68px] w-[68px] items-center justify-center rounded-full border-2 border-[#f05a2d] text-xl font-extrabold transition-all duration-500 ease-out group-hover:scale-110 group-hover:bg-[#f05a2d] group-hover:text-white ${
-                  isActive
-                    ? "scale-110 bg-[#f05a2d] text-white shadow-[0_0_28px_rgba(240,90,45,0.65)]"
-                    : isDone
-                    ? "bg-[#ffd9cc] text-[#f05a2d]"
+                className={`relative mx-auto mb-6 flex h-[68px] w-[68px] items-center justify-center rounded-full border-2 border-[#f05a2d] text-xl font-extrabold transition-all duration-300 group-hover:scale-110 group-hover:bg-[#f05a2d] group-hover:text-white ${
+                  i === 2
+                    ? "bg-[#f05a2d] text-white"
                     : "bg-[color:var(--wd-bg)] text-[#f05a2d]"
                 }`}
               >
                 {String(i + 1).padStart(2, "0")}
               </div>
 
-              <h4 className={`mb-2.5 text-[19px] font-bold transition-colors duration-500 ${isActive ? "text-[#f05a2d]" : ""}`}>
-                {s.title}
-              </h4>
+              <h4 className="mb-2.5 text-[19px] font-bold">{s.title}</h4>
 
-              <p className={`px-2 text-sm leading-relaxed transition-colors duration-500 ${isActive ? "text-[color:var(--wd-text)]" : "text-[color:var(--wd-soft)]"}`}>
+              <p className="px-2 text-sm leading-relaxed text-[color:var(--wd-soft)]">
                 {s.text}
               </p>
             </motion.div>
-            );
-          })}
+          ))}
         </div>
       </div>
     </section>
@@ -871,7 +833,7 @@ function TechStack() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Selected work                                                       */
+/* Selected work (carousel)                                            */
 /* ------------------------------------------------------------------ */
 
 function ProjectVisual({ kind }) {
@@ -898,32 +860,73 @@ function ProjectVisual({ kind }) {
   );
 }
 
-// Add useState to your React import: import { useState } from "react";
-// All your other imports and definitions stay as they are.
+const SLIDE_MS = 3000; // time each step stays on screen
 
-// Extra projects shown after clicking "View All Projects".
-// Add your screenshot path to `image`, and check the links.
-const moreProjects = [
-  {
-    title: "Konsole Group",
-    meta: "Corporate Website",
-    link: "https://konsolegroup.com",
-    image: "",
-    bg: "from-[#1f2a44] to-[#0f1524]",
-  },
-  {
-    title: "Rodez Flow",
-    meta: "Web Application",
-    link: "#", // replace with the Rodez Flow URL or route
-    image: "",
-    bg: "from-[#3a2118] to-[#1c120e]",
-  },
-];
+// 2 cards at a time from the lg breakpoint up (1024px), 1 card below
+function usePerView() {
+  const [perView, setPerView] = useState(1);
+
+  useEffect(() => {
+    const mq = window.matchMedia("(min-width: 1024px)");
+    const update = () => setPerView(mq.matches ? 2 : 1);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
+  }, []);
+
+  return perView;
+}
+
+// Screenshot sits on top of the gradient / ProjectVisual. If it fails to load, it is
+// removed and the fallback underneath shows instead.
+function ProjectImage({ src, alt, top }) {
+  const [failed, setFailed] = useState(false);
+  if (failed) return null;
+
+  return (
+    <img
+      src={src}
+      alt={alt}
+      loading="eager"
+      onError={() => setFailed(true)}
+      className={`absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105 ${
+        top ? "object-top" : "object-center"
+      }`}
+    />
+  );
+}
+
+const ctrlBtn =
+  "wd-btn inline-flex h-12 w-12 items-center justify-center rounded-full border border-[color:var(--wd-text)]/25 text-lg hover:border-[#f05a2d] hover:text-[#f05a2d]";
 
 function Projects() {
   const reduce = useReducedMotion();
-  const [showAll, setShowAll] = useState(false);
-  const visible = showAll ? [...projects, ...moreProjects] : projects;
+  const perView = usePerView();
+
+  // New projects first so they are the two visible on load; reorder here if you prefer.
+  const all = useMemo(() => [...newProjects, ...projects, ...moreProjects], []);
+  const total = all.length;
+
+  const [index, setIndex] = useState(0); // first visible slide
+  const [paused, setPaused] = useState(false); // user pressed pause
+  const [hovered, setHovered] = useState(false); // pointer or keyboard focus inside
+
+  const maxIndex = Math.max(0, total - perView);
+  const current = Math.min(index, maxIndex);
+
+  const next = () => setIndex((i) => (i >= maxIndex ? 0 : i + 1));
+  const prev = () => setIndex((i) => (i <= 0 ? maxIndex : Math.min(i, maxIndex) - 1));
+
+  // Auto-advance one project every 3 seconds. The timer restarts after any manual
+  // navigation, and stops on hover/focus, when paused, and for reduced-motion users.
+  const autoplay = !reduce && !paused && !hovered && maxIndex > 0;
+
+  useEffect(() => {
+    if (!autoplay) return;
+    const t = setTimeout(next, SLIDE_MS);
+    return () => clearTimeout(t);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [autoplay, current, maxIndex]);
 
   return (
     <section id="our-work" className="pb-20 pt-4 sm:pb-24 lg:pb-28">
@@ -938,78 +941,148 @@ function Projects() {
             />
           </div>
 
-          <button
-            type="button"
-            onClick={() => setShowAll((v) => !v)}
-            aria-expanded={showAll}
-            className="wd-btn inline-flex w-fit items-center gap-2.5 rounded-full border border-[color:var(--wd-text)]/25 px-7 py-3.5 text-[15px] font-bold hover:border-[#f05a2d] hover:text-[#f05a2d]"
-          >
-            {showAll ? "Show Less" : "View All Projects"}
-            <FiArrowRight
-              className={`transition-transform duration-300 ${showAll ? "-rotate-90" : ""}`}
-            />
-          </button>
+          {/* carousel controls */}
+          {maxIndex > 0 && (
+            <div className="flex items-center gap-3">
+              {!reduce && (
+                <button
+                  type="button"
+                  onClick={() => setPaused((v) => !v)}
+                  aria-label={paused ? "Play slideshow" : "Pause slideshow"}
+                  className={ctrlBtn}
+                >
+                  {paused ? <FiPlay /> : <FiPause />}
+                </button>
+              )}
+              <button
+                type="button"
+                onClick={prev}
+                aria-label="Previous projects"
+                className={ctrlBtn}
+              >
+                <FiArrowLeft />
+              </button>
+              <button
+                type="button"
+                onClick={next}
+                aria-label="Next projects"
+                className={ctrlBtn}
+              >
+                <FiArrowRight />
+              </button>
+            </div>
+          )}
         </div>
 
-        <div className="grid gap-6 lg:grid-cols-[1.3fr_1fr]">
-          {visible.map((p, i) => (
+        {/* carousel */}
+        <div
+          role="region"
+          aria-roledescription="carousel"
+          aria-label="Selected projects"
+          onMouseEnter={() => setHovered(true)}
+          onMouseLeave={() => setHovered(false)}
+          onFocus={() => setHovered(true)}
+          onBlur={() => setHovered(false)}
+        >
+          <div
+            className="-mx-3 -my-3 overflow-hidden py-3"
+            aria-live={autoplay ? "off" : "polite"}
+          >
             <motion.div
-              key={p.title}
-              initial={{ opacity: 0, y: reduce ? 0 : 50 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-60px" }}
-              transition={{
-                duration: reduce ? 0 : 0.7,
-                delay: reduce ? 0 : (i % 2) * 0.15,
-                ease: EASE,
-              }}
+              className="flex"
+              animate={{ x: `-${current * (100 / perView)}%` }}
+              transition={{ duration: reduce ? 0 : 0.7, ease: EASE }}
             >
-              <Link
-                to={p.link}
-                className="wd-card group block overflow-hidden rounded-3xl border border-[color:var(--wd-line)] bg-[color:var(--wd-card)]"
-              >
-                <div
-                  className={`relative h-[260px] overflow-hidden bg-gradient-to-br sm:h-[300px] ${p.bg}`}
-                >
-                  {p.image ? (
-                    <img
-                      src={p.image}
-                      alt={p.title}
-                      loading="lazy"
-                      className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
-                    />
-                  ) : p.kind ? (
-                    <ProjectVisual kind={p.kind} />
-                  ) : (
-                    <span className="absolute inset-0 flex items-center justify-center text-3xl font-extrabold text-white/80">
-                      {p.title}
-                    </span>
-                  )}
-                </div>
+              {all.map((p, i) => {
+                const visible = i >= current && i < current + perView;
+                const CardLink = p.external ? "a" : Link;
+                const linkProps = p.external
+                  ? { href: p.link, target: "_blank", rel: "noopener noreferrer" }
+                  : { to: p.link };
 
-                <div className="flex items-center justify-between px-7 py-6">
-                  <div>
-                    <h4 className="text-xl font-bold">{p.title}</h4>
-                    <span className="text-sm text-[color:var(--wd-soft)]">
-                      {p.meta}
-                    </span>
+                return (
+                  <div
+                    key={p.title}
+                    role="group"
+                    aria-roledescription="slide"
+                    aria-label={`${i + 1} of ${total}`}
+                    aria-hidden={!visible}
+                    className="shrink-0 px-3"
+                    style={{ width: `${100 / perView}%` }}
+                  >
+                    <CardLink
+                      {...linkProps}
+                      tabIndex={visible ? undefined : -1}
+                      className="wd-card group block overflow-hidden rounded-3xl border border-[color:var(--wd-line)] bg-[color:var(--wd-card)]"
+                    >
+                      <div
+                        className={`relative h-[260px] overflow-hidden bg-gradient-to-br sm:h-[300px] ${p.bg}`}
+                      >
+                        {/* fallback layer: shows if there is no image or it fails */}
+                        {p.kind ? (
+                          <ProjectVisual kind={p.kind} />
+                        ) : (
+                          <span className="absolute inset-0 flex items-center justify-center text-3xl font-extrabold text-white/80">
+                            {p.title}
+                          </span>
+                        )}
+
+                        {p.image && (
+                          <ProjectImage
+                            src={p.image}
+                            alt={`${p.title} homepage`}
+                            top={p.external}
+                          />
+                        )}
+                      </div>
+
+                      <div className="flex items-center justify-between px-7 py-6">
+                        <div>
+                          <h4 className="text-xl font-bold">{p.title}</h4>
+                          <span className="text-sm text-[color:var(--wd-soft)]">
+                            {p.meta}
+                          </span>
+                        </div>
+
+                        <span className="flex h-11 w-11 items-center justify-center rounded-full bg-[#f05a2d] text-white transition-transform duration-300 group-hover:rotate-45">
+                          <FiArrowUpRight className="h-5 w-5" />
+                        </span>
+                      </div>
+
+                      {p.external && (
+                        <span className="sr-only">(opens in a new tab)</span>
+                      )}
+                    </CardLink>
                   </div>
-
-                  <span className="flex h-11 w-11 items-center justify-center rounded-full bg-[#f05a2d] text-white transition-transform duration-300 group-hover:rotate-45">
-                    <FiArrowUpRight className="h-5 w-5" />
-                  </span>
-                </div>
-              </Link>
+                );
+              })}
             </motion.div>
-          ))}
+          </div>
+
+          {/* dots */}
+          {maxIndex > 0 && (
+            <div className="mt-8 flex items-center justify-center gap-2">
+              {Array.from({ length: maxIndex + 1 }, (_, i) => (
+                <button
+                  key={i}
+                  type="button"
+                  onClick={() => setIndex(i)}
+                  aria-label={`Go to projects ${i + 1}`}
+                  aria-current={i === current}
+                  className={`h-2.5 rounded-full transition-all duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#f05a2d] ${
+                    i === current
+                      ? "w-8 bg-[#f05a2d]"
+                      : "w-2.5 bg-[color:var(--wd-text)]/25 hover:bg-[color:var(--wd-text)]/50"
+                  }`}
+                />
+              ))}
+            </div>
+          )}
         </div>
       </div>
     </section>
   );
 }
-
-
-
 
 /* ------------------------------------------------------------------ */
 /* FAQ                                                                 */
@@ -1154,7 +1227,7 @@ function CtaBanner() {
   Navbar and Footer are NOT included on purpose — render them in your
   layout / App.jsx so they are shared by every page.
 */
-export default function WebDevelopmentt() {
+export default function WebDevelopment() {
   return (
     <main data-nav-offset className="wd-root -mt-[var(--nav-h)] w-full overflow-x-clip bg-[color:var(--wd-bg)] font-['Manrope',sans-serif] text-[color:var(--wd-text)]">
       <style>{`

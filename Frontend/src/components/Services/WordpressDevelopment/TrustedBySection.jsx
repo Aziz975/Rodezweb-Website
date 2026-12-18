@@ -397,7 +397,7 @@ export default function TrustedBySection() {
         .wp-marquee-wrap:hover .wp-marquee{animation-play-state:paused}
       `}</style>
 
-      <p className="mb-7 text-center text-[11px] font-semibold uppercase tracking-[0.2em] text-[color:var(--wp-mute)]">
+      <p data-reveal className="mb-7 text-center text-[11px] font-semibold uppercase tracking-[0.2em] text-[color:var(--wp-mute)]">
         Trusted by growing businesses across industries
       </p>
 

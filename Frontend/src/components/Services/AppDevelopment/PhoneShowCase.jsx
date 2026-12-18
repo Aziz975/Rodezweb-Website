@@ -274,20 +274,20 @@ export default function PhoneShowCase() {
       {/* PROJECTS */}
       <section id="our-work" className="mx-auto max-w-7xl scroll-mt-24 px-6 pb-24">
         <div className="mb-10 flex items-end justify-between">
-          <div><Eyebrow>Selected work</Eyebrow><Title a="Projects We're" b="Proud Of" c="" /></div>
-          <a href="/projects" className="rounded-full border border-[color:var(--ap-line)] px-5 py-2 text-xs font-semibold transition hover:border-[#ff6b3d] hover:text-[#ff6b3d]">View All Projects →</a>
+          <div data-reveal="left"><Eyebrow>Selected work</Eyebrow><Title a="Projects We're" b="Proud Of" c="" /></div>
+          <a href="/projects" data-reveal="right" className="fx-btn rounded-full border border-[color:var(--ap-line)] px-5 py-2 text-xs font-semibold transition hover:border-[#ff6b3d] hover:text-[#ff6b3d]">View All Projects →</a>
         </div>
         <div className="grid gap-6 md:grid-cols-2">
-          {projects.map((p) => (
-            <div key={p.t} className="overflow-hidden rounded-2xl border border-[color:var(--ap-line)] bg-[color:var(--ap-card)]">
-              <div className={`flex h-64 items-end justify-center bg-gradient-to-br ${p.g} pt-10`}>
+          {projects.map((p, i) => (
+            <div key={p.t} data-reveal style={{ "--reveal-delay": `${0 + i * 0.15}s` }} className="fx-lift fx-zoom group overflow-hidden rounded-2xl border border-[color:var(--ap-line)] bg-[color:var(--ap-card)]">
+              <div className={`fx-zoom-target flex h-64 items-end justify-center bg-gradient-to-br ${p.g} pt-10`}>
                 {p.phone
                   ? <div className="h-full w-32 rounded-t-3xl border-4 border-b-0 border-black bg-white p-3"><div className={`h-16 rounded-xl ${grad}`} /></div>
                   : <div className="w-[70%] rounded-t-xl bg-white p-3"><div className="h-14 rounded bg-[#111]" /><div className="mt-2 grid grid-cols-3 gap-2">{[...Array(3)].map((_, i) => <div key={i} className="h-8 rounded bg-zinc-200" />)}</div></div>}
               </div>
               <div className="flex items-center justify-between p-5">
                 <div><p className="font-bold">{p.t}</p><p className="text-xs text-[color:var(--ap-mute)]">{p.s}</p></div>
-                <span className={`flex h-9 w-9 items-center justify-center rounded-full text-white ${grad}`}>↗</span>
+                <span className={`flex h-9 w-9 items-center justify-center rounded-full text-white transition-transform duration-300 group-hover:rotate-45 ${grad}`}>↗</span>
               </div>
             </div>
           ))}

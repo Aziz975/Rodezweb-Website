@@ -804,7 +804,7 @@ export default function DigitalMarketingProcess() {
     <section className="bg-[#222] px-6 py-24">
       <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[1fr_1.5fr]">
         {/* sticky heading */}
-        <div className="lg:sticky lg:top-28 lg:self-start">
+        <div data-reveal="left" className="lg:sticky lg:top-28 lg:self-start">
           <Eyebrow>Our process</Eyebrow>
           <h2 className="text-3xl font-extrabold leading-tight text-white md:text-5xl">
             A Clear Plan. <span className={O}>Measurable Growth.</span>
@@ -829,7 +829,7 @@ export default function DigitalMarketingProcess() {
             {steps.map((s, i) => {
               const on = p >= (i + 0.35) / steps.length;
               return (
-                <div key={s.n} className="relative">
+                <div key={s.n} data-reveal="right" style={{ "--reveal-delay": `${0 + i * 0.06}s` }} className="relative">
                   <span
                     className={`absolute -left-14 top-5 flex h-10 w-10 items-center justify-center rounded-full border-2 text-xs font-bold transition-all duration-500 md:-left-16 md:h-12 md:w-12 md:text-sm ${
                       on ? "scale-110 border-[#ff6b3d] bg-[#ff6b3d] text-white shadow-[0_0_24px_rgba(255,107,61,0.6)]" : "border-white/20 bg-[#222] text-white/40"
@@ -837,7 +837,7 @@ export default function DigitalMarketingProcess() {
                   >
                     {s.n}
                   </span>
-                  <div className={`rounded-2xl border p-6 transition-all duration-500 ${on ? "border-[#ff6b3d]/60 bg-[#2a2a2a]" : "border-white/10 bg-[#262626] opacity-60"}`}>
+                  <div className={`fx-spot rounded-2xl border p-6 transition-all duration-500 hover:-translate-y-1 hover:shadow-[0_20px_40px_-20px_rgba(255,107,61,0.5)] ${on ? "border-[#ff6b3d]/60 bg-[#2a2a2a]" : "border-white/10 bg-[#262626] opacity-60"}`}>
                     <h3 className="text-xl font-bold text-white transition-colors duration-500">{s.t}</h3>
                     <p className="mt-2 text-sm text-white/60">{s.d}</p>
                     <div className="mt-4 flex flex-wrap gap-2">

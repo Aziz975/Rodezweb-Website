@@ -368,7 +368,7 @@ export default function DigitalMarketingFaq() {
   return (
     <section className="mx-auto max-w-7xl px-6 py-24">
       <div className="grid gap-12 lg:grid-cols-[1fr_1.4fr]">
-        <div>
+        <div data-reveal="left">
           <p className="mb-3 flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-white/70">
             <i className="h-1.5 w-1.5 rounded-full bg-[#ff6b3d]" />FAQ
           </p>
@@ -377,8 +377,8 @@ export default function DigitalMarketingFaq() {
           </h2>
           <p className="mt-5 max-w-sm text-white/60">Can't find what you are looking for? Talk to our team and we will walk you through it.</p>
 
-          <div className="mt-8 rounded-3xl border border-white/10 bg-gradient-to-br from-[#2a2a2a] to-[#202020] p-6">
-            <div className={`mb-4 flex h-11 w-11 items-center justify-center rounded-2xl text-lg text-white ${grad}`}>☎</div>
+          <div className="fx-lift fx-spot mt-8 rounded-3xl border border-white/10 bg-gradient-to-br from-[#2a2a2a] to-[#202020] p-6">
+            <div className={`fx-icon mb-4 flex h-11 w-11 items-center justify-center rounded-2xl text-lg text-white ${grad}`}>☎</div>
             <p className="font-bold text-white">Still have questions?</p>
             <p className="mt-1 text-sm text-white/55">Book a free 15-minute call with a marketing expert.</p>
             <a href="/contact" className={`mt-5 inline-flex rounded-full px-6 py-3 text-sm font-semibold text-white transition hover:-translate-y-0.5 hover:shadow-lg hover:shadow-[#ff6b3d]/40 ${grad}`}>
@@ -393,7 +393,9 @@ export default function DigitalMarketingFaq() {
             return (
               <div
                 key={q}
-                className={`overflow-hidden rounded-2xl border transition-all duration-300 ${isOpen ? "border-[#ff6b3d]/60 bg-[#2a2a2a]" : "border-white/10 bg-[#242424] hover:border-white/25"}`}
+                data-reveal
+                style={{ "--reveal-delay": `${0 + i * 0.08}s` }}
+                className={`overflow-hidden rounded-2xl border transition-all duration-300 hover:-translate-y-0.5 ${isOpen ? "border-[#ff6b3d]/60 bg-[#2a2a2a]" : "border-white/10 bg-[#242424] hover:border-white/25"}`}
               >
                 <button onClick={() => setOpen(isOpen ? -1 : i)} className="flex w-full items-center gap-4 p-5 text-left">
                   <span className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-xs font-bold text-white transition-colors duration-300 ${isOpen ? "bg-[#ff6b3d]" : "bg-white/10"}`}>

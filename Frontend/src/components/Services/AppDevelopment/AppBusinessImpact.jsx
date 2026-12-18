@@ -831,19 +831,21 @@ export default function AppBusinessImpact() {
     <>
       <section className="mx-auto max-w-7xl px-6 py-24">
         <div className="mb-12 flex flex-col justify-between gap-6 md:flex-row md:items-end">
-          <div>
+          <div data-reveal="left">
             <Eyebrow>What we build</Eyebrow>
             <Title a="App Solutions Built" b="Around Your" c="Goals" />
           </div>
-          <p className="max-w-sm text-sm text-[color:var(--ap-soft)]">
+          <p data-reveal="right" className="max-w-sm text-sm text-[color:var(--ap-soft)]">
             From a single-purpose app to a complex multi-user platform, we engineer experiences that look sharp and perform even better.
           </p>
         </div>
 
         <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-          {services.map((s) => (
+          {services.map((s, i) => (
             <div
               key={s.n}
+              data-reveal
+              style={{ "--reveal-delay": `${0 + i * 0.08}s` }}
               className={`group relative cursor-pointer rounded-2xl border border-[color:var(--ap-line)] bg-[color:var(--ap-card)] p-7 transition-all duration-300 ease-out hover:-translate-y-1.5 ${s.card}`}
             >
               <span className={`absolute right-6 top-4 text-5xl font-extrabold text-[color:var(--ap-line)] transition-colors duration-300 ${s.num}`}>{s.n}</span>
@@ -872,8 +874,8 @@ export default function AppBusinessImpact() {
 
       <section className="bg-gradient-to-r from-[#ff7a45] to-[#f15a38] px-6 py-14 text-white">
         <div className="mx-auto grid max-w-5xl grid-cols-2 gap-8 md:grid-cols-4 md:divide-x md:divide-white/30">
-          {band.map(([n, l]) => (
-            <div key={l} className="text-center">
+          {band.map(([n, l], i) => (
+            <div key={l} data-reveal="zoom" style={{ "--reveal-delay": `${0 + i * 0.12}s` }} className="text-center transition-transform duration-300 hover:scale-110">
               <p className="text-4xl font-extrabold md:text-5xl">{n}</p>
               <p className="mt-1 text-xs text-white/90">{l}</p>
             </div>
