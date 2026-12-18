@@ -284,54 +284,40 @@ export default function TrustedBySection() {
         Trusted by growing businesses across industries
       </h2>
 
-      <div className="mx-auto mt-8 flex max-w-[1500px] items-center gap-2 px-2 sm:gap-3 sm:px-4 md:mt-10 md:gap-4">
+    <section className="w-full overflow-hidden bg-[#fff8f3] py-4">
+      <style>{`
+        @keyframes logo-scroll {
+          from { transform: translateX(0); }
+          to { transform: translateX(-50%); }
+        }
+      `}</style>
 
-        {/* Previous Button */}
-        <button
-          type="button"
-          onClick={() => goTo(active - 1)}
-          aria-label="Previous logos"
-          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-[#d0d0d0] transition-colors hover:text-[#f15a3a] light:text-[#555555]"
-        >
-          <ChevronLeft className="h-6 w-6 sm:h-7 sm:w-7" strokeWidth={2.5} />
-        </button>
-
-        {/* Logo Carousel */}
-        <div
-          ref={trackRef}
-          className="flex min-w-0 flex-1 snap-x snap-mandatory gap-3 overflow-x-auto scroll-smooth py-2 [scrollbar-width:none] sm:gap-4 md:gap-8 [&::-webkit-scrollbar]:hidden"
-        >
-          {clients.map((client) => (
-            <div
-              key={client.name}
-              className="flex aspect-[3/4] w-[calc(50%-6px)] shrink-0 snap-start items-center justify-center overflow-hidden rounded-3xl border-2 border-[#f15a3a] bg-[#fdfaf9] p-3 transition-transform duration-300 hover:-translate-y-1 sm:w-[calc(33.333%-11px)] sm:p-4 md:w-[calc(25%-24px)] lg:aspect-square lg:w-[190px] xl:w-[200px]"
-            >
-              {client.src ? (
-                <img
-                  src={client.src}
-                  alt={client.name}
-                  loading="lazy"
-                  className="max-h-full max-w-full object-contain"
-                />
-              ) : (
-                <span className="text-center text-xs font-medium text-[#1e1e1e]/50">
-                  {client.name}
-                </span>
-              )}
-            </div>
-          ))}
-        </div>
-
-        {/* Next Button */}
-        <button
-          type="button"
-          onClick={() => goTo(active + 1)}
-          aria-label="Next logos"
-          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-[#d0d0d0] transition-colors hover:text-[#f15a3a] light:text-[#555555]"
-        >
-          <ChevronRight className="h-6 w-6 sm:h-7 sm:w-7" strokeWidth={2.5} />
-        </button>
+      <div className="[mask-image:linear-gradient(to_right,transparent,black_6%,black_94%,transparent)]">
+        <ul className="flex w-max animate-[logo-scroll_40s_linear_infinite] hover:[animation-play-state:paused]">
+          {/* list is repeated 4 times so the loop has no gap on wide screens */}
+          {[1, 2, 3, 4]
+            .flatMap(() => BRAND_LOGOS) // same brands as the home page
+            .map(({ name, src }, i) => (
+              <li
+                key={i}
+                aria-hidden={i >= BRAND_LOGOS.length}
+                className="mr-3 flex h-16 w-40 shrink-0 items-center justify-center rounded-2xl border border-[#eee3dc] bg-white px-5 sm:mr-5 sm:h-20 sm:w-52"
+              >
+                {src ? (
+                  <img
+                    src={src}
+                    alt={i >= BRAND_LOGOS.length ? "" : name}
+                    className="max-h-12 max-w-full object-contain sm:max-h-14"
+                  />
+                ) : (
+                  <span className="text-base font-bold text-neutral-800">{name}</span>
+                )}
+              </li>
+            ))}
+        </ul>
       </div>
+    </section>
+
     </section>
   );
 }

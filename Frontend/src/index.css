@@ -166,3 +166,101 @@ html.light .rw-hero-grid { --line: rgba(28, 28, 28, 0.08); }
   background-color: #f05a2d;
   box-shadow: 0 0 10px 3px rgba(240, 90, 45, 0.6);
 }
+
+/* ============================================================
+   Page motion (see src/lib/usePageMotion.js)
+   ============================================================ */
+
+/* Elements waiting to slide in from the side must not make the page scroll sideways */
+.site-main { overflow-x: clip; }
+
+/* New page: short fade-and-rise */
+@keyframes pageEnter {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+.page-enter { animation: pageEnter .55s cubic-bezier(.22, 1, .36, 1) both; }
+
+/* Scroll reveal: hidden only once the script is running */
+html.reveal-ready [data-reveal]:not([data-reveal-done]) {
+  transition:
+    opacity .8s cubic-bezier(.22, 1, .36, 1) var(--reveal-delay, 0s),
+    transform .8s cubic-bezier(.22, 1, .36, 1) var(--reveal-delay, 0s);
+}
+html.reveal-ready [data-reveal]:not([data-revealed]) { opacity: 0; transform: translateY(42px); }
+html.reveal-ready [data-reveal="down"]:not([data-revealed]) { transform: translateY(-42px); }
+html.reveal-ready [data-reveal="left"]:not([data-revealed]) { transform: translateX(-56px); }
+html.reveal-ready [data-reveal="right"]:not([data-revealed]) { transform: translateX(56px); }
+html.reveal-ready [data-reveal="zoom"]:not([data-revealed]) { transform: scale(.92) translateY(24px); }
+html.reveal-ready [data-reveal="fade"]:not([data-revealed]) { transform: none; }
+
+/* Hover: lift with an orange glow */
+.fx-lift {
+  transition-property: translate, scale, rotate, transform, box-shadow, border-color, background-color, color, opacity;
+  transition-duration: .4s;
+  transition-timing-function: cubic-bezier(.22, 1, .36, 1);
+}
+.fx-lift:hover {
+  translate: 0 -8px;
+  border-color: rgba(240, 90, 45, .6);
+  box-shadow: 0 22px 45px -20px rgba(240, 90, 45, .55);
+}
+
+/* Hover: soft glow that follows the pointer (needs position for ::before) */
+.fx-spot { position: relative; isolation: isolate; }
+.fx-spot::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .35s ease;
+  background: radial-gradient(280px circle at var(--mx, 50%) var(--my, 50%), rgba(240, 90, 45, .16), transparent 70%);
+}
+.fx-spot:hover::before { opacity: 1; }
+
+/* Hover: a band of light sweeps across */
+@keyframes fxSweep {
+  from { transform: translateX(-130%) skewX(-20deg); }
+  to { transform: translateX(330%) skewX(-20deg); }
+}
+.fx-shine { position: relative; overflow: hidden; isolation: isolate; }
+.fx-shine::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 35%;
+  pointer-events: none;
+  transform: translateX(-130%) skewX(-20deg);
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .28), transparent);
+}
+.fx-shine:hover::after { animation: fxSweep 1s ease-in-out; }
+
+/* Hover: picture inside zooms in slowly */
+.fx-zoom { overflow: hidden; }
+.fx-zoom .fx-zoom-target { transition: scale .8s cubic-bezier(.22, 1, .36, 1); }
+.fx-zoom:hover .fx-zoom-target { scale: 1.06; }
+
+/* Hover on the parent: small icon pop and arrow nudge */
+.fx-icon, .fx-arrow { transition: scale .4s cubic-bezier(.34, 1.56, .64, 1), rotate .4s cubic-bezier(.34, 1.56, .64, 1), translate .3s ease; }
+:is(.fx-lift, .fx-hover):hover .fx-icon { scale: 1.15; rotate: -8deg; }
+:is(.fx-lift, .fx-hover, .fx-btn):hover .fx-arrow { translate: 5px 0; }
+
+/* Buttons: lift a little */
+.fx-btn { transition-property: translate, box-shadow, background-color, border-color, color, filter; transition-duration: .3s; }
+.fx-btn:hover { translate: 0 -3px; box-shadow: 0 14px 28px -12px rgba(240, 90, 45, .7); }
+
+/* Gentle floating and drifting for decorations */
+@keyframes fxFloat { 0%, 100% { translate: 0 0; } 50% { translate: 0 -12px; } }
+@keyframes fxDrift { 0%, 100% { translate: 0 0; } 50% { translate: 36px 26px; } }
+.fx-float { animation: fxFloat 6s ease-in-out infinite; }
+.fx-drift { animation: fxDrift 11s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .page-enter, .fx-float, .fx-drift, .fx-shine:hover::after { animation: none !important; }
+  html.reveal-ready [data-reveal] { opacity: 1 !important; transform: none !important; transition: none !important; }
+  .fx-lift:hover, .fx-btn:hover { translate: none; }
+  .fx-zoom:hover .fx-zoom-target, :is(.fx-lift, .fx-hover):hover .fx-icon { scale: none; rotate: none; }
+}

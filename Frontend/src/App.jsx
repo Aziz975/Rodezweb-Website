@@ -24,12 +24,14 @@ import RouteSeo from "./components/Seo/RouteSeo";
 import ScrollToTop from "./components/ScrollToTop/ScrollToTop";
 import WebDevelopmentt from "./components/Services/WebDevelopmentt";
 import ShopifyDevelopment from "./Pages/ShopifyDevelopmentPage";
+import usePageMotion from "./lib/usePageMotion";
 
 // The admin area has its own full-screen layout, so the public website's
 // navbar, footer and WhatsApp button are hidden on /admin pages.
 const AppLayout = () => {
   const { pathname } = useLocation();
   const isAdmin = pathname === "/admin" || pathname.startsWith("/admin/");
+  usePageMotion(pathname); // scroll reveals, hover spotlight, page fade-in
 
   return (
     <>
