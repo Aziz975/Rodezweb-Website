@@ -575,7 +575,7 @@ export default function Hero() {
 
           <div style={{ animationDelay: ".3s" }} className="rw-up mt-8 flex flex-wrap gap-3">
             <Btn>Start Your Project →</Btn>
-            <Btn ghost href="/projects">
+            <Btn ghost href="#our-work">
               ▶ View Our Work
             </Btn>
           </div>

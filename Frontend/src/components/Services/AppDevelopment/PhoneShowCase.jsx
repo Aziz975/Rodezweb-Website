@@ -272,7 +272,7 @@ export default function PhoneShowCase() {
   return (
     <>
       {/* PROJECTS */}
-      <section className="mx-auto max-w-7xl px-6 pb-24">
+      <section id="our-work" className="mx-auto max-w-7xl scroll-mt-24 px-6 pb-24">
         <div className="mb-10 flex items-end justify-between">
           <div><Eyebrow>Selected work</Eyebrow><Title a="Projects We're" b="Proud Of" c="" /></div>
           <a href="/projects" className="rounded-full border border-[color:var(--ap-line)] px-5 py-2 text-xs font-semibold transition hover:border-[#ff6b3d] hover:text-[#ff6b3d]">View All Projects →</a>
