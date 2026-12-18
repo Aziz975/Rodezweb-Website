@@ -526,7 +526,7 @@ export default function DigitalMarketing() {
 
         <div className="dm-up mt-9 flex flex-wrap justify-center gap-3" style={{ animationDelay: ".3s" }}>
           <Btn>Get a Free Audit →</Btn>
-          <Btn ghost href="/projects">▶ See Our Results</Btn>
+          <Btn ghost href="#digital-work">▶ See Our Results</Btn>
         </div>
       </div>
 

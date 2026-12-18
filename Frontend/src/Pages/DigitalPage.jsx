@@ -31,6 +31,7 @@ import DigitalMarketingGrowth from '../components/Services/DigitalMarketing/Digi
 import DigitalMarketingProcess from '../components/Services/DigitalMarketing/DigitalMarketingProcess'
 import DigitalMarketingFaq from '../components/Services/DigitalMarketing/DigitalMarketingFaq'
 import DigitalMarketingCta from '../components/Services/DigitalMarketing/DigitalMarketingCta'
+import DigitalMarketingProjects from '../components/Services/DigitalMarketing/DigitalMarketingProjects'
 
 const DigitalPage = () => {
   return (
@@ -62,6 +63,7 @@ const DigitalPage = () => {
       <DigitalMarketing />
       <BeingOnline />
       <DigitalMarketingGrowth />
+      <DigitalMarketingProjects />
       <DigitalMarketingProcess />
       <DigitalMarketingFaq />
       <DigitalMarketingCta />
