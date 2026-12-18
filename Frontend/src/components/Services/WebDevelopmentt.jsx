@@ -173,9 +173,9 @@ const projects = [
     title: "AMCOL Hardware Store",
     meta: "E-Commerce · React · Node.js",
     kind: "browser",
-    image: null, // e.g. "/images/amcol-project.png"
+    image: "/work/amcolwebsite.png", // e.g. "/images/amcol-project.png"
     bg: "from-[#3a1f15] to-[#f05a2d]",
-    link: "/projects/amcol",
+    link: "https://www.amcolhardwarett.com/",
   },
 ];
 
@@ -183,8 +183,8 @@ const moreProjects = [
   {
     title: "Rodez Flow",
     meta: "Web Application",
-    link: "#", // replace with the Rodez Flow URL or route
-    image: "",
+    link: "https://rodezflow.in/", // replace with the Rodez Flow URL or route
+    image: "/work/rodezflow.png",
     bg: "from-[#3a2118] to-[#1c120e]",
   },
 ];
@@ -899,82 +899,56 @@ function ProjectImage({ src, alt, top }) {
 const ctrlBtn =
   "wd-btn inline-flex h-12 w-12 items-center justify-center rounded-full border border-[color:var(--wd-text)]/25 text-lg hover:border-[#f05a2d] hover:text-[#f05a2d]";
 
+
 function Projects() {
   const reduce = useReducedMotion();
   const perView = usePerView();
 
-  // New projects first so they are the two visible on load; reorder here if you prefer.
-  const all = useMemo(() => [...newProjects, ...projects, ...moreProjects], []);
+  const all = useMemo(
+    () => [...newProjects, ...projects, ...moreProjects],
+    []
+  );
+
   const total = all.length;
 
-  const [index, setIndex] = useState(0); // first visible slide
-  const [paused, setPaused] = useState(false); // user pressed pause
-  const [hovered, setHovered] = useState(false); // pointer or keyboard focus inside
+  const [index, setIndex] = useState(0);
+  const [hovered, setHovered] = useState(false);
 
   const maxIndex = Math.max(0, total - perView);
   const current = Math.min(index, maxIndex);
 
-  const next = () => setIndex((i) => (i >= maxIndex ? 0 : i + 1));
-  const prev = () => setIndex((i) => (i <= 0 ? maxIndex : Math.min(i, maxIndex) - 1));
+  const next = () =>
+    setIndex((i) => (i >= maxIndex ? 0 : i + 1));
 
-  // Auto-advance one project every 3 seconds. The timer restarts after any manual
-  // navigation, and stops on hover/focus, when paused, and for reduced-motion users.
-  const autoplay = !reduce && !paused && !hovered && maxIndex > 0;
+  const prev = () =>
+    setIndex((i) => (i <= 0 ? maxIndex : i - 1));
+
+  // Automatic carousel movement
+  const autoplay = !reduce && !hovered && maxIndex > 0;
 
   useEffect(() => {
     if (!autoplay) return;
-    const t = setTimeout(next, SLIDE_MS);
-    return () => clearTimeout(t);
+
+    const timer = setTimeout(next, SLIDE_MS);
+    return () => clearTimeout(timer);
+
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [autoplay, current, maxIndex]);
 
   return (
     <section id="our-work" className="pb-20 pt-4 sm:pb-24 lg:pb-28">
       <div className={containerClass}>
-        <div className="mb-12 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
-          <div>
-            <Eyebrow>Selected Work</Eyebrow>
-            <Heading
-              plain="Projects We're "
-              accent="Proud Of"
-              className={sectionHeadClass}
-            />
-          </div>
+        <div className="mb-12">
+          <Eyebrow>Selected Work</Eyebrow>
 
-          {/* carousel controls */}
-          {maxIndex > 0 && (
-            <div className="flex items-center gap-3">
-              {!reduce && (
-                <button
-                  type="button"
-                  onClick={() => setPaused((v) => !v)}
-                  aria-label={paused ? "Play slideshow" : "Pause slideshow"}
-                  className={ctrlBtn}
-                >
-                  {paused ? <FiPlay /> : <FiPause />}
-                </button>
-              )}
-              <button
-                type="button"
-                onClick={prev}
-                aria-label="Previous projects"
-                className={ctrlBtn}
-              >
-                <FiArrowLeft />
-              </button>
-              <button
-                type="button"
-                onClick={next}
-                aria-label="Next projects"
-                className={ctrlBtn}
-              >
-                <FiArrowRight />
-              </button>
-            </div>
-          )}
+          <Heading
+            plain="Projects We're "
+            accent="Proud Of"
+            className={sectionHeadClass}
+          />
         </div>
 
-        {/* carousel */}
+        {/* Project carousel */}
         <div
           role="region"
           aria-roledescription="carousel"
@@ -984,82 +958,123 @@ function Projects() {
           onFocus={() => setHovered(true)}
           onBlur={() => setHovered(false)}
         >
-          <div
-            className="-mx-3 -my-3 overflow-hidden py-3"
-            aria-live={autoplay ? "off" : "polite"}
-          >
-            <motion.div
-              className="flex"
-              animate={{ x: `-${current * (100 / perView)}%` }}
-              transition={{ duration: reduce ? 0 : 0.7, ease: EASE }}
-            >
-              {all.map((p, i) => {
-                const visible = i >= current && i < current + perView;
-                const CardLink = p.external ? "a" : Link;
-                const linkProps = p.external
-                  ? { href: p.link, target: "_blank", rel: "noopener noreferrer" }
-                  : { to: p.link };
+          <div className="relative">
 
-                return (
-                  <div
-                    key={p.title}
-                    role="group"
-                    aria-roledescription="slide"
-                    aria-label={`${i + 1} of ${total}`}
-                    aria-hidden={!visible}
-                    className="shrink-0 px-3"
-                    style={{ width: `${100 / perView}%` }}
-                  >
-                    <CardLink
-                      {...linkProps}
-                      tabIndex={visible ? undefined : -1}
-                      className="wd-card group block overflow-hidden rounded-3xl border border-[color:var(--wd-line)] bg-[color:var(--wd-card)]"
+            {/* LEFT ARROW */}
+            {maxIndex > 0 && (
+              <button
+                type="button"
+                onClick={prev}
+                aria-label="Previous projects"
+                className={`${ctrlBtn} absolute left-0 top-1/2 z-20 -translate-y-1/2 bg-[color:var(--wd-card)] shadow-xl`}
+              >
+                <FiArrowLeft />
+              </button>
+            )}
+
+            {/* RIGHT ARROW */}
+            {maxIndex > 0 && (
+              <button
+                type="button"
+                onClick={next}
+                aria-label="Next projects"
+                className={`${ctrlBtn} absolute right-0 top-1/2 z-20 -translate-y-1/2 bg-[color:var(--wd-card)] shadow-xl`}
+              >
+                <FiArrowRight />
+              </button>
+            )}
+
+            {/* CARDS */}
+            <div className="mx-14 overflow-hidden py-3 sm:mx-16">
+              <motion.div
+                className="flex"
+                animate={{
+                  x: `-${current * (100 / perView)}%`,
+                }}
+                transition={{
+                  duration: reduce ? 0 : 0.7,
+                  ease: EASE,
+                }}
+              >
+                {all.map((p, i) => {
+                  const visible =
+                    i >= current && i < current + perView;
+
+                  const CardLink = p.external ? "a" : Link;
+
+                  const linkProps = p.external
+                    ? {
+                        href: p.link,
+                        target: "_blank",
+                        rel: "noopener noreferrer",
+                      }
+                    : { to: p.link };
+
+                  return (
+                    <div
+                      key={p.title}
+                      role="group"
+                      aria-roledescription="slide"
+                      aria-label={`${i + 1} of ${total}`}
+                      aria-hidden={!visible}
+                      className="shrink-0 px-3"
+                      style={{ width: `${100 / perView}%` }}
                     >
-                      <div
-                        className={`relative h-[260px] overflow-hidden bg-gradient-to-br sm:h-[300px] ${p.bg}`}
+                      <CardLink
+                        {...linkProps}
+                        tabIndex={visible ? undefined : -1}
+                        className="wd-card group block overflow-hidden rounded-3xl border border-[color:var(--wd-line)] bg-[color:var(--wd-card)]"
                       >
-                        {/* fallback layer: shows if there is no image or it fails */}
-                        {p.kind ? (
-                          <ProjectVisual kind={p.kind} />
-                        ) : (
-                          <span className="absolute inset-0 flex items-center justify-center text-3xl font-extrabold text-white/80">
-                            {p.title}
-                          </span>
-                        )}
+                        <div
+                          className={`relative h-[260px] overflow-hidden bg-gradient-to-br sm:h-[300px] ${p.bg}`}
+                        >
+                          {p.kind ? (
+                            <ProjectVisual kind={p.kind} />
+                          ) : (
+                            <span className="absolute inset-0 flex items-center justify-center text-3xl font-extrabold text-white/80">
+                              {p.title}
+                            </span>
+                          )}
 
-                        {p.image && (
-                          <ProjectImage
-                            src={p.image}
-                            alt={`${p.title} homepage`}
-                            top={p.external}
-                          />
-                        )}
-                      </div>
+                          {p.image && (
+                            <ProjectImage
+                              src={p.image}
+                              alt={`${p.title} homepage`}
+                              top={p.external}
+                            />
+                          )}
+                        </div>
 
-                      <div className="flex items-center justify-between px-7 py-6">
-                        <div>
-                          <h4 className="text-xl font-bold">{p.title}</h4>
-                          <span className="text-sm text-[color:var(--wd-soft)]">
-                            {p.meta}
+                        <div className="flex items-center justify-between px-7 py-6">
+                          <div>
+                            <h4 className="text-xl font-bold">
+                              {p.title}
+                            </h4>
+
+                            <span className="text-sm text-[color:var(--wd-soft)]">
+                              {p.meta}
+                            </span>
+                          </div>
+
+                          <span className="flex h-11 w-11 items-center justify-center rounded-full bg-[#f05a2d] text-white transition-transform duration-300 group-hover:rotate-45">
+                            <FiArrowUpRight className="h-5 w-5" />
                           </span>
                         </div>
 
-                        <span className="flex h-11 w-11 items-center justify-center rounded-full bg-[#f05a2d] text-white transition-transform duration-300 group-hover:rotate-45">
-                          <FiArrowUpRight className="h-5 w-5" />
-                        </span>
-                      </div>
-
-                      {p.external && (
-                        <span className="sr-only">(opens in a new tab)</span>
-                      )}
-                    </CardLink>
-                  </div>
-                );
-              })}
-            </motion.div>
+                        {p.external && (
+                          <span className="sr-only">
+                            (opens in a new tab)
+                          </span>
+                        )}
+                      </CardLink>
+                    </div>
+                  );
+                })}
+              </motion.div>
+            </div>
           </div>
 
-          {/* dots */}
+          {/* Carousel dots */}
           {maxIndex > 0 && (
             <div className="mt-8 flex items-center justify-center gap-2">
               {Array.from({ length: maxIndex + 1 }, (_, i) => (
@@ -1069,7 +1084,7 @@ function Projects() {
                   onClick={() => setIndex(i)}
                   aria-label={`Go to projects ${i + 1}`}
                   aria-current={i === current}
-                  className={`h-2.5 rounded-full transition-all duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#f05a2d] ${
+                  className={`h-2.5 rounded-full transition-all duration-300 ${
                     i === current
                       ? "w-8 bg-[#f05a2d]"
                       : "w-2.5 bg-[color:var(--wd-text)]/25 hover:bg-[color:var(--wd-text)]/50"

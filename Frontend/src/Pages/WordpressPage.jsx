@@ -5,6 +5,7 @@ import WordpressBusinessImpact from '../components/Services/WordpressDevelopment
 import WordpressGrowthSection from '../components/Services/WordpressDevelopment/WordpressGrowthSection'
 import WordpressProcessFaqSection from '../components/Services/WordpressDevelopment/WordpressProcessFaqSection'
 import TrustedBySection from '../components/Services/WordpressDevelopment/TrustedBySection'
+import WordpressProjects from '../components/Services/WordpressDevelopment/WordpressProjects'
 
 const WordpressPage = () => {
   return (
@@ -42,6 +43,7 @@ const WordpressPage = () => {
       <Hero />
       <WordpressBusinessImpact />
       <WordpressGrowthSection />
+      <WordpressProjects />
       <WordpressProcessFaqSection />
       <TrustedBySection />
     </main>

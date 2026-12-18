@@ -3,6 +3,7 @@ import ShopifyHero from "../components/Services/ShopifyDevelopment/ShopifyHero";
 import ShopifyProcess from "../components/Services/ShopifyDevelopment/ShopifyProcess";
 import ShopifySolutions from "../components/Services/ShopifyDevelopment/ShopifySolutions";
 import ShopifyStats from "../components/Services/ShopifyDevelopment/ShopifyStats";
+import ShopifyProjects from "../components/Services/ShopifyDevelopment/ShopifyProjects";
 
 
 // Animations and hover effects used by the Shopify sections (sp- classes)
@@ -105,6 +106,7 @@ const ShopifyDevelopment = () => {
         <ShopifyHero />
         <ShopifyStats />
         <ShopifySolutions />
+        <ShopifyProjects />
         <ShopifyProcess />
         <ShopifyCTA />
       </main>
