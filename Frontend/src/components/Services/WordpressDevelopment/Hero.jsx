@@ -1,7 +1,3 @@
-
-
-
-
 const grad = "bg-gradient-to-r from-[#ff6b3d] to-[#f15a38]";
 
 const Btn = ({ children, ghost, href = "/contact" }) => (

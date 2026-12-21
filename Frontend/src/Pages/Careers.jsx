@@ -437,6 +437,60 @@ export default function Careers() {
   const [error, setError] = useState("");
   const [department, setDepartment] = useState("All");
   const [query, setQuery] = useState("");
+  const hiringSectionRef = useRef(null);
+  const hiringTimerRef = useRef(null);
+  const hiringPhaseRef = useRef("idle");
+  const [activeHiringStep, setActiveHiringStep] = useState(-1);
+
+  useEffect(() => {
+    const el = hiringSectionRef.current;
+    if (!el) return;
+
+    const stop = () => {
+      clearInterval(hiringTimerRef.current);
+      hiringTimerRef.current = null;
+    };
+
+    const start = () => {
+      if (reduce || hiringPhaseRef.current !== "idle") return;
+      hiringPhaseRef.current = "running";
+      let index = 0;
+      setActiveHiringStep(0);
+      hiringTimerRef.current = setInterval(() => {
+        index += 1;
+        setActiveHiringStep(index);
+        if (index >= hiringSteps.length - 1) {
+          stop();
+          hiringPhaseRef.current = "done";
+        }
+      }, 1100);
+    };
+
+    const reset = () => {
+      stop();
+      hiringPhaseRef.current = "idle";
+      setActiveHiringStep(-1);
+    };
+
+    if (reduce) {
+      setActiveHiringStep(hiringSteps.length - 1);
+      return undefined;
+    }
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.intersectionRatio >= 0.3) start();
+        else if (entry.intersectionRatio === 0) reset();
+      },
+      { threshold: [0, 0.3] }
+    );
+
+    observer.observe(el);
+    return () => {
+      observer.disconnect();
+      stop();
+    };
+  }, [reduce]);
 
   useEffect(() => {
     let active = true;
@@ -596,7 +650,7 @@ export default function Careers() {
       </section>
 
       {/* ===================== HIRING PROCESS ===================== */}
-      <section className="mx-auto mt-24 w-full max-w-[1300px] px-5 sm:px-6 lg:mt-32">
+      <section ref={hiringSectionRef} className="mx-auto mt-24 w-full max-w-[1300px] px-5 sm:px-6 lg:mt-32">
         <div className="rounded-3xl border border-[color:var(--cr-border)] bg-[color:var(--cr-bg-alt)] px-6 py-12 sm:px-10 lg:px-14 lg:py-16">
           <div className="flex flex-col items-center text-center">
             <Badge>How We Hire</Badge>
@@ -611,17 +665,36 @@ export default function Careers() {
               aria-hidden="true"
               className="absolute left-[12%] right-[12%] top-7 hidden h-px bg-[color:var(--cr-border-strong)] lg:block"
             />
+            <span
+              aria-hidden="true"
+              className="absolute left-[12%] top-7 hidden h-px bg-[#f05a2d] transition-all duration-1000 ease-in-out lg:block"
+              style={{
+                width: `${(Math.max(activeHiringStep, 0) / (hiringSteps.length - 1)) * 76}%`,
+              }}
+            />
             {hiringSteps.map(({ icon: Icon, title, text }, i) => (
-              <motion.li key={title} {...fade(i * 0.08)} className="relative flex flex-col items-center text-center">
-                <span className="relative flex h-14 w-14 items-center justify-center rounded-full border border-[color:var(--cr-border-strong)] bg-[color:var(--cr-card)]">
-                  <Icon size={22} className="text-[color:var(--cr-accent)]" aria-hidden="true" />
+              <li key={title} className="relative flex flex-col items-center text-center">
+                <span
+                  className={`relative z-10 flex h-14 w-14 items-center justify-center rounded-full border border-[color:var(--cr-border-strong)] transition-all duration-500 ease-out ${
+                    i === activeHiringStep
+                      ? "scale-110 border-[#f05a2d] bg-[#f05a2d] shadow-[0_0_28px_rgba(240,90,45,0.65)]"
+                      : i < activeHiringStep
+                        ? "border-[#f05a2d] bg-[#ffd9cc]"
+                        : "bg-[color:var(--cr-card)]"
+                  }`}
+                >
+                  <Icon
+                    size={22}
+                    className={i === activeHiringStep ? "text-white" : "text-[color:var(--cr-accent)]"}
+                    aria-hidden="true"
+                  />
                   <span className="absolute -right-1 -top-1 flex h-6 w-6 items-center justify-center rounded-full bg-[#f05a2d] text-[11px] font-bold text-white">
                     {i + 1}
                   </span>
                 </span>
-                <h3 className="mt-5 text-[17px] font-bold text-[color:var(--cr-text)]">{title}</h3>
-                <p className="mt-2 max-w-[240px] text-[14px] leading-relaxed text-[color:var(--cr-muted)]">{text}</p>
-              </motion.li>
+                <h3 className={`mt-5 text-[17px] font-bold transition-colors duration-500 ${i === activeHiringStep ? "text-[#f05a2d]" : "text-[color:var(--cr-text)]"}`}>{title}</h3>
+                <p className={`mt-2 max-w-[240px] text-[14px] leading-relaxed transition-colors duration-500 ${i === activeHiringStep ? "text-[color:var(--cr-text)]" : "text-[color:var(--cr-muted)]"}`}>{text}</p>
+              </li>
             ))}
           </ol>
         </div>
