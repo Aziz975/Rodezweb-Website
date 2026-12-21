@@ -163,7 +163,7 @@ const newProjects = [
     meta: "Corporate · Website",
     link: "https://www.konsolegroup.com/",
     external: true,
-    image: shot("https://www.konsolegroup.com/"),
+    image:"/images/konsoleimage.png",
     bg: "from-slate-600 to-slate-900",
   },
 ];
@@ -941,7 +941,7 @@ function ProjectImage({ src, alt, top }) {
       alt={alt}
       loading="eager"
       onError={() => setFailed(true)}
-      className={`absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105 ${
+      className={`absolute inset-0 h-full w-full transition-transform duration-700 group-hover:scale-105 ${
         top ? "object-top" : "object-center"
       }`}
     />
