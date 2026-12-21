@@ -783,11 +783,14 @@ export default function WordpressProcessFaqSection() {
               </h2>
               <p className="mt-5 max-w-xl text-[color:var(--wp-soft)]">Tell us about your project and get a free consultation and quote within 24 hours.</p>
               <div className="mt-8 flex flex-wrap gap-3">
-                <a href="/contact" className="group relative inline-flex items-center overflow-hidden rounded-full border border-transparent bg-gradient-to-r from-[#ff6b3d] to-[#f15a38] px-7 py-3.5 text-sm font-semibold text-white transition-all duration-300 hover:-translate-y-0.5 hover:border-white">
-                  <span className="absolute inset-0 translate-y-full bg-white transition-transform duration-300 ease-out group-hover:translate-y-0" />
-                  <span className="relative z-10 transition-colors duration-300 group-hover:text-[#f15a38]">Get Free Quote →</span>
+                <a href="/contact" className="group relative inline-flex items-center overflow-hidden rounded-full border border-transparent bg-gradient-to-r from-[#ff6b3d] to-[#f15a38] px-7 py-3.5 text-sm font-semibold text-white transition-all duration-300 hover:-translate-y-0.5 hover:border-[color:var(--wp-text)]">
+                  <span className="absolute inset-0 translate-y-full bg-black transition-transform duration-300 ease-out group-hover:translate-y-0" />
+                  <span className="relative z-10 flex items-center gap-2 transition-colors duration-300">Get Free Quote →</span>
                 </a>
-                <a href="#wordpress-work" className="inline-flex items-center rounded-full border border-[color:var(--wp-line)] px-7 py-3.5 text-sm font-semibold text-[color:var(--wp-text)] transition-all duration-300 hover:-translate-y-0.5 hover:border-[#ff6b3d] hover:bg-[color:var(--wp-chip)]">View Our Work</a>
+                <a href="#wordpress-work" className="group relative inline-flex items-center overflow-hidden rounded-full border border-[color:var(--wp-line)] bg-[color:var(--wp-chip)] px-7 py-3.5 text-sm font-semibold text-[color:var(--wp-text)] transition-all duration-300 hover:-translate-y-0.5 hover:border-[#ff6b3d] hover:text-white">
+                  <span className="absolute inset-0 translate-y-full bg-gradient-to-r from-[#ff6b3d] to-[#f15a38] transition-transform duration-300 ease-out group-hover:translate-y-0" />
+                  <span className="relative z-10 flex items-center gap-2 transition-colors duration-300">▶ View Our Work</span>
+                </a>
               </div>
             </div>
 
