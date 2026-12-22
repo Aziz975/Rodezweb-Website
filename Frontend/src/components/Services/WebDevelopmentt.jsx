@@ -155,7 +155,7 @@ const newProjects = [
     meta: "Travel & Tours · Website",
     link: "https://bhramantoo.com/",
     external: true,
-    image: shot("https://bhramantoo.com/"),
+    image: "/images/bhramantoo.png",
     bg: "from-amber-600 to-orange-900",
   },
   {
